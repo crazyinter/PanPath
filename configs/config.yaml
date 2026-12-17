@@ -1,0 +1,53 @@
+# PanPath 全局配置
+project:
+  name: PanPath
+  root: G:/DoubaoData/chats/2026-12-17/PanPath
+  seed: 42
+
+paths:
+  raw: data/01_raw
+  interim: data/02_interim
+  processed: data/03_processed
+  external: data/04_external
+  graphs: graphs
+  results: results
+
+# WP1 建图参数
+graph:
+  target_species: Escherichia_coli
+  min_genomes: 20
+  max_genomes: 100
+  gene_tool: ppanggolin      # ppanggolin | panaroo
+  sequence_tool: minigraph-cactus  # minigraph-cactus | pggb
+  min_completeness: 90
+  max_contamination: 5
+
+# WP2 特征与模型参数
+features:
+  kmer_size: 6
+  kmer_bins: 512
+  esm_model: esm2_t33_650M_UR50D
+  hidden_dim: 256
+
+model:
+  gnn: rpgat                # gcn | sage | gat | rpgat
+  layers: 3
+  heads: 4
+  dropout: 0.2
+  use_hypergraph: true
+  use_dual_scale: true
+
+training:
+  batch_size: 32
+  lr: 0.0001
+  epochs: 100
+  focal_gamma: 2.0
+  ssl:
+    enabled: true
+    tasks: [masked_node, path_generation, contrastive]
+    temperature: 0.2
+
+# WP3 临床参数
+clinical:
+  cohorts: [PRJDB4176, PRJEB27928, PRJEB7774, PRJEB6070, PRJNA447983]
+  task: disease_prediction

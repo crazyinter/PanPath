@@ -1,0 +1,21 @@
+# PanPath 深度学习环境依赖（在已装 PyTorch + PyG 基础上）
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+seaborn
+pyyaml
+omegaconf
+tqdm
+biopython
+fair-esm
+transformers
+safetensors
+pytorch-lightning
+torchmetrics
+einops
+networkx
+pyarrow
+h5py
+pytest

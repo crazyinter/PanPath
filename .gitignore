@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# 数据与大文件（保留目录，不提交原始数据）
+data/01_raw/*
+data/02_interim/*
+data/03_processed/*
+data/04_external/*
+graphs/*
+!**/.gitkeep
+
+# 模型权重
+*.pt
+*.ckpt
+*.pth
+
+# 实验与系统
+results/*
+!results/.gitkeep
+.ipynb_checkpoints/
+.DS_Store
