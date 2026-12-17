@@ -1,8 +1,18 @@
-"""多模态节点特征管线。
+"""多模态节点特征管线：蛋白语义、k-mer 组成、结构统计与门控融合。"""
+from panpath.features.cds_io import build_cds_index, reverse_complement
+from panpath.features.esm_embed import ESMEmbedder
+from panpath.features.fusion import GatedFusion
+from panpath.features.kmer import batch_kmer_spectra, kmer_spectrum
+from panpath.features.protein_io import build_protein_index
+from panpath.features.structural import structural_features
 
-待实现：
-    - kmer.py     反向互补 k-mer 哈希频谱
-    - plm.py      ESM-2 / SaProt 蛋白语言模型 embedding
-    - structural.py 图结构统计（度、长度、节点规模、覆盖度、样本颜色）
-    - fusion.py   门控融合
-"""
+__all__ = [
+    "ESMEmbedder",
+    "GatedFusion",
+    "build_cds_index",
+    "build_protein_index",
+    "batch_kmer_spectra",
+    "kmer_spectrum",
+    "reverse_complement",
+    "structural_features",
+]
