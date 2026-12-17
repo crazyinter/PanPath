@@ -19,8 +19,10 @@ class SetEncoder(nn.Module):
         heads: int = 4,
         num_transformer_layers: int = 2,
         dropout: float = 0.2,
+        mean_pool: bool = False,
     ) -> None:
         super().__init__()
+        self.mean_pool = mean_pool
         self.member_in = nn.Linear(hidden_dim, hidden_dim)
         layer = nn.TransformerEncoderLayer(
             d_model=hidden_dim, nhead=heads,
@@ -45,6 +47,10 @@ class SetEncoder(nn.Module):
     ) -> torch.Tensor:
         """member_batch: B x K 节点索引（填充位任意）；padding_mask: B x K，True 为填充。"""
         members = self.member_in(node_h[member_batch])
+        if self.mean_pool:
+            valid = (~padding_mask).unsqueeze(-1).float()
+            pooled = (members * valid).sum(1) / valid.sum(1).clamp(min=1)
+            return self.norm(pooled)
         members = self.transformer(members, src_key_padding_mask=padding_mask)
 
         B = member_batch.size(0)

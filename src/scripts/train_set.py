@@ -49,6 +49,10 @@ def main() -> None:
     ap.add_argument("--epochs", type=int, default=120)
     ap.add_argument("--batch_size", type=int, default=32)
     ap.add_argument("--lr", type=float, default=3e-4)
+    ap.add_argument("--no_hypergraph", action="store_true")
+    ap.add_argument("--no_pma", action="store_true")
+    ap.add_argument("--no_cooccur", action="store_true")
+    ap.add_argument("--random_graph", action="store_true")
     args = ap.parse_args()
 
     device = "cuda"
@@ -60,6 +64,17 @@ def main() -> None:
         PROJECT_ROOT / "data/03_processed/pangenome_pyg.pt", weights_only=False
     )
     ei, rt, nr, ew = build_relation_edge_index(data.edge_index, data.pav, top_k=10)
+    if args.no_cooccur:
+        ei, rt, nr, ew = (
+            data.edge_index,
+            torch.zeros(data.edge_index.shape[1], dtype=torch.long),
+            1,
+            torch.ones(data.edge_index.shape[1]),
+        )
+    if args.random_graph:
+        perm = torch.randperm(ei.shape[1])
+        ei = ei.clone()
+        ei[1] = ei[1][perm]
     ei, rt, ew = ei.to(device), rt.to(device), ew.to(device)
 
     samples = torch.load(
@@ -80,9 +95,11 @@ def main() -> None:
     node_encoder = PanPathEncoder(
         esm_dim=esm.size(1), kmer_dim=kmer.size(1), struct_dim=struct.size(1),
         hidden_dim=256, num_relations=nr, gnn_layers=3, heads=4,
-        dropout=0.2, use_hypergraph=True,
+        dropout=0.2, use_hypergraph=not args.no_hypergraph,
     ).to(device)
-    set_encoder = SetEncoder(256, heads=4, dropout=0.2).to(device)
+    set_encoder = SetEncoder(
+        256, heads=4, dropout=0.2, mean_pool=args.no_pma
+    ).to(device)
     head = MultiLabelHead(256, len(label_names)).to(device)
     focal = FocalLoss(gamma=2.0)
     params = (
