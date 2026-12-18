@@ -1,0 +1,79 @@
+[
+  {
+    "sample": "ecoli_1",
+    "f_true": 1.0,
+    "f_est": 0.99987,
+    "TP": 5535,
+    "FP": 0,
+    "FN": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "F1": 1.0
+  },
+  {
+    "sample": "ecoli_0.5",
+    "f_true": 0.5,
+    "f_est": 0.50062,
+    "TP": 5484,
+    "FP": 581,
+    "FN": 51,
+    "precision": 0.9042,
+    "recall": 0.9908,
+    "F1": 0.9455
+  },
+  {
+    "sample": "ecoli_0.1",
+    "f_true": 0.1,
+    "f_est": 0.10052,
+    "TP": 5431,
+    "FP": 583,
+    "FN": 104,
+    "precision": 0.9031,
+    "recall": 0.9812,
+    "F1": 0.9405
+  },
+  {
+    "sample": "ecoli_0.05",
+    "f_true": 0.05,
+    "f_est": 0.05063,
+    "TP": 5388,
+    "FP": 591,
+    "FN": 147,
+    "precision": 0.9012,
+    "recall": 0.9734,
+    "F1": 0.9359
+  },
+  {
+    "sample": "ecoli_0.01",
+    "f_true": 0.01,
+    "f_est": 0.01049,
+    "TP": 3377,
+    "FP": 58,
+    "FN": 2158,
+    "precision": 0.9831,
+    "recall": 0.6101,
+    "F1": 0.753
+  },
+  {
+    "sample": "ecoli_0.001",
+    "f_true": 0.001,
+    "f_est": 0.00149,
+    "TP": 1639,
+    "FP": 52,
+    "FN": 3896,
+    "precision": 0.9692,
+    "recall": 0.2961,
+    "F1": 0.4536
+  },
+  {
+    "sample": "ecoli_0",
+    "f_true": 0.0,
+    "f_est": 0.00047,
+    "TP": 143,
+    "FP": 54,
+    "FN": 5392,
+    "precision": 0.7259,
+    "recall": 0.0258,
+    "F1": 0.0499
+  }
+]
