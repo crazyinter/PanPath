@@ -1,0 +1,6 @@
+features,grouped_AUROC,grouped_AUPRC
+linear,0.708,0.615
+graph,0.842,0.792
+naive graph+mut,0.87,0.826
+mutation only,0.946,0.916
+mechanism-first fusion,0.964,0.942

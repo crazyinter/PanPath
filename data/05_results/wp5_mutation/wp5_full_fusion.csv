@@ -1,0 +1,4 @@
+features,n,n_R,AUROC,AUPRC,F1
+graph,7966,2410,0.926,0.8613,0.7871
+mutation,7966,2410,0.9654,0.9542,0.9445
+mechanism_first_fusion,7966,2410,0.9836,0.9702,0.9364

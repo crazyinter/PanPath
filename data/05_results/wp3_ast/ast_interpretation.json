@@ -1,0 +1,310 @@
+{
+  "ciprofloxacin": {
+    "known_amr_in_top50": 4,
+    "expected_random": 0.13,
+    "enrichment_x": 30.3,
+    "amr_coef_detail": [
+      {
+        "node": 7097,
+        "coef": 0.16717062153528336,
+        "family": [
+          "CTX-M beta-lactamase"
+        ]
+      },
+      {
+        "node": 15125,
+        "coef": 0.16129461329127523,
+        "family": [
+          "AAC(3)"
+        ]
+      },
+      {
+        "node": 10014,
+        "coef": 0.137708814760154,
+        "family": [
+          "TEM beta-lactamase"
+        ]
+      },
+      {
+        "node": 12199,
+        "coef": 0.10008735905110512,
+        "family": [
+          "ANT(3'')"
+        ]
+      }
+    ],
+    "top5_unlabeled_nodes": [
+      7142,
+      20132,
+      5484
+    ]
+  },
+  "ceftazidime": {
+    "known_amr_in_top50": 4,
+    "expected_random": 0.13,
+    "enrichment_x": 30.3,
+    "amr_coef_detail": [
+      {
+        "node": 7097,
+        "coef": 0.49319289496730545,
+        "family": [
+          "CTX-M beta-lactamase"
+        ]
+      },
+      {
+        "node": 2226,
+        "coef": 0.19239988364160063,
+        "family": [
+          "CMY beta-lactamase"
+        ]
+      },
+      {
+        "node": 6770,
+        "coef": 0.15316585899006627,
+        "family": [
+          "KPC beta-lactamase"
+        ]
+      },
+      {
+        "node": 13262,
+        "coef": 0.12970243865547953,
+        "family": [
+          "AAC(6');AAC(6')-Ib-cr"
+        ]
+      }
+    ],
+    "top5_unlabeled_nodes": [
+      7142,
+      5484,
+      10788,
+      19566
+    ]
+  },
+  "gentamicin": {
+    "known_amr_in_top50": 9,
+    "expected_random": 0.13,
+    "enrichment_x": 68.1,
+    "amr_coef_detail": [
+      {
+        "node": 15125,
+        "coef": 0.809823540946984,
+        "family": [
+          "AAC(3)"
+        ]
+      },
+      {
+        "node": 10014,
+        "coef": 0.20093440161081377,
+        "family": [
+          "TEM beta-lactamase"
+        ]
+      },
+      {
+        "node": 13262,
+        "coef": 0.18437850173657616,
+        "family": [
+          "AAC(6');AAC(6')-Ib-cr"
+        ]
+      },
+      {
+        "node": 19508,
+        "coef": 0.1738744705000816,
+        "family": [
+          "chloramphenicol acetyltransferase (CAT)"
+        ]
+      },
+      {
+        "node": 176,
+        "coef": 0.17049743239076717,
+        "family": [
+          "APH(4)"
+        ]
+      },
+      {
+        "node": 175,
+        "coef": 0.17049743239076717,
+        "family": [
+          "AAC(3)"
+        ]
+      },
+      {
+        "node": 7056,
+        "coef": 0.14764044257371875,
+        "family": [
+          "ANT(3'')"
+        ]
+      },
+      {
+        "node": 13874,
+        "coef": 0.14157215127989076,
+        "family": [
+          "OXA-1-like beta-lactamase"
+        ]
+      },
+      {
+        "node": 12201,
+        "coef": 0.13997199096136392,
+        "family": [
+          "APH(3')"
+        ]
+      }
+    ],
+    "top5_unlabeled_nodes": [
+      12202,
+      15128,
+      15126,
+      15127
+    ]
+  },
+  "ampicillin": {
+    "known_amr_in_top50": 4,
+    "expected_random": 0.13,
+    "enrichment_x": 30.3,
+    "amr_coef_detail": [
+      {
+        "node": 10014,
+        "coef": 0.7110702068188786,
+        "family": [
+          "TEM beta-lactamase"
+        ]
+      },
+      {
+        "node": 7081,
+        "coef": 0.2041293430877186,
+        "family": [
+          "APH(6)"
+        ]
+      },
+      {
+        "node": 7082,
+        "coef": 0.17861774943979034,
+        "family": [
+          "APH(3'')"
+        ]
+      },
+      {
+        "node": 7097,
+        "coef": 0.14097548736116527,
+        "family": [
+          "CTX-M beta-lactamase"
+        ]
+      }
+    ],
+    "top5_unlabeled_nodes": [
+      10013,
+      19566,
+      4443,
+      7534
+    ]
+  },
+  "trimethoprim/sulfamethoxazole": {
+    "known_amr_in_top50": 6,
+    "expected_random": 0.13,
+    "enrichment_x": 45.4,
+    "amr_coef_detail": [
+      {
+        "node": 7081,
+        "coef": 0.26067371793778593,
+        "family": [
+          "APH(6)"
+        ]
+      },
+      {
+        "node": 12199,
+        "coef": 0.24693691475005375,
+        "family": [
+          "ANT(3'')"
+        ]
+      },
+      {
+        "node": 10014,
+        "coef": 0.24381238558183707,
+        "family": [
+          "TEM beta-lactamase"
+        ]
+      },
+      {
+        "node": 7082,
+        "coef": 0.2356326066347592,
+        "family": [
+          "APH(3'')"
+        ]
+      },
+      {
+        "node": 12195,
+        "coef": 0.20069183709355395,
+        "family": [
+          "macrolide phosphotransferase (MPH)"
+        ]
+      },
+      {
+        "node": 17909,
+        "coef": 0.19818225792084493,
+        "family": [
+          "macrolide phosphotransferase (MPH)"
+        ]
+      }
+    ],
+    "top5_unlabeled_nodes": [
+      17763,
+      20829,
+      10426,
+      3100,
+      3102
+    ]
+  },
+  "meropenem": {
+    "known_amr_in_top50": 6,
+    "expected_random": 0.13,
+    "enrichment_x": 45.4,
+    "amr_coef_detail": [
+      {
+        "node": 10014,
+        "coef": 0.19904690674888287,
+        "family": [
+          "TEM beta-lactamase"
+        ]
+      },
+      {
+        "node": 6770,
+        "coef": 0.15768512582160737,
+        "family": [
+          "KPC beta-lactamase"
+        ]
+      },
+      {
+        "node": 10827,
+        "coef": 0.1364769074594667,
+        "family": [
+          "NDM beta-lactamase"
+        ]
+      },
+      {
+        "node": 10828,
+        "coef": 0.1364769074594667,
+        "family": [
+          "Bleomycin resistant protein"
+        ]
+      },
+      {
+        "node": 2226,
+        "coef": 0.10876446594762411,
+        "family": [
+          "CMY beta-lactamase"
+        ]
+      },
+      {
+        "node": 13262,
+        "coef": 0.10285747979233725,
+        "family": [
+          "AAC(6');AAC(6')-Ib-cr"
+        ]
+      }
+    ],
+    "top5_unlabeled_nodes": [
+      4852,
+      4952,
+      4949
+    ]
+  }
+}
