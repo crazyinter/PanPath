@@ -97,8 +97,8 @@ def build_cds_index(genome_dir: str | Path) -> dict[str, str]:
     index: dict[str, str] = {}
     base = Path(genome_dir)
     for sub in sorted(p for p in base.iterdir() if p.is_dir()):
-        fna = next(sub.glob("*_genomic.fna"), None)
-        gff = next(sub.glob("*_genomic.gff"), None)
+        fna = next(sub.glob("*_genomic.fna*"), None)
+        gff = next(sub.glob("*_genomic.gff*"), None)
         if fna is None or gff is None:
             continue
         index.update(extract_genome_cds(fna, gff))
