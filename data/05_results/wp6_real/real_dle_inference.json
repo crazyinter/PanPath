@@ -1,0 +1,23 @@
+{
+  "run": "ERR10298189",
+  "total_reads": 1012566,
+  "graph_aligned_reads": 1584,
+  "graph_hit_nodes": 1254,
+  "specific_hits": 558,
+  "shared_hits": 696,
+  "specific_reads": 678,
+  "shared_reads": 906,
+  "f_est": 0.00184,
+  "detected": false,
+  "hard_attributed_nodes": 558,
+  "depth_factor": 1.0,
+  "estimated_ecoli_reads": 1865,
+  "amr_probabilities": {
+    "ciprofloxacin": null,
+    "ceftazidime": null,
+    "gentamicin": null,
+    "ampicillin": null,
+    "trimethoprim/sulfamethoxazole": null,
+    "meropenem": null
+  }
+}
