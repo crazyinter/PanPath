@@ -1,0 +1,14 @@
+{
+  "per_species_nodes": {
+    "Blongum": 6,
+    "Btheta": 4,
+    "Cperfringens": 0,
+    "Ecloacae": 2026,
+    "Efaecalis": 5,
+    "Kpneumoniae": 1836,
+    "Pmirabilis": 336,
+    "Salmonella": 2215,
+    "Smarcescens": 922
+  },
+  "n_explainable": 3279
+}

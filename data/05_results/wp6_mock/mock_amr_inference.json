@@ -1,0 +1,422 @@
+[
+  {
+    "sample": "ecoli_0",
+    "f_est": 0.00047,
+    "antibiotic": "ciprofloxacin",
+    "true": "R",
+    "p_resistome": 0.936,
+    "call": "\u672a\u68c0\u51fa",
+    "correct": null,
+    "report": "\u5927\u80a0\u6746\u83cc\u672a\u68c0\u51fa\uff0c\u7fa4\u843d\u8010\u836f\u57fa\u56e0\u9633\u6027"
+  },
+  {
+    "sample": "ecoli_0",
+    "f_est": 0.00047,
+    "antibiotic": "ceftazidime",
+    "true": "R",
+    "p_resistome": 0.974,
+    "call": "\u672a\u68c0\u51fa",
+    "correct": null,
+    "report": "\u5927\u80a0\u6746\u83cc\u672a\u68c0\u51fa\uff0c\u7fa4\u843d\u8010\u836f\u57fa\u56e0\u9633\u6027"
+  },
+  {
+    "sample": "ecoli_0",
+    "f_est": 0.00047,
+    "antibiotic": "gentamicin",
+    "true": "R",
+    "p_resistome": 0.997,
+    "call": "\u672a\u68c0\u51fa",
+    "correct": null,
+    "report": "\u5927\u80a0\u6746\u83cc\u672a\u68c0\u51fa\uff0c\u7fa4\u843d\u8010\u836f\u57fa\u56e0\u9633\u6027"
+  },
+  {
+    "sample": "ecoli_0",
+    "f_est": 0.00047,
+    "antibiotic": "ampicillin",
+    "true": "R",
+    "p_resistome": 1.0,
+    "call": "\u672a\u68c0\u51fa",
+    "correct": null,
+    "report": "\u5927\u80a0\u6746\u83cc\u672a\u68c0\u51fa\uff0c\u7fa4\u843d\u8010\u836f\u57fa\u56e0\u9633\u6027"
+  },
+  {
+    "sample": "ecoli_0",
+    "f_est": 0.00047,
+    "antibiotic": "trimethoprim/sulfamethoxazole",
+    "true": "R",
+    "p_resistome": 1.0,
+    "call": "\u672a\u68c0\u51fa",
+    "correct": null,
+    "report": "\u5927\u80a0\u6746\u83cc\u672a\u68c0\u51fa\uff0c\u7fa4\u843d\u8010\u836f\u57fa\u56e0\u9633\u6027"
+  },
+  {
+    "sample": "ecoli_0",
+    "f_est": 0.00047,
+    "antibiotic": "meropenem",
+    "true": "S",
+    "p_resistome": 0.0,
+    "call": "\u672a\u68c0\u51fa",
+    "correct": null,
+    "report": "\u5927\u80a0\u6746\u83cc\u672a\u68c0\u51fa\uff0c\u7fa4\u843d\u8010\u836f\u57fa\u56e0\u9634\u6027"
+  },
+  {
+    "sample": "ecoli_0.001",
+    "f_est": 0.00149,
+    "antibiotic": "ciprofloxacin",
+    "true": "R",
+    "p_resistome": 0.98,
+    "call": "\u672a\u68c0\u51fa",
+    "correct": null,
+    "report": "\u5927\u80a0\u6746\u83cc\u672a\u68c0\u51fa\uff0c\u7fa4\u843d\u8010\u836f\u57fa\u56e0\u9633\u6027"
+  },
+  {
+    "sample": "ecoli_0.001",
+    "f_est": 0.00149,
+    "antibiotic": "ceftazidime",
+    "true": "R",
+    "p_resistome": 1.0,
+    "call": "\u672a\u68c0\u51fa",
+    "correct": null,
+    "report": "\u5927\u80a0\u6746\u83cc\u672a\u68c0\u51fa\uff0c\u7fa4\u843d\u8010\u836f\u57fa\u56e0\u9633\u6027"
+  },
+  {
+    "sample": "ecoli_0.001",
+    "f_est": 0.00149,
+    "antibiotic": "gentamicin",
+    "true": "R",
+    "p_resistome": 0.871,
+    "call": "\u672a\u68c0\u51fa",
+    "correct": null,
+    "report": "\u5927\u80a0\u6746\u83cc\u672a\u68c0\u51fa\uff0c\u7fa4\u843d\u8010\u836f\u57fa\u56e0\u9633\u6027"
+  },
+  {
+    "sample": "ecoli_0.001",
+    "f_est": 0.00149,
+    "antibiotic": "ampicillin",
+    "true": "R",
+    "p_resistome": 1.0,
+    "call": "\u672a\u68c0\u51fa",
+    "correct": null,
+    "report": "\u5927\u80a0\u6746\u83cc\u672a\u68c0\u51fa\uff0c\u7fa4\u843d\u8010\u836f\u57fa\u56e0\u9633\u6027"
+  },
+  {
+    "sample": "ecoli_0.001",
+    "f_est": 0.00149,
+    "antibiotic": "trimethoprim/sulfamethoxazole",
+    "true": "R",
+    "p_resistome": 1.0,
+    "call": "\u672a\u68c0\u51fa",
+    "correct": null,
+    "report": "\u5927\u80a0\u6746\u83cc\u672a\u68c0\u51fa\uff0c\u7fa4\u843d\u8010\u836f\u57fa\u56e0\u9633\u6027"
+  },
+  {
+    "sample": "ecoli_0.001",
+    "f_est": 0.00149,
+    "antibiotic": "meropenem",
+    "true": "S",
+    "p_resistome": 0.0,
+    "call": "\u672a\u68c0\u51fa",
+    "correct": null,
+    "report": "\u5927\u80a0\u6746\u83cc\u672a\u68c0\u51fa\uff0c\u7fa4\u843d\u8010\u836f\u57fa\u56e0\u9634\u6027"
+  },
+  {
+    "sample": "ecoli_0.01",
+    "f_est": 0.01049,
+    "antibiotic": "ciprofloxacin",
+    "true": "R",
+    "p_resistome": 1.0,
+    "call": "R",
+    "correct": true,
+    "report": "\u5927\u80a0\u6746\u83cc\u68c0\u51fa\uff0c\u8868\u578bR"
+  },
+  {
+    "sample": "ecoli_0.01",
+    "f_est": 0.01049,
+    "antibiotic": "ceftazidime",
+    "true": "R",
+    "p_resistome": 0.997,
+    "call": "R",
+    "correct": true,
+    "report": "\u5927\u80a0\u6746\u83cc\u68c0\u51fa\uff0c\u8868\u578bR"
+  },
+  {
+    "sample": "ecoli_0.01",
+    "f_est": 0.01049,
+    "antibiotic": "gentamicin",
+    "true": "R",
+    "p_resistome": 0.287,
+    "call": "S",
+    "correct": false,
+    "report": "\u5927\u80a0\u6746\u83cc\u68c0\u51fa\uff0c\u8868\u578bS"
+  },
+  {
+    "sample": "ecoli_0.01",
+    "f_est": 0.01049,
+    "antibiotic": "ampicillin",
+    "true": "R",
+    "p_resistome": 1.0,
+    "call": "R",
+    "correct": true,
+    "report": "\u5927\u80a0\u6746\u83cc\u68c0\u51fa\uff0c\u8868\u578bR"
+  },
+  {
+    "sample": "ecoli_0.01",
+    "f_est": 0.01049,
+    "antibiotic": "trimethoprim/sulfamethoxazole",
+    "true": "R",
+    "p_resistome": 1.0,
+    "call": "R",
+    "correct": true,
+    "report": "\u5927\u80a0\u6746\u83cc\u68c0\u51fa\uff0c\u8868\u578bR"
+  },
+  {
+    "sample": "ecoli_0.01",
+    "f_est": 0.01049,
+    "antibiotic": "meropenem",
+    "true": "S",
+    "p_resistome": 0.002,
+    "call": "S",
+    "correct": true,
+    "report": "\u5927\u80a0\u6746\u83cc\u68c0\u51fa\uff0c\u8868\u578bS"
+  },
+  {
+    "sample": "ecoli_0.05",
+    "f_est": 0.05063,
+    "antibiotic": "ciprofloxacin",
+    "true": "R",
+    "p_resistome": 1.0,
+    "call": "R",
+    "correct": true,
+    "report": "\u5927\u80a0\u6746\u83cc\u68c0\u51fa\uff0c\u8868\u578bR"
+  },
+  {
+    "sample": "ecoli_0.05",
+    "f_est": 0.05063,
+    "antibiotic": "ceftazidime",
+    "true": "R",
+    "p_resistome": 0.999,
+    "call": "R",
+    "correct": true,
+    "report": "\u5927\u80a0\u6746\u83cc\u68c0\u51fa\uff0c\u8868\u578bR"
+  },
+  {
+    "sample": "ecoli_0.05",
+    "f_est": 0.05063,
+    "antibiotic": "gentamicin",
+    "true": "R",
+    "p_resistome": 0.837,
+    "call": "R",
+    "correct": true,
+    "report": "\u5927\u80a0\u6746\u83cc\u68c0\u51fa\uff0c\u8868\u578bR"
+  },
+  {
+    "sample": "ecoli_0.05",
+    "f_est": 0.05063,
+    "antibiotic": "ampicillin",
+    "true": "R",
+    "p_resistome": 1.0,
+    "call": "R",
+    "correct": true,
+    "report": "\u5927\u80a0\u6746\u83cc\u68c0\u51fa\uff0c\u8868\u578bR"
+  },
+  {
+    "sample": "ecoli_0.05",
+    "f_est": 0.05063,
+    "antibiotic": "trimethoprim/sulfamethoxazole",
+    "true": "R",
+    "p_resistome": 1.0,
+    "call": "R",
+    "correct": true,
+    "report": "\u5927\u80a0\u6746\u83cc\u68c0\u51fa\uff0c\u8868\u578bR"
+  },
+  {
+    "sample": "ecoli_0.05",
+    "f_est": 0.05063,
+    "antibiotic": "meropenem",
+    "true": "S",
+    "p_resistome": 0.008,
+    "call": "S",
+    "correct": true,
+    "report": "\u5927\u80a0\u6746\u83cc\u68c0\u51fa\uff0c\u8868\u578bS"
+  },
+  {
+    "sample": "ecoli_0.1",
+    "f_est": 0.10052,
+    "antibiotic": "ciprofloxacin",
+    "true": "R",
+    "p_resistome": 1.0,
+    "call": "R",
+    "correct": true,
+    "report": "\u5927\u80a0\u6746\u83cc\u68c0\u51fa\uff0c\u8868\u578bR"
+  },
+  {
+    "sample": "ecoli_0.1",
+    "f_est": 0.10052,
+    "antibiotic": "ceftazidime",
+    "true": "R",
+    "p_resistome": 1.0,
+    "call": "R",
+    "correct": true,
+    "report": "\u5927\u80a0\u6746\u83cc\u68c0\u51fa\uff0c\u8868\u578bR"
+  },
+  {
+    "sample": "ecoli_0.1",
+    "f_est": 0.10052,
+    "antibiotic": "gentamicin",
+    "true": "R",
+    "p_resistome": 0.632,
+    "call": "R",
+    "correct": true,
+    "report": "\u5927\u80a0\u6746\u83cc\u68c0\u51fa\uff0c\u8868\u578bR"
+  },
+  {
+    "sample": "ecoli_0.1",
+    "f_est": 0.10052,
+    "antibiotic": "ampicillin",
+    "true": "R",
+    "p_resistome": 1.0,
+    "call": "R",
+    "correct": true,
+    "report": "\u5927\u80a0\u6746\u83cc\u68c0\u51fa\uff0c\u8868\u578bR"
+  },
+  {
+    "sample": "ecoli_0.1",
+    "f_est": 0.10052,
+    "antibiotic": "trimethoprim/sulfamethoxazole",
+    "true": "R",
+    "p_resistome": 1.0,
+    "call": "R",
+    "correct": true,
+    "report": "\u5927\u80a0\u6746\u83cc\u68c0\u51fa\uff0c\u8868\u578bR"
+  },
+  {
+    "sample": "ecoli_0.1",
+    "f_est": 0.10052,
+    "antibiotic": "meropenem",
+    "true": "S",
+    "p_resistome": 0.056,
+    "call": "S",
+    "correct": true,
+    "report": "\u5927\u80a0\u6746\u83cc\u68c0\u51fa\uff0c\u8868\u578bS"
+  },
+  {
+    "sample": "ecoli_0.5",
+    "f_est": 0.50062,
+    "antibiotic": "ciprofloxacin",
+    "true": "R",
+    "p_resistome": 1.0,
+    "call": "R",
+    "correct": true,
+    "report": "\u5927\u80a0\u6746\u83cc\u68c0\u51fa\uff0c\u8868\u578bR"
+  },
+  {
+    "sample": "ecoli_0.5",
+    "f_est": 0.50062,
+    "antibiotic": "ceftazidime",
+    "true": "R",
+    "p_resistome": 1.0,
+    "call": "R",
+    "correct": true,
+    "report": "\u5927\u80a0\u6746\u83cc\u68c0\u51fa\uff0c\u8868\u578bR"
+  },
+  {
+    "sample": "ecoli_0.5",
+    "f_est": 0.50062,
+    "antibiotic": "gentamicin",
+    "true": "R",
+    "p_resistome": 0.594,
+    "call": "R",
+    "correct": true,
+    "report": "\u5927\u80a0\u6746\u83cc\u68c0\u51fa\uff0c\u8868\u578bR"
+  },
+  {
+    "sample": "ecoli_0.5",
+    "f_est": 0.50062,
+    "antibiotic": "ampicillin",
+    "true": "R",
+    "p_resistome": 1.0,
+    "call": "R",
+    "correct": true,
+    "report": "\u5927\u80a0\u6746\u83cc\u68c0\u51fa\uff0c\u8868\u578bR"
+  },
+  {
+    "sample": "ecoli_0.5",
+    "f_est": 0.50062,
+    "antibiotic": "trimethoprim/sulfamethoxazole",
+    "true": "R",
+    "p_resistome": 1.0,
+    "call": "R",
+    "correct": true,
+    "report": "\u5927\u80a0\u6746\u83cc\u68c0\u51fa\uff0c\u8868\u578bR"
+  },
+  {
+    "sample": "ecoli_0.5",
+    "f_est": 0.50062,
+    "antibiotic": "meropenem",
+    "true": "S",
+    "p_resistome": 0.148,
+    "call": "S",
+    "correct": true,
+    "report": "\u5927\u80a0\u6746\u83cc\u68c0\u51fa\uff0c\u8868\u578bS"
+  },
+  {
+    "sample": "ecoli_1",
+    "f_est": 0.99987,
+    "antibiotic": "ciprofloxacin",
+    "true": "R",
+    "p_resistome": 0.993,
+    "call": "R",
+    "correct": true,
+    "report": "\u5927\u80a0\u6746\u83cc\u68c0\u51fa\uff0c\u8868\u578bR"
+  },
+  {
+    "sample": "ecoli_1",
+    "f_est": 0.99987,
+    "antibiotic": "ceftazidime",
+    "true": "R",
+    "p_resistome": 0.964,
+    "call": "R",
+    "correct": true,
+    "report": "\u5927\u80a0\u6746\u83cc\u68c0\u51fa\uff0c\u8868\u578bR"
+  },
+  {
+    "sample": "ecoli_1",
+    "f_est": 0.99987,
+    "antibiotic": "gentamicin",
+    "true": "R",
+    "p_resistome": 0.143,
+    "call": "S",
+    "correct": false,
+    "report": "\u5927\u80a0\u6746\u83cc\u68c0\u51fa\uff0c\u8868\u578bS"
+  },
+  {
+    "sample": "ecoli_1",
+    "f_est": 0.99987,
+    "antibiotic": "ampicillin",
+    "true": "R",
+    "p_resistome": 1.0,
+    "call": "R",
+    "correct": true,
+    "report": "\u5927\u80a0\u6746\u83cc\u68c0\u51fa\uff0c\u8868\u578bR"
+  },
+  {
+    "sample": "ecoli_1",
+    "f_est": 0.99987,
+    "antibiotic": "trimethoprim/sulfamethoxazole",
+    "true": "R",
+    "p_resistome": 0.87,
+    "call": "R",
+    "correct": true,
+    "report": "\u5927\u80a0\u6746\u83cc\u68c0\u51fa\uff0c\u8868\u578bR"
+  },
+  {
+    "sample": "ecoli_1",
+    "f_est": 0.99987,
+    "antibiotic": "meropenem",
+    "true": "S",
+    "p_resistome": 0.027,
+    "call": "S",
+    "correct": true,
+    "report": "\u5927\u80a0\u6746\u83cc\u68c0\u51fa\uff0c\u8868\u578bS"
+  }
+]
