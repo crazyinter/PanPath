@@ -112,6 +112,8 @@ def train_node_repr(variant, seed, esm, kmer, struct, node_labels, rels,
     if rel_key is not None:
         ei, rt, _, ew = rels[rel_key]
         ei, rt, ew = ei.to(device), rt.to(device), ew.to(device)
+    else:
+        ei = rt = ew = None
     for _ in range(epochs):
         enc.train(); head.train(); opt.zero_grad()
         h = enc(esm, kmer, struct, ei, rt, ew, walks)
@@ -244,7 +246,13 @@ def main():
             if cfg == "esm_mean":
                 m = run_esm_mean(esm_np, split)
             else:
-                node_variant = cfg.split("_")[0]
+                cfg_to_node = {
+                    "full_pma": "full", "full_mean": "full",
+                    "no_hyper_pma": "no_hyper",
+                    "no_cooccur_pma": "no_cooccur",
+                    "no_graph_pma": "no_graph",
+                }
+                node_variant = cfg_to_node[cfg]
                 mean_pool = cfg.endswith("mean")
                 key = (node_variant, seed)
                 if key not in repr_cache:
