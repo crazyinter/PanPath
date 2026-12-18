@@ -7,6 +7,7 @@ from panpath.wp2_annotation.relations import (
     REL_SKELETON,
     REL_COOCCUR,
     build_relation_edge_index,
+    build_relation_edge_index_robust,
 )
 from panpath.wp2_annotation.rpgat import RPGATConv
 
@@ -14,6 +15,7 @@ __all__ = [
     "REL_SKELETON",
     "REL_COOCCUR",
     "build_relation_edge_index",
+    "build_relation_edge_index_robust",
     "RPGATConv",
     "HypergraphTransformer",
     "build_hyperedges",

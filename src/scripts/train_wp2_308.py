@@ -28,7 +28,10 @@ from torch import nn
 from sklearn.metrics import average_precision_score, f1_score
 
 from panpath.features import GatedFusion
-from panpath.wp2_annotation import build_relation_edge_index
+from panpath.wp2_annotation import (
+    build_relation_edge_index,
+    build_relation_edge_index_robust,
+)
 from panpath.wp2_annotation.model import PanPathEncoder
 from panpath.wp2_annotation.multilabel import FocalLoss, MultiLabelHead
 
@@ -36,7 +39,8 @@ PROC = PROJECT_ROOT / "data/03_processed"
 FEAT = PROC / "features_308"
 RESULTS = PROJECT_ROOT / "data/05_results/wp2_308"
 HIDDEN = 256
-VARIANTS = ["full", "no_hyper", "no_cooccur", "no_graph_fusion", "esm_only"]
+VARIANTS = ["full", "full_robust", "no_hyper", "no_cooccur",
+            "no_graph_fusion", "esm_only"]
 
 
 class MLPFusionEncoder(nn.Module):
@@ -93,10 +97,14 @@ def load_inputs(device):
     edge_index, rel_type, num_rel, edge_w = build_relation_edge_index(
         data.edge_index, data.pav, top_k=10
     )
+    rb_edge, rb_rel, rb_nrel, rb_w = build_relation_edge_index_robust(
+        data.edge_index, data.pav, top_k=10
+    )
     sk_rel = torch.zeros(data.edge_index.size(1), dtype=torch.long)
     sk_w = torch.ones(data.edge_index.size(1))
     relations = {
         "both": (edge_index, rel_type, edge_w, num_rel),
+        "robust": (rb_edge, rb_rel, rb_w, rb_nrel),
         "skeleton": (data.edge_index, sk_rel, sk_w, 1),
     }
     tensors = [esm, kmer, struct, labels]
@@ -112,12 +120,11 @@ def split_labeled(labels, seed=2024):
 
 
 def build_model(variant, esm_dim, kmer_dim, struct_dim, relations):
-    if variant in ("full", "no_hyper"):
-        _, _, _, num_rel = relations["both"]
+    if variant in ("full", "full_robust", "no_hyper"):
         return PanPathEncoder(
-            esm_dim, kmer_dim, struct_dim, HIDDEN, num_relations=num_rel,
+            esm_dim, kmer_dim, struct_dim, HIDDEN, num_relations=2,
             gnn_layers=3, heads=4, dropout=0.2,
-            use_hypergraph=(variant == "full"),
+            use_hypergraph=(variant != "no_hyper"),
         )
     if variant == "no_cooccur":
         return PanPathEncoder(
@@ -158,7 +165,12 @@ def evaluate(logits, labels, idx):
 def run_one(variant, seed, esm, kmer, struct, labels, relations, walks,
             epochs):
     torch.manual_seed(seed); np.random.seed(seed)
-    rel_key = "skeleton" if variant == "no_cooccur" else "both"
+    if variant == "no_cooccur":
+        rel_key = "skeleton"
+    elif variant == "full_robust":
+        rel_key = "robust"
+    else:
+        rel_key = "both"
     edge_index, rel_type, edge_w, _ = relations[rel_key]
     edge_index = edge_index.to(esm.device)
     rel_type = rel_type.to(esm.device)
