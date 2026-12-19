@@ -1,0 +1,31 @@
+loaded training evidence: 9412 genomes
+done amoxicillin: n=544 R=478
+done amoxycillin_clavulanic_acid: n=450 R=391
+done cefepime: n=678 R=205
+done ceftazidime: n=652 R=212
+done chloramphenicol: n=709 R=53
+done ciprofloxacin: n=696 R=266
+done gentamicin: n=532 R=177
+done meropenem: n=701 R=14
+
+=== MIC-derived external validation (Liverpool) ===
+graph: mean AUROC=0.840 AUPRC=0.760 balancedAcc=0.765
+linear: mean AUROC=0.704 AUPRC=0.573 balancedAcc=0.652
+
+                  antibiotic   view  n_ext  n_R_ext    auroc    auprc  balanced_accuracy  internal_auprc
+                amoxicillin  graph    544      478 0.804932 0.962700           0.768448        0.928050
+                amoxicillin linear    544      478 0.615253 0.918987           0.549227        0.717191
+amoxycillin_clavulanic_acid  graph    450      391 0.679137 0.925129           0.594933        0.600937
+amoxycillin_clavulanic_acid linear    450      391 0.359834 0.823871           0.373445        0.553214
+                   cefepime  graph    678      205 0.886959 0.791386           0.746176        0.669535
+                   cefepime linear    678      205 0.783179 0.565691           0.719987        0.464127
+                ceftazidime  graph    652      212 0.919886 0.863702           0.856368        0.768431
+                ceftazidime linear    652      212 0.812543 0.638857           0.744661        0.385590
+            chloramphenicol  graph    709       53 0.748993 0.297430           0.699839        0.920229
+            chloramphenicol linear    709       53 0.686148 0.155095           0.666590        0.694132
+              ciprofloxacin  graph    696      266 0.935295 0.926092           0.876692        0.862811
+              ciprofloxacin linear    696      266 0.924069 0.895534           0.866323        0.725886
+                 gentamicin  graph    532      177 0.876040 0.829165           0.800923        0.840212
+                 gentamicin linear    532      177 0.711626 0.461395           0.655757        0.331163
+                  meropenem  graph    701       14 0.865565 0.487217           0.774069        0.236298
+                  meropenem linear    701       14 0.742774 0.121869           0.641454        0.058126
