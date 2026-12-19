@@ -1,0 +1,66 @@
+[
+  {
+    "fraction": 0.005,
+    "f_est": 0.00555,
+    "detected": true,
+    "node_precision": 0.8617,
+    "phenotype_correct": 5,
+    "phenotype_total": 6
+  },
+  {
+    "fraction": 0.008,
+    "f_est": 0.00839,
+    "detected": true,
+    "node_precision": 0.8753,
+    "phenotype_correct": 6,
+    "phenotype_total": 6
+  },
+  {
+    "fraction": 0.012,
+    "f_est": 0.01261,
+    "detected": true,
+    "node_precision": 0.8896,
+    "phenotype_correct": 6,
+    "phenotype_total": 6
+  },
+  {
+    "fraction": 0.015,
+    "f_est": 0.01532,
+    "detected": true,
+    "node_precision": 0.8933,
+    "phenotype_correct": 6,
+    "phenotype_total": 6
+  },
+  {
+    "fraction": 0.02,
+    "f_est": 0.02066,
+    "detected": true,
+    "node_precision": 0.8982,
+    "phenotype_correct": 5,
+    "phenotype_total": 6
+  },
+  {
+    "fraction": 0.03,
+    "f_est": 0.03031,
+    "detected": true,
+    "node_precision": 0.9037,
+    "phenotype_correct": 6,
+    "phenotype_total": 6
+  },
+  {
+    "fraction": 0.04,
+    "f_est": 0.04007,
+    "detected": true,
+    "node_precision": 0.9054,
+    "phenotype_correct": 6,
+    "phenotype_total": 6
+  },
+  {
+    "fraction": 0.05,
+    "f_est": 0.05026,
+    "detected": true,
+    "node_precision": 0.907,
+    "phenotype_correct": 5,
+    "phenotype_total": 6
+  }
+]
