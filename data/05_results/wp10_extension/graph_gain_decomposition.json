@@ -1,0 +1,151 @@
+{
+  "per_antibiotic": {
+    "linear_LR": {
+      "ampicillin": {
+        "auroc": 0.6574758627178507,
+        "auprc": 0.732192141313317
+      },
+      "ciprofloxacin": {
+        "auroc": 0.8499731816849231,
+        "auprc": 0.6818126483256918
+      },
+      "gentamicin": {
+        "auroc": 0.7070426674083131,
+        "auprc": 0.29868051648096183
+      },
+      "ceftazidime": {
+        "auroc": 0.6125471765292316,
+        "auprc": 0.24670468667828385
+      },
+      "tetracycline": {
+        "auroc": 0.6715577370188581,
+        "auprc": 0.8651618951021351
+      },
+      "trimethoprim": {
+        "auroc": 0.5691127514835722,
+        "auprc": 0.5118827279830178
+      },
+      "imipenem": {
+        "auroc": 0.7743133325474478,
+        "auprc": 0.22871270033602578
+      },
+      "meropenem": {
+        "auroc": 0.5402520576131687,
+        "auprc": 0.0713568444547151
+      }
+    },
+    "graph_direct_LR": {
+      "ampicillin": {
+        "auroc": 0.9020956371952986,
+        "auprc": 0.9296853126002447
+      },
+      "ciprofloxacin": {
+        "auroc": 0.9317632126009434,
+        "auprc": 0.8596119458907042
+      },
+      "gentamicin": {
+        "auroc": 0.9274218516322342,
+        "auprc": 0.7370987238085607
+      },
+      "ceftazidime": {
+        "auroc": 0.9035284483372499,
+        "auprc": 0.6550067211680161
+      },
+      "tetracycline": {
+        "auroc": 0.8734693877551021,
+        "auprc": 0.954741958372842
+      },
+      "trimethoprim": {
+        "auroc": 0.8118396294688088,
+        "auprc": 0.7474271900195446
+      },
+      "imipenem": {
+        "auroc": 0.8937286337380643,
+        "auprc": 0.6774971286085698
+      },
+      "meropenem": {
+        "auroc": 0.7479423868312757,
+        "auprc": 0.16925322631633496
+      }
+    },
+    "graph_hop1_LR": {
+      "ampicillin": {
+        "auroc": 0.8974726420010422,
+        "auprc": 0.926693135612134
+      },
+      "ciprofloxacin": {
+        "auroc": 0.9295211348311613,
+        "auprc": 0.853776245183251
+      },
+      "gentamicin": {
+        "auroc": 0.9259341858768834,
+        "auprc": 0.7278294961337638
+      },
+      "ceftazidime": {
+        "auroc": 0.8967842816112417,
+        "auprc": 0.6323024974127204
+      },
+      "tetracycline": {
+        "auroc": 0.8669077757685353,
+        "auprc": 0.9515718720958034
+      },
+      "trimethoprim": {
+        "auroc": 0.8070632508322477,
+        "auprc": 0.7440273035453171
+      },
+      "imipenem": {
+        "auroc": 0.8967935871743486,
+        "auprc": 0.6727776231131726
+      },
+      "meropenem": {
+        "auroc": 0.7453703703703703,
+        "auprc": 0.15301217032782674
+      }
+    },
+    "graph_hop2_LR": {
+      "ampicillin": {
+        "auroc": 0.8940257512593365,
+        "auprc": 0.9244309153907174
+      },
+      "ciprofloxacin": {
+        "auroc": 0.9276122038325204,
+        "auprc": 0.8495173375150014
+      },
+      "gentamicin": {
+        "auroc": 0.9239742452785634,
+        "auprc": 0.719596248838754
+      },
+      "ceftazidime": {
+        "auroc": 0.8910637565572409,
+        "auprc": 0.6118357315972596
+      },
+      "tetracycline": {
+        "auroc": 0.8623611469904418,
+        "auprc": 0.9491639039807782
+      },
+      "trimethoprim": {
+        "auroc": 0.8048198002605296,
+        "auprc": 0.7406064163570893
+      },
+      "imipenem": {
+        "auroc": 0.8992691264882706,
+        "auprc": 0.6702611478017712
+      },
+      "meropenem": {
+        "auroc": 0.7424125514403291,
+        "auprc": 0.13988103662611445
+      }
+    }
+  },
+  "decomposition": {
+    "mean_auprc": {
+      "linear_LR": 0.4545630200842685,
+      "graph_direct_LR": 0.7162902758481022,
+      "graph_hop1_LR": 0.7077487929279986,
+      "graph_hop2_LR": 0.7006615922634356
+    },
+    "coverage_gain_direct_minus_linear": 0.2617272557638337,
+    "topology_gain_hop1_minus_direct": -0.008541482920103594,
+    "topology_gain_hop2_minus_direct": -0.015628683584666625
+  }
+}

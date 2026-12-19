@@ -1,0 +1,12 @@
+loaded 2000 genomes, 19857 features
+ampicillin: graph raw ECE 0.089 isotonic ECE 0.041 (272s)
+ciprofloxacin: graph raw ECE 0.077 isotonic ECE 0.030 (235s)
+gentamicin: graph raw ECE 0.075 isotonic ECE 0.026 (300s)
+ceftazidime: graph raw ECE 0.067 isotonic ECE 0.038 (260s)
+tetracycline: graph raw ECE 0.103 isotonic ECE 0.054 (23s)
+trimethoprim: graph raw ECE 0.178 isotonic ECE 0.128 (28s)
+imipenem: graph raw ECE 0.028 isotonic ECE 0.019 (53s)
+meropenem: graph raw ECE 0.020 isotonic ECE 0.002 (177s)
+
+Pooled graph ECE: {'raw': 0.0667, 'platt': 0.0123, 'isotonic': 0.0154}
+Pooled graph Brier: {'raw': 0.0895, 'platt': 0.0802, 'isotonic': 0.0807}

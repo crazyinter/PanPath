@@ -1,0 +1,45 @@
+focal      seed=11  micro_f1=0.5303 macro_f1=0.1539 micro_auprc=0.6249 macro_auprc=0.3664
+focal      seed=22  micro_f1=0.6310 macro_f1=0.3724 micro_auprc=0.7352 macro_auprc=0.5294
+focal      seed=33  micro_f1=0.5323 macro_f1=0.1646 micro_auprc=0.6204 macro_auprc=0.3852
+plain_bce  seed=11  micro_f1=0.4783 macro_f1=0.1063 micro_auprc=0.5717 macro_auprc=0.3254
+plain_bce  seed=22  micro_f1=0.5416 macro_f1=0.1458 micro_auprc=0.6266 macro_auprc=0.3814
+plain_bce  seed=33  micro_f1=0.5307 macro_f1=0.1460 micro_auprc=0.6294 macro_auprc=0.3972
+
+ {
+  "focal": {
+    "micro_f1": [
+      0.564549036023135,
+      0.04700606069223561
+    ],
+    "macro_f1": [
+      0.23031167069646677,
+      0.10058995732706641
+    ],
+    "micro_auprc": [
+      0.6601582541096215,
+      0.053118673414170633
+    ],
+    "macro_auprc": [
+      0.4269762806328911,
+      0.07280275661486205
+    ]
+  },
+  "plain_bce": {
+    "micro_f1": [
+      0.516846346455959,
+      0.027648680786523355
+    ],
+    "macro_f1": [
+      0.13271266040549115,
+      0.018674198773232408
+    ],
+    "micro_auprc": [
+      0.6092377530573285,
+      0.02653351281599751
+    ],
+    "macro_auprc": [
+      0.3679991832185503,
+      0.030775247656950947
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "run": "ERR12778389",
+    "input_reads": 4920,
+    "graph_mapped_reads": 3336,
+    "graph_nodes": 1561,
+    "graph_mean_ident": 0.5486108660697937,
+    "linear_mapped_reads": 2343,
+    "linear_nodes": 1322,
+    "linear_mean_ident": 0.5355387926101685
+  },
+  {
+    "run": "ERR12778390",
+    "input_reads": 3194,
+    "graph_mapped_reads": 1894,
+    "graph_nodes": 1311,
+    "graph_mean_ident": 0.6076892614364624,
+    "linear_mapped_reads": 1616,
+    "linear_nodes": 1121,
+    "linear_mean_ident": 0.6584169864654541
+  },
+  {
+    "run": "ERR12778391",
+    "input_reads": 943,
+    "graph_mapped_reads": 664,
+    "graph_nodes": 589,
+    "graph_mean_ident": 0.5448204874992371,
+    "linear_mapped_reads": 567,
+    "linear_nodes": 506,
+    "linear_mean_ident": 0.5382431745529175
+  },
+  {
+    "run": "ERR12778392",
+    "input_reads": 261801,
+    "graph_mapped_reads": 256064,
+    "graph_nodes": 4982,
+    "graph_mean_ident": 0.6208121180534363,
+    "linear_mapped_reads": 196752,
+    "linear_nodes": 3631,
+    "linear_mean_ident": 0.5964944958686829
+  }
+]

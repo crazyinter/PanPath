@@ -1,0 +1,59 @@
+{
+  "auroc": {
+    "n_antibiotics": 33,
+    "n_graph_wins": 33,
+    "n_ties": 0,
+    "wilcoxon_W": 0.0,
+    "p_two_sided": 2.3283064365386963e-10,
+    "p_one_sided_greater": 1.1641532182693481e-10,
+    "rank_biserial_r": 1.0,
+    "mean_diff": 0.16339428776545697,
+    "median_diff": 0.17202167627555887,
+    "sd_diff": 0.0621399984842636,
+    "cohen_dz": 2.62945432492785,
+    "bootstrap_ci95_mean_diff": [
+      0.14232459506077774,
+      0.18443758398828938
+    ],
+    "min_diff": 0.045239418190943015,
+    "max_diff": 0.2733291524323491
+  },
+  "auprc": {
+    "n_antibiotics": 33,
+    "n_graph_wins": 33,
+    "n_ties": 0,
+    "wilcoxon_W": 0.0,
+    "p_two_sided": 2.3283064365386963e-10,
+    "p_one_sided_greater": 1.1641532182693481e-10,
+    "rank_biserial_r": 1.0,
+    "mean_diff": 0.2157661483298894,
+    "median_diff": 0.1781722081137951,
+    "sd_diff": 0.11939892491644293,
+    "cohen_dz": 1.8071029406745969,
+    "bootstrap_ci95_mean_diff": [
+      0.17730516813950145,
+      0.25596824028285486
+    ],
+    "min_diff": 0.04388076189426038,
+    "max_diff": 0.5090495224701117
+  },
+  "f1": {
+    "n_antibiotics": 33,
+    "n_graph_wins": 32,
+    "n_ties": 0,
+    "wilcoxon_W": 1.0,
+    "p_two_sided": 4.656612873077393e-10,
+    "p_one_sided_greater": 2.3283064365386963e-10,
+    "rank_biserial_r": 0.9964349376114082,
+    "mean_diff": 0.17526488741864094,
+    "median_diff": 0.156866413999179,
+    "sd_diff": 0.09984428126435944,
+    "cohen_dz": 1.7553823333615777,
+    "bootstrap_ci95_mean_diff": [
+      0.14295813065067692,
+      0.20946861102298264
+    ],
+    "min_diff": -0.017339167071787398,
+    "max_diff": 0.43217237308146395
+  }
+}

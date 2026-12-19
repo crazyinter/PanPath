@@ -16,6 +16,15 @@ data/04_external/*
 graphs/*
 !**/.gitkeep
 
+# 外部原始数据（保留元数据，不提交基因组/reads/压缩包/中间证据）
+data/06_external/**/genomes/
+data/06_external/**/evidence/
+data/06_external/**/ecoli_fastq/
+data/06_external/**/__MACOSX/
+data/06_external/**/*.zip
+data/06_external/**/record_page.html
+data/06_external/**/supp.docx
+
 # 模型权重
 *.pt
 *.ckpt

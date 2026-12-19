@@ -1,0 +1,33 @@
+loaded training evidence: 9412 genomes
+done amoxicillin/clavulanic acid: n=724 R=491
+done ampicillin: n=719 R=649
+done cefoxitin: n=718 R=117
+done ciprofloxacin: n=721 R=275
+done ertapenem: n=697 R=163
+done gentamicin: n=731 R=182
+done meropenem: n=667 R=120
+done piperacillin/tazobactam: n=634 R=191
+
+=== External validation (Liverpool) ===
+
+graph: mean AUROC=0.838 AUPRC=0.772 balancedAcc=0.767
+
+linear: mean AUROC=0.640 AUPRC=0.526 balancedAcc=0.625
+
+                  antibiotic   view  n_ext  n_R_ext    auroc    auprc  balanced_accuracy  internal_auprc
+amoxicillin/clavulanic acid  graph    724      491 0.760793 0.871669           0.696455        0.672848
+amoxicillin/clavulanic acid linear    724      491 0.565877 0.741772           0.545842        0.434531
+                 ampicillin  graph    719      649 0.883777 0.982487           0.830453        0.957024
+                 ampicillin linear    719      649 0.717367 0.955079           0.676799        0.780431
+                  cefoxitin  graph    718      117 0.648563 0.393044           0.628134        0.785172
+                  cefoxitin linear    718      117 0.595247 0.307119           0.589793        0.470613
+              ciprofloxacin  graph    721      275 0.936559 0.914682           0.873188        0.862811
+              ciprofloxacin linear    721      275 0.923661 0.887898           0.860281        0.725886
+                  ertapenem  graph    697      163 0.943315 0.899701           0.865128        0.722618
+                  ertapenem linear    697      163 0.592082 0.354658           0.586642        0.377693
+                 gentamicin  graph    731      182 0.947217 0.886786           0.888424        0.840212
+                 gentamicin linear    731      182 0.742379 0.399544           0.692208        0.331163
+                  meropenem  graph    667      120 0.681901 0.376041           0.533440        0.236298
+                  meropenem linear    667      120 0.448096 0.192854           0.497281        0.058126
+    piperacillin/tazobactam  graph    634      191 0.899259 0.852043           0.822161        0.484065
+    piperacillin/tazobactam linear    634      191 0.531538 0.368401           0.551866        0.163485

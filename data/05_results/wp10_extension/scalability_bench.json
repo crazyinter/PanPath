@@ -1,0 +1,16 @@
+[
+  {"n_reads": 100000, "wgsim_seconds": .360963541, "anchor_seconds": 0.31,
+   "max_rss_kbytes": 148992, "anchored_nodes": 5278, "paf_records": 91439}
+,
+  {"n_reads": 300000, "wgsim_seconds": .766287927, "anchor_seconds": 0.61,
+   "max_rss_kbytes": 228056, "anchored_nodes": 5384, "paf_records": 274082}
+,
+  {"n_reads": 500000, "wgsim_seconds": 1.215053186, "anchor_seconds": 0.96,
+   "max_rss_kbytes": 303624, "anchored_nodes": 5393, "paf_records": 456659}
+,
+  {"n_reads": 1000000, "wgsim_seconds": 4.819780536, "anchor_seconds": 1.78,
+   "max_rss_kbytes": 498708, "anchored_nodes": 5434, "paf_records": 912512}
+,
+  {"n_reads": 2000000, "wgsim_seconds": 4.504613242, "anchor_seconds": 3.38,
+   "max_rss_kbytes": 886284, "anchored_nodes": 5460, "paf_records": 1826144}
+]

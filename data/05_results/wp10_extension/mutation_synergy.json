@@ -1,0 +1,131 @@
+{
+  "n_genomes_with_cipro_label": 7966,
+  "wild_type": {
+    "gyrA_83": "S",
+    "gyrA_87": "D",
+    "parC_80": "S",
+    "parC_84": "E",
+    "parE_476": "D"
+  },
+  "group_stats": {
+    "none": {
+      "n": 5191,
+      "n_resistant": 101,
+      "resistance_rate": 0.01945675207089193,
+      "wilson95_ci": [
+        0.016039230866535706,
+        0.02358499944685826
+      ]
+    },
+    "gyrA_only": {
+      "n": 503,
+      "n_resistant": 95,
+      "resistance_rate": 0.18886679920477137,
+      "wilson95_ci": [
+        0.15706789947949648,
+        0.22538215986843393
+      ]
+    },
+    "parC_only": {
+      "n": 2,
+      "n_resistant": 2,
+      "resistance_rate": 1.0,
+      "wilson95_ci": [
+        0.34237195288961925,
+        1.0
+      ]
+    },
+    "both_gyrA_parC": {
+      "n": 2270,
+      "n_resistant": 2212,
+      "resistance_rate": 0.9744493392070485,
+      "wilson95_ci": [
+        0.9671127258701254,
+        0.9801828113387988
+      ]
+    }
+  },
+  "dose_by_n_mut_sites": {
+    "0": {
+      "n": 5190,
+      "n_resistant": 101,
+      "resistance_rate": 0.019460500963391136,
+      "wilson95_ci": [
+        0.016042326135809526,
+        0.023589533257052972
+      ]
+    },
+    "1": {
+      "n": 497,
+      "n_resistant": 94,
+      "resistance_rate": 0.1891348088531187,
+      "wilson95_ci": [
+        0.15713867644791438,
+        0.2258997931999743
+      ]
+    },
+    "2": {
+      "n": 70,
+      "n_resistant": 46,
+      "resistance_rate": 0.6571428571428571,
+      "wilson95_ci": [
+        0.5403933101563949,
+        0.7575417291710302
+      ]
+    },
+    "3": {
+      "n": 1431,
+      "n_resistant": 1399,
+      "resistance_rate": 0.9776380153738644,
+      "wilson95_ci": [
+        0.9686024117141223,
+        0.9841159928818972
+      ]
+    },
+    "4": {
+      "n": 778,
+      "n_resistant": 770,
+      "resistance_rate": 0.9897172236503856,
+      "wilson95_ci": [
+        0.9798413693974609,
+        0.9947806000654073
+      ]
+    }
+  },
+  "spearman_sites_vs_resistance": {
+    "rho": 0.8882715325097416,
+    "p": 0.0
+  },
+  "specific_gyrA83_parC80": {
+    "gyrA83=A|parC80=S": {
+      "n": 46,
+      "n_resistant": 2,
+      "resistance_rate": 0.043478260869565216
+    },
+    "gyrA83=L|parC80=I": {
+      "n": 2202,
+      "n_resistant": 2157,
+      "resistance_rate": 0.9795640326975477
+    },
+    "gyrA83=L|parC80=R": {
+      "n": 38,
+      "n_resistant": 32,
+      "resistance_rate": 0.8421052631578947
+    },
+    "gyrA83=L|parC80=S": {
+      "n": 429,
+      "n_resistant": 92,
+      "resistance_rate": 0.21445221445221446
+    },
+    "gyrA83=S|parC80=S": {
+      "n": 5204,
+      "n_resistant": 109,
+      "resistance_rate": 0.02094542659492698
+    }
+  },
+  "chi_square_groups": {
+    "chi2": 6863.621344437312,
+    "p": 0.0,
+    "dof": 3
+  }
+}
