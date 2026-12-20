@@ -2,13 +2,15 @@
 
 > 目标物种：大肠杆菌（*Escherichia coli*）
 > 文稿类型：方法学论文（正文）
-> 正文图表编号 Figure 1–8、Table 1–5；附件材料见《PanPath_附件》，编号 Figure S1–S8、Table S1–S14；参考文献编号 [1]–[29]。
+> 正文图表编号 Figure 1–8、Table 1–8；附件材料见《PanPath_附件》，编号 Figure S1–S8、Table S1–S17；参考文献编号 [1]–[41]。
 
 ---
 
 ## 摘要
 
-单一线性参考基因组只能代表一个菌株，无法覆盖物种内部广泛存在的附属基因与结构变异，这一限制在临床宏基因组的耐药分析中被进一步放大。我们提出 PanPath，一个建立在图泛基因组之上的统一计算框架，把序列图与基因图构建、图上基因智能注释、临床测序 reads 锚定与耐药表型推理贯通为一条完整链路。PanPath 以每个基因家族一条代表序列构建轻量锚定索引，配合 minimap2 实现单菌株亚秒级锚定，同时保留对附属基因组的高覆盖。在 9,412 株大肠杆菌、33 种抗生素的全量队列上，按序列型分组交叉验证，图泛基因组的平均 AUROC 为 0.845、AUPRC 为 0.791，分别高于线性参考的 0.681 和 0.575，33 种抗生素图全部胜出，配对检验给出最小可达的显著性水平。我们进一步分解图的增益来源，确认优势几乎全部来自参考覆盖更全，邻接拓扑在 presence 已充分的表型预测上没有额外贡献。针对喹诺酮耐药主要由点突变驱动的特点，PanPath 引入碱基级突变证据并采用机制优先融合，环丙沙星全量 AUROC 达到 0.984、AUPRC 0.970，突变位点数与耐药率呈单调剂量关系。面向真实临床样本的复杂群落，我们设计双层证据框架，把群落耐药功能检测与目标物种归属分离，在真实测序 reads 混合实验中，目标物种丰度 4.7% 以上的样本表型判断 18/18 全部正确。在一个完全独立的 762 株英国临床队列上，图模型 8 种直接判读抗生素全部胜出，外部性能与内部交叉验证相当；对仅有 MIC 的抗生素，按 EUCAST 断点转换后得到方向一致的次级结果。PanPath 为图泛基因组走向临床耐药监测提供了可复现的方法与基准。
+临床样本中的耐药判断越来越依赖测序，但测序分析长期以单一线性参考基因组为坐标，而一个参考只能代表一个菌株。对大肠杆菌这类开放泛基因组物种，大量决定耐药的基因根本不在参考之内：它们在比对中被丢弃，或被错误地塞给旁系同源位点，最终让表型判断出错。把这个问题放到多物种混合的临床宏基因组里，近缘物种 reads 对共享基因的干扰使其进一步放大。
+
+我们提出 PanPath，用图泛基因组替代线性参考，并把建图、图上基因智能注释、临床 reads 锚定与耐药推理贯通为一条共享同一套节点坐标的完整链路。为让大规模图可快速锚定，PanPath 为每个基因家族保留一条代表序列，配合 minimap2 构建仅 19 MB 的轻量索引，实现单菌株亚秒级锚定，同时把附属基因组的覆盖从线性参考的 84% 提升到 99% 以上。在 9,412 株、33 种抗生素的全量队列上，按序列型分组交叉验证，图坐标的平均 AUROC 为 0.845、AUPRC 为 0.791，高于线性参考的 0.681 和 0.575，33 种抗生素无一例外，配对检验达到该样本量下最小的显著性水平。我们把增益拆开，确认它几乎全部来自参考覆盖更全，而非图上的消息传递——这一判断在单基因注释实验中同样成立，性能由蛋白语言模型主导，复杂图传播不带来增量。针对喹诺酮耐药由点突变驱动的特点，PanPath 加入碱基级突变证据并以机制优先融合，环丙沙星 AUROC 达到 0.984，耐药率随突变位点数单调上升。面对真实混合群落，双层证据框架把群落耐药检测与目标物种归属分开，真实测序 reads 中丰度 4.7% 以上的样本表型判断 18/18 全部正确。在一个完全独立的 762 株英国临床队列上，图模型 8 种直接判读抗生素全部胜出，外部性能与内部交叉验证相当，仅有 MIC 的抗生素按 EUCAST 断点转换后给出方向一致的次级结果。PanPath 为图泛基因组走向临床耐药监测提供了可复现的方法、数值基准与明确的能力边界。
 
 **关键词**：图泛基因组；基因功能注释；宏基因组；抗生素耐药；图神经网络；序列比对
 
@@ -16,25 +18,29 @@
 
 ## 1 引言
 
-### 1.1 线性参考的结构性局限
+### 1.1 一个参考装不下一个物种
 
-微生物基因组学长期以单一参考基因组为坐标。对大肠杆菌这类开放泛基因组物种，单株 MG1655 只携带约 4,300 个编码基因，而物种层面的基因总数超过两万个，其中大量是与环境适应、耐药、毒力相关的附属基因。当一份新样本的 reads 被比对到单一参考时，参考中不存在的基因要么丢失，要么被错误地比对到旁系同源位点。这个问题在三个层面逐级显现：基因覆盖不全、功能谱失真、最终的表型判断出错。
+抗生素耐药已经成为最紧迫的公共卫生威胁之一，而临床耐药判断正在从培养药敏转向更快的测序。测序推断耐药的逻辑看似直接：把样本 reads 比对到参考基因组，找到耐药决定簇，输出表型。问题在于，这套逻辑的全部可靠性都压在一个参考基因组上，而一个参考只来自一个菌株。
 
-### 1.2 图泛基因组带来的表示变化
+大肠杆菌是典型的开放泛基因组物种。单株 MG1655 只携带约 4,300 个编码基因，而物种层面的基因总数超过两万个，多出来的部分大量是与耐药、毒力、环境适应相关的附属基因，往往由质粒和基因组岛携带，恰恰是临床最关心的那部分。当一份新样本的 reads 被比对到 MG1655 时，参考里没有的基因面临两种命运：要么直接丢失，要么被错误地塞给某个旁系同源位点。误差沿"基因覆盖不全、功能谱失真、表型判断出错"逐级放大，起点是参考结构本身，靠调参无法消除。
 
-图泛基因组把多个菌株的变异整合到一张图上：保守区域形成共享骨架，变异区域形成替代路径，附属基因以图节点的形式被完整保留。近年的建图工具使大规模序列图与基因图的构建趋于成熟，minigraph 能高效构建碱基级序列变异图 [1]，PPanGGOLiN 结合 MMseqs2 聚类构建基因邻接图并给出核心、壳、云分区 [2,3]。图结构把物种内部的变异从"参考之外的丢弃物"变成"图上的一等公民"，为下游分析提供了更完整的坐标。变异图工具 vg 让 read 可以直接映射到图坐标 [11]，并已支撑数千基因组规模的结构变异分型 [12]，图泛基因组的表示与性质也有系统的综述 [13]。
+### 1.2 把整个物种放进一张图
 
-### 1.3 现有功能注释路线的缺口
+图泛基因组给出了更合理的坐标。它把多个菌株的变异整合到一张图上：保守区域连成共享骨架，变异区域形成替代路径，附属基因以图节点的形式被完整保留，而不是被当作参考之外的丢弃物。近年的工具让这种结构可以大规模构建：minigraph 高效生成碱基级序列变异图 [1]，PPanGGOLiN 结合 MMseqs2 聚类构建基因邻接图，并按出现频率给出持久、壳、云分区 [2,3]。变异图工具 vg 让 read 可以直接映射到图坐标 [11]，并已支撑数千基因组规模的结构变异分型 [12]，图泛基因组的表示与性质也有系统综述 [13]。
 
-基因功能预测的三条主流路线各有盲区。序列同源方法（BLAST [24]、HMMER）对远同源和新谱系失效；蛋白语言模型（如 ESM-2）把每条蛋白当作孤立序列，不使用它在基因组中的位置与群体共现上下文 [4]；现有的图神经网络注释方法（如 GAT-GO、PPA-GCN）建立在蛋白残基图或共线性网络上，没有直接建立在序列图泛基因组之上。多基因组比对工具 Progressive Cactus 已能在更大尺度上建立跨物种的同源坐标 [14]，但面向物种内基因注释的图上学习仍是空白。功能相关的基因以操纵子、基因簇、基因组岛的形式成簇分布，这种邻域信息被图泛基因组的拓扑显式编码，却尚未被学习型注释模型系统利用。
+图坐标解决了"装不下"的问题，但它本身并不自动回答下游的两个问题：图上数以万计的节点各自执行什么功能，以及当一份临床样本的 reads 落在图上之后，如何据此判断耐药。这两个问题分别对应注释与临床推理，也各自有尚未弥合的缺口。
 
-### 1.4 临床宏基因组的额外挑战
+### 1.3 图上数以万计的节点，谁来标注
 
-把图泛基因组用于临床样本，还要面对单菌研究不存在的问题。真实粪便或肠道样本是多个物种的混合体，目标大肠杆菌往往只占很小比例，近缘肠杆菌科物种的 reads 会被锚定到共享节点上产生假阳性。因此一个可用于临床的框架必须同时回答三个问题：目标物种在不在、占多少、表型如何，并对证据不足的情形保持诚实。
+图建得再完整，节点没有功能标签也无法用于临床。现有三条注释路线各有盲区：序列同源方法（BLAST [24]、HMMER）对远同源和新谱系失效；蛋白语言模型 ESM-2 把每条蛋白当作孤立序列，不使用它在基因组中的位置与群体共现 [4]；现有的图神经网络注释方法（如 GAT-GO、PPA-GCN）建立在蛋白残基图或共线性网络上，并没有直接建立在序列图泛基因组之上。多基因组比对工具 Progressive Cactus 已能在更大尺度建立跨物种同源坐标 [14]，但面向物种内基因注释的图上学习仍是空白。功能相关的基因以操纵子、基因簇、基因组岛的形式成簇分布，这种邻域被图拓扑显式编码，却尚未被学习型注释模型系统利用。把序列表征与图结构融合是自然方向，但融合之后结构信息究竟贡献多少，需要用实验回答，而不是停留在假设。
 
-### 1.5 本文工作
+### 1.4 临床样本是多物种混合，问题更难
 
-我们提出 PanPath，在统一的图泛基因组表示上贯通建图、注释与临床推理，主要工作与结论如下。
+把图泛基因组用于临床，还要面对单菌研究里不存在的障碍。真实粪便或肠道样本是多个物种的混合体，目标大肠杆菌往往只占很小比例，近缘肠杆菌科的 reads 会被锚定到共享节点上，把旁系物种的信号算到目标物种头上，产生假阳性。与此同时，耐药不只由基因有无决定，还涉及点突变、剂量和调控，喹诺酮耐药主要由 gyrA/parC 靶位点突变驱动，只看基因存在会漏掉这类机制；而低丰度意味着方法的检测限必须在真实测序条件下标定，不能只在理想分离株上报告。因此一个可用于临床的框架必须同时回答三个问题：目标物种在不在、占多少、表型如何，并对证据不足的情形保持诚实。
+
+### 1.5 一条贯通的链路，以及对每个环节的诚实检验
+
+我们提出 PanPath，在统一的图泛基因组表示上贯通建图、注释与临床推理，并在每个环节用统一口径的实测检验真实贡献，而不是默认越复杂越好。主要工作与结论如下。
 
 1. 构建双尺度、可坐标对齐的图泛基因组，序列图刻画碱基变异，基因图刻画基因家族邻接与核心/附属分区。
 2. 设计多模态节点编码与关系型路径感知图注意力，并在实践中诊断出共现关系的低频偏置、给出稳健修复方案。
@@ -291,6 +297,54 @@ COA 与 DLE 在同一批 mock 样本上呈现方向相反的归属特性（Figur
 
 ![Figure 8 稳健性验证：多种子分组 CV、测序条件敏感性与检测限标定](../data/05_results/figures/wp9_robust_validation.png)
 
+### 3.14 与近五年方法的三链路数值对比
+
+为避免只做定性描述，我们在三个链路分别设置统一口径的实测对比，所有方法在同一数据、同一划分、同一指标下运行，得到可直接比较的数值。无法在本地复现的方法引用其原始论文数值，并单独标注数据集与口径，不与统一实测混在一张表内。
+
+**建图链路（同一 50 株确定性子集）。** 四个参考坐标的家族数、分区与资源开销见表 6。
+
+**Table 6. 建图链路统一实测（50 株大肠杆菌）**
+
+| 方法 | 总家族 | 核心/持久 | 软核心 | 壳 | 云 | 耗时 (s) | 峰值内存 (MB) |
+|---|---|---|---|---|---|---|---|
+| 线性 MG1655 | 4,340 | — | — | — | — | — | — |
+| Roary [30] | 20,594 | 2,642 | 478 | 3,288 | 14,186 | 1,694.4 | 1,276.2 |
+| Panaroo [31] | 15,480 | 3,033 | 354 | 3,296 | 8,797 | 450.9 | 808.0 |
+| PPanGGOLiN [2] | 13,338 | 3,428* | — | 2,882 | 7,028 | 84.0 | 1,104.2 |
+
+\* PPanGGOLiN 采用 persistent/shell/cloud 三分口径，其 persistent 列与其余方法的 core 列对应。
+
+家族总数的差异直接反映聚类激进度：Roary 给出 20,594 个家族，比 PPanGGOLiN 多 7,256 个，云区家族是其两倍，说明 Roary 把大量同源基因拆成了更碎的簇；Panaroo 与 PPanGGOLiN 的家族数接近，核心/持久规模在 3,033–3,428 之间，与大肠杆菌约 3,000 个核心基因的公认范围一致。效率上 PPanGGOLiN 用 84 秒完成，分别比 Panaroo 快 5.4 倍、比 Roary 快 20.2 倍；三者峰值内存都在 0.8–1.3 GB 区间，没有数量级差异。
+
+**注释链路（同一 22,319 节点、同一 15 标签、同一 60/20/20 划分，三种子）。** 各方法的节点级多标签指标见表 7。
+
+**Table 7. 注释链路统一实测（测试集，三种子均值）**
+
+| 方法 | micro-F1 | macro-F1 | micro-AUPRC | macro-AUPRC |
+|---|---|---|---|---|
+| k-mer only | 0.545 | 0.326 | 0.582 | 0.376 |
+| 固定 GCN | 0.796 | 0.602 | 0.892 | 0.749 |
+| ESM-MLP | 0.807 | 0.604 | 0.896 | 0.753 |
+| R-PGAT（full） | 0.565 | 0.230 | 0.660 | 0.427 |
+| R-PGAT（去共现） | 0.692 | 0.453 | 0.778 | 0.617 |
+
+纯 k-mer 组成的判别力最弱，micro-F1 仅 0.545；接入 ESM-2 后 ESM-MLP 达到 0.807、micro-AUPRC 0.896，蛋白语言模型的序列先验构成注释性能的主干。固定 GCN（0.796）与 ESM-MLP（0.807）几乎持平，标准图传播没有带来增量。完整 R-PGAT 反而降到 0.565，去掉共现关系后回升到 0.692，问题出在 PPMI 共现边的低频偏置，与 2.5 节的诊断一致。这组数值把结论说清楚：单基因功能注释由 ESM 主导，图传播既无必要、处理不当还会引入噪声。
+
+**临床推理链路（全量 9,412 株、33 抗生素，按 ST 分组 CV）。** 学习型与规则型方法的均值见表 8。
+
+**Table 8. 临床推理链路统一实测（33 抗生素均值）**
+
+| 方法 | 平均 AUROC | 平均 AUPRC | 平均 F1 |
+|---|---|---|---|
+| 图 LR | **0.845** | **0.791** | 0.739 |
+| 线性 LR | 0.681 | 0.575 | 0.563 |
+| 图直接 ARG 命中 | 0.631 | 0.534 | 0.564 |
+| 线性直接 ARG 命中 | 0.580 | 0.471 | 0.564 |
+
+不学习任何权重、只按是否命中已知 AMR 节点判耐药的规则方法最弱，图、线性口径下 AUPRC 只有 0.534、0.471，原因是它只能发现数据库里已注释的决定簇，无法利用与耐药相关但未被 CARD 标注的基因，也不学习节点与表型的关联。学习型 LR 显著优于规则方法，图 LR 又比线性 LR 高 0.216 AUPRC。三个链路的数值排序一致：更完整的参考坐标、学习型权重、蛋白语言模型先验分别是各链路性能的来源，复杂图传播并不自动带来增益。
+
+无法本地复现的方法（PGAP2 [34]、PanTA [33]、ggCaller [32]、PhiGnet [35]、GAT-GO [36]、KMA [41]、RGI [7]、Argo [26]、DeepARG [39]、HMD-ARG [38]、FunGeneTyper [37]、Davies 等 [40]）的文献数值与各自数据集、口径见附件 Table S15–S17。
+
 ---
 
 ## 4 讨论
@@ -340,7 +394,19 @@ PanPath 在统一的图泛基因组表示上实现了建图、智能注释与临
 [23] Olson R D, et al. Introducing the Bacterial and Viral Bioinformatics Resource Center (BV-BRC). *PLoS Biology*. 2023;21:e3002180.
 [24] Camacho C, et al. BLAST+: architecture and applications. *BMC Bioinformatics*. 2009;10:421.
 [25] Zhang W, Liu Y, Li G, et al. Strain-level metagenomic profiling using pangenome graphs with PanTax. *Genome Research*. 2026;36(2):405.
-[26] Chen X, Yin X, Xu X, Zhang T. Species-resolved profiling of antibiotic resistance genes in complex metagenomes through long-read overlapping with Argo. *Nature Communications*. 2025;16. DOI:10.1038/s41467-025-57088-y.
+[26] Chen X, Yin X, Xu X, Zhang T. Species-resolved profiling of antibiotic resistance genes in complex metagenomes through long-read overlapping with Argo. *Nature Communications*. 2025;16:1744. DOI:10.1038/s41467-025-57088-y.
 [27] Du Y, Sun F. MetaCC allows scalable and integrative analyses of both long-read and short-read metagenomic Hi-C data. *Nature Communications*. 2023;14:6231.
 [28] European Committee on Antimicrobial Susceptibility Testing. Breakpoint tables for interpretation of MICs and zone diameters, version 15.0. EUCAST. 2025. https://www.eucast.org.
 [29] Liverpool E. coli clinical isolate collection with paired phenotypic and genomic data. University of Liverpool Data Catalogue. DOI:10.17638/datacat.liverpool.ac.uk/3008.
+[30] Page A J, Cummins C A, Hunt M, et al. Roary: rapid large-scale prokaryote pan genome analysis. *Bioinformatics*. 2015;31:3691–3693.
+[31] Tonkin-Hill G, MacAlasdair N, Ruis C, et al. Producing polished prokaryotic pangenomes with the Panaroo pipeline. *Genome Biology*. 2020;21:180.
+[32] Horsfield S T, Tonkin-Hill G, Croucher N J, Lees J A. Accurate and fast graph-based pangenome annotation and clustering with ggCaller. *Genome Research*. 2023;33:1622–1637.
+[33] Le D Q, Nguyen T A, Nguyen S H, et al. Efficient inference of large prokaryotic pangenomes with PanTA. *Genome Biology*. 2024;25:209.
+[34] Bu C, Zhang H, Zhang F, et al. PGAP2: a comprehensive toolkit for prokaryotic pan-genome analysis based on fine-grained feature networks. *Nature Communications*. 2025;16:9865.
+[35] Jang Y J, Qin Q Q, Huang S Y, et al. Accurate prediction of protein function using statistics-informed graph networks (PhiGnet). *Nature Communications*. 2024;15:6601.
+[36] Lai B, Xu J. Accurate protein function prediction via graph attention networks with predicted structure information (GAT-GO). *Briefings in Bioinformatics*. 2022;23:bbab502.
+[37] Zhang G, Wang H, et al. Highly accurate classification and discovery of microbial protein-coding gene functions using FunGeneTyper. *Briefings in Bioinformatics*. 2024;25:bbae319.
+[38] Li Y, Xu Z, Han W, et al. HMD-ARG: hierarchical multi-task deep learning for annotating antibiotic resistance genes. *Microbiome*. 2021;9:40.
+[39] Arango-Argoty G, Garner E, Pruden A, et al. DeepARG: a deep learning approach for predicting antibiotic resistance genes from metagenomic data. *Microbiome*. 2018;6:23.
+[40] Davies T J, Swann J, Sheppard A E, et al. Discordance between different bioinformatic methods for identifying resistance genes from short-read genomic data, with a focus on Escherichia coli. *Microbial Genomics*. 2023;9:mgen001151.
+[41] Clausen P T L C, Aarestrup F M, Lund O. Rapid and precise alignment of raw reads against redundant databases with KMA. *BMC Bioinformatics*. 2018;19:307.

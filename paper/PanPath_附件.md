@@ -1,6 +1,6 @@
 # PanPath 附件材料
 
-> 本附件收录正文之外的补充图、补充表与方法细节。补充图编号 Figure S1–S8，补充表编号 Table S1–S14，编号与正文引用一一对应。
+> 本附件收录正文之外的补充图、补充表与方法细节。补充图编号 Figure S1–S8，补充表编号 Table S1–S17，编号与正文引用一一对应。
 
 ---
 
@@ -322,6 +322,34 @@ Platt 缩放把图模型 pooled ECE 从 0.0667 降到 0.0123、Brier 从 0.0895 
 | ciprofloxacin | 0.935 | 0.926 | 0.877 | 0.924 | 0.896 | 0.866 |
 | gentamicin | 0.876 | 0.829 | 0.801 | 0.712 | 0.461 | 0.656 |
 | meropenem | 0.866 | 0.487 | 0.774 | 0.743 | 0.122 | 0.641 |
+
+### Table S15 建图链路文献数值（非统一口径，仅作定位参考）
+
+| 方法 | 出处 | 数据集 | 报告数值 |
+|---|---|---|---|
+| PGAP2 | Nat Commun 2025 | 16 组阈值模拟 + E. coli 金标准 | 模拟 ARI 0.9997；E. coli accuracy 0.9932（Panaroo 0.9917）；千基因组 6 分钟，较 Roary 快约 23 倍、内存约 1/3 |
+| PanTA | Genome Biol 2024;25:209 | Sp600/Pa800/Kp1500 | 较大数据集较 Panaroo 快 10 倍以上、较 Roary 快约 15 倍；Kp1500 内存 5.1 GB（Panaroo 11.8 GB、Roary 22.4 GB） |
+| ggCaller | Genome Res 2023;33:1622 | E. coli 全集合 | 总 COG：ggCaller 17,418、Panaroo 17,908、PEPPAN 22,043、Roary 30,176 |
+
+### Table S16 注释链路文献数值（CAFA/PDB 口径，标签本体与本地不同）
+
+| 方法 | 出处 | 数据集 | 报告数值 |
+|---|---|---|---|
+| PhiGnet | Nat Commun 2024;15:6601 | EC/GO 独立测试集 | EC Fmax 0.88、AUPRC 0.89；GO AUPRC 0.70、Fmax 0.80 |
+| GAT-GO | Brief Bioinform 2022;23:bbab502 | CAFA3 | Fmax：MFO 0.633、BPO 0.492、CCO 0.547 |
+
+### Table S17 临床推理链路文献数值（各队列口径不同，仅作定位参考）
+
+| 方法 | 出处 | 数据集 | 报告数值 |
+|---|---|---|---|
+| KmerResistance/ABRicate/ARIBA/SRST2 | Micro Genom 2023;9:mgen001151 | 3,079 模拟 + 1,818 真实 E. coli | 正确率 99.9%/99.2%/90.4%/68.5% |
+| KMA、CARD-RGI | 检测限比较 2024 | agri-food 模拟梯度 | 约 5X 目标覆盖（40M reads 中约 0.4%）起可靠检测；SRST2 高覆盖仍误报非目标基因 |
+| Argo | Nat Commun 2025;16 | 长读长混合群落 | 误分类率 HQ 0.19%、LQ 0.09% |
+| FunGeneTyper | Brief Bioinform 2024;25:bbae319 | 297 个实验确认 ARG | F1：人肠道 0.695、污水 0.607、土壤 0.545 |
+| HMD-ARG | Microbiome 2021;9:40 | 同一基准 | F1：人肠道 0.549、污水 0.459、土壤 0.512 |
+| DeepARG | Microbiome 2018;6:23 | 同一基准 | F1：人肠道 0.515、污水 0.259、土壤 0.161 |
+
+Table S15–S17 的数值来自各方法原始论文，数据集、划分、标签与指标均不相同，不能与正文 Table 6–8 的统一实测直接横向比较，仅用于判断 PanPath 各组件在方法图谱中的位置。
 
 ---
 

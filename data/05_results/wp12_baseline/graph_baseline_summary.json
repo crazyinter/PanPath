@@ -1,0 +1,40 @@
+{
+  "linear_MG1655": {
+    "total_families": 4340,
+    "partitions": {},
+    "note": "\u5355\u4e00\u7ebf\u6027\u53c2\u8003\uff0c\u65e0\u6cdb\u57fa\u56e0\u7ec4\u5206\u533a"
+  },
+  "roary": {
+    "total_families": 20594,
+    "partitions": {
+      "core": 2642,
+      "soft_core": 478,
+      "shell": 3288,
+      "cloud": 14186
+    },
+    "elapsed_sec": 1694.4,
+    "peak_rss_mb": 1276.2
+  },
+  "panaroo": {
+    "total_families": 15480,
+    "partitions": {
+      "core": 3033,
+      "soft_core": 354,
+      "shell": 3296,
+      "cloud": 8797
+    },
+    "elapsed_sec": 450.9,
+    "peak_rss_mb": 808.0
+  },
+  "ppanggolin": {
+    "total_families": 13338,
+    "partitions": {
+      "persistent": 3428,
+      "shell": 2882,
+      "cloud": 7028
+    },
+    "edges": 20260,
+    "elapsed_sec": 84.0,
+    "peak_rss_mb": 1104.2
+  }
+}

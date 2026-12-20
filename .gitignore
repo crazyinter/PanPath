@@ -30,6 +30,12 @@ data/06_external/**/supp.docx
 *.ckpt
 *.pth
 
+# WP12 基线工具的中间输出（可由脚本重新生成，只提交根目录汇总 JSON 与清单）
+data/05_results/wp12_baseline/panaroo_input/
+data/05_results/wp12_baseline/panaroo_out/
+data/05_results/wp12_baseline/ppanggolin_out/
+data/05_results/wp12_baseline/roary_out/
+
 # 实验与系统
 results/*
 !results/.gitkeep

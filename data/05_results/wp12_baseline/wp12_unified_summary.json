@@ -1,0 +1,134 @@
+{
+  "link1_graph_building": {
+    "linear_MG1655": {
+      "total_families": 4340,
+      "partitions": {},
+      "note": "\u5355\u4e00\u7ebf\u6027\u53c2\u8003\uff0c\u65e0\u6cdb\u57fa\u56e0\u7ec4\u5206\u533a"
+    },
+    "roary": {
+      "total_families": 20594,
+      "partitions": {
+        "core": 2642,
+        "soft_core": 478,
+        "shell": 3288,
+        "cloud": 14186
+      },
+      "elapsed_sec": 1694.4,
+      "peak_rss_mb": 1276.2
+    },
+    "panaroo": {
+      "total_families": 15480,
+      "partitions": {
+        "core": 3033,
+        "soft_core": 354,
+        "shell": 3296,
+        "cloud": 8797
+      },
+      "elapsed_sec": 450.9,
+      "peak_rss_mb": 808.0
+    },
+    "ppanggolin": {
+      "total_families": 13338,
+      "partitions": {
+        "persistent": 3428,
+        "shell": 2882,
+        "cloud": 7028
+      },
+      "edges": 20260,
+      "elapsed_sec": 84.0,
+      "peak_rss_mb": 1104.2
+    }
+  },
+  "link2_annotation": {
+    "kmer_only": {
+      "micro_f1": 0.545138930390049,
+      "micro_f1_std": 0.006823205685841084,
+      "macro_f1": 0.3264052940380158,
+      "micro_auprc": 0.5821876571157826,
+      "micro_auprc_std": 0.004309450203681573,
+      "macro_auprc": 0.3761991912124538
+    },
+    "fixed_gcn": {
+      "micro_f1": 0.7963125900161497,
+      "micro_f1_std": 0.0029123990760525904,
+      "macro_f1": 0.6021605566242155,
+      "micro_auprc": 0.8920748686354577,
+      "micro_auprc_std": 0.0031981732185832066,
+      "macro_auprc": 0.7488516478210867
+    },
+    "esm_mlp": {
+      "micro_f1": 0.8070684124159758,
+      "micro_f1_std": 0.003960038773102878,
+      "macro_f1": 0.6037217670597608,
+      "micro_auprc": 0.8959845361857733,
+      "micro_auprc_std": 0.00425945818775436,
+      "macro_auprc": 0.7526751160628997
+    },
+    "rpgat_full": {
+      "micro_f1": 0.564549036023135,
+      "micro_f1_std": 0.04700606069223561,
+      "macro_f1": 0.23031167069646677,
+      "micro_auprc": 0.6601581407433078,
+      "micro_auprc_std": 0.05311811233471381,
+      "macro_auprc": 0.4269762806328911
+    },
+    "rpgat_full_robust": {
+      "micro_f1": 0.6854663179651371,
+      "micro_f1_std": 0.006312088755822478,
+      "macro_f1": 0.4438237341879084,
+      "micro_auprc": 0.7773253251105879,
+      "micro_auprc_std": 0.009111704254834908,
+      "macro_auprc": 0.5956439816238547
+    },
+    "rpgat_no_cooccur": {
+      "micro_f1": 0.6915415082180206,
+      "micro_f1_std": 0.0073825616783688985,
+      "macro_f1": 0.45266310389087794,
+      "micro_auprc": 0.7783640121495949,
+      "micro_auprc_std": 0.00451975159673263,
+      "macro_auprc": 0.6171045057082246
+    },
+    "rpgat_no_hyper": {
+      "micro_f1": 0.5491432560279944,
+      "micro_f1_std": 0.048083906572953805,
+      "macro_f1": 0.2417978635127469,
+      "micro_auprc": 0.6342016473380062,
+      "micro_auprc_std": 0.05778622223370622,
+      "macro_auprc": 0.4181459815901037
+    },
+    "rpgat_no_graph_fusion": {
+      "micro_f1": 0.6739631895384037,
+      "micro_f1_std": 0.011822528996686482,
+      "macro_f1": 0.37586917282249943,
+      "micro_auprc": 0.7516887116080708,
+      "micro_auprc_std": 0.00912591997165067,
+      "macro_auprc": 0.5513682610864871
+    }
+  },
+  "link3_clinical": {
+    "graph_lr": {
+      "mean_auroc": 0.8446,
+      "mean_auprc": 0.7906,
+      "mean_f1": 0.7386,
+      "n_antibiotics": 33
+    },
+    "linear_lr": {
+      "mean_auroc": 0.6812,
+      "mean_auprc": 0.5749,
+      "mean_f1": 0.5634,
+      "n_antibiotics": 33
+    },
+    "graph_arg_hit": {
+      "mean_auroc": 0.6306,
+      "mean_auprc": 0.5344,
+      "mean_f1": 0.5639,
+      "n_antibiotics": 33
+    },
+    "linear_arg_hit": {
+      "mean_auroc": 0.5801,
+      "mean_auprc": 0.4712,
+      "mean_f1": 0.5639,
+      "n_antibiotics": 33
+    }
+  }
+}
