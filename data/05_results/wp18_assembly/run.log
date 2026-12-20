@@ -1,0 +1,31 @@
+===== ecoli_1 =====
+panpath anchor: 	Elapsed(wallclock)time(h:mm:ssorm:ss):0:16.02
+megahit: 	Elapsed(wallclock)time(h:mm:ssorm:ss):6:10.33
+prokka: 	Elapsed(wallclock)time(h:mm:ssorm:ss):2:53.52
+rgi: 	Elapsed(wallclock)time(h:mm:ssorm:ss):0:03.36
+===== ecoli_0.5 =====
+panpath anchor: 	Elapsed(wallclock)time(h:mm:ssorm:ss):0:12.93
+megahit: 	Elapsed(wallclock)time(h:mm:ssorm:ss):10:04.44
+prokka: 	Elapsed(wallclock)time(h:mm:ssorm:ss):5:05.28
+rgi: 	Elapsed(wallclock)time(h:mm:ssorm:ss):0:02.41
+===== ecoli_0.1 =====
+panpath anchor: 	Elapsed(wallclock)time(h:mm:ssorm:ss):0:10.40
+megahit: 	Elapsed(wallclock)time(h:mm:ssorm:ss):18:35.35
+prokka: 	Elapsed(wallclock)time(h:mm:ssorm:ss):20:17.58
+rgi: 	Elapsed(wallclock)time(h:mm:ssorm:ss):0:01.88
+===== ecoli_0.05 =====
+panpath anchor: 	Elapsed(wallclock)time(h:mm:ssorm:ss):0:09.44
+megahit: 	Elapsed(wallclock)time(h:mm:ssorm:ss):16:52.15
+prokka: 	Elapsed(wallclock)time(h:mm:ssorm:ss):16:31.52
+rgi: 	Elapsed(wallclock)time(h:mm:ssorm:ss):0:01.53
+===== ecoli_0.01 =====
+panpath anchor: 	Elapsed(wallclock)time(h:mm:ssorm:ss):0:08.54
+megahit: 	Elapsed(wallclock)time(h:mm:ssorm:ss):22:29.03
+prokka: 	Elapsed(wallclock)time(h:mm:ssorm:ss):17:02.00
+rgi: 	Elapsed(wallclock)time(h:mm:ssorm:ss):0:02.22
+===== ecoli_0.001 =====
+panpath anchor: 	Elapsed(wallclock)time(h:mm:ssorm:ss):0:08.22
+megahit: 	Elapsed(wallclock)time(h:mm:ssorm:ss):17:17.44
+prokka: 	Elapsed(wallclock)time(h:mm:ssorm:ss):18:16.73
+rgi: 	Elapsed(wallclock)time(h:mm:ssorm:ss):0:02.26
+ALL ASSEMBLY COMPARISON DONE

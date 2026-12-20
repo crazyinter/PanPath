@@ -1,0 +1,19 @@
+===== ecoli_1 =====
+rgi: 	Elapsed(wallclock)time(h:mm:ssorm:ss):1:05.50
+命中记录数: 58
+===== ecoli_0.5 =====
+rgi: 	Elapsed(wallclock)time(h:mm:ssorm:ss):2:40.83
+命中记录数: 65
+===== ecoli_0.1 =====
+rgi: 	Elapsed(wallclock)time(h:mm:ssorm:ss):6:14.02
+命中记录数: 69
+===== ecoli_0.05 =====
+rgi: 	Elapsed(wallclock)time(h:mm:ssorm:ss):5:11.62
+命中记录数: 74
+===== ecoli_0.01 =====
+rgi: 	Elapsed(wallclock)time(h:mm:ssorm:ss):5:23.26
+命中记录数: 74
+===== ecoli_0.001 =====
+rgi: 	Elapsed(wallclock)time(h:mm:ssorm:ss):5:07.09
+命中记录数: 72
+RGI RERUN DONE

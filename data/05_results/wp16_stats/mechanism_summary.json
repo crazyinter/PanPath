@@ -1,0 +1,131 @@
+{
+  "quinolones": {
+    "n_antibiotics": 3,
+    "antibiotics": [
+      "ciprofloxacin",
+      "nalidixic acid",
+      "levofloxacin"
+    ],
+    "graph_auroc": 0.8612740406649243,
+    "linear_auroc": 0.7890795960435405,
+    "graph_auprc": 0.8890565196896804,
+    "linear_auprc": 0.7726129785164705,
+    "mean_auprc_gain": 0.11644354117320983,
+    "paired_t": 3.082245652779512,
+    "paired_t_p": 0.09110475868526845
+  },
+  "aminoglycosides": {
+    "n_antibiotics": 4,
+    "antibiotics": [
+      "gentamicin",
+      "tobramycin",
+      "streptomycin",
+      "kanamycin"
+    ],
+    "graph_auroc": 0.8600406224886099,
+    "linear_auroc": 0.6537197817136949,
+    "graph_auprc": 0.8577862728041163,
+    "linear_auprc": 0.5915159455530387,
+    "mean_auprc_gain": 0.2662703272510777,
+    "paired_t": 2.573066488292729,
+    "paired_t_p": 0.08227358006515775
+  },
+  "penicillins": {
+    "n_antibiotics": 6,
+    "antibiotics": [
+      "ampicillin",
+      "amoxicillin",
+      "ampicillin/sulbactam",
+      "amoxicillin/clavulanic acid",
+      "amoxycillin_clavulanic_acid",
+      "piperacillin/tazobactam"
+    ],
+    "graph_auroc": 0.7975343252733033,
+    "linear_auroc": 0.6207611272236148,
+    "graph_auprc": 0.7524527064276153,
+    "linear_auprc": 0.5711276852174972,
+    "mean_auprc_gain": 0.18132502121011776,
+    "paired_t": 4.512661073560441,
+    "paired_t_p": 0.006325400992856183
+  },
+  "cephalosporins": {
+    "n_antibiotics": 10,
+    "antibiotics": [
+      "ceftazidime",
+      "cefotaxime",
+      "cefuroxime",
+      "cefepime",
+      "cefoxitin",
+      "ceftriaxone",
+      "cefazolin",
+      "cephalothin",
+      "cefotaxime/clavulanic acid",
+      "ceftazidime/clavulanic acid"
+    ],
+    "graph_auroc": 0.8350607484425521,
+    "linear_auroc": 0.6905771965957083,
+    "graph_auprc": 0.765114572016258,
+    "linear_auprc": 0.5472292107269201,
+    "mean_auprc_gain": 0.21788536128933794,
+    "paired_t": 5.699671093241179,
+    "paired_t_p": 0.0002944310325782283
+  },
+  "carbapenems_monobactams": {
+    "n_antibiotics": 4,
+    "antibiotics": [
+      "meropenem",
+      "imipenem",
+      "ertapenem",
+      "aztreonam"
+    ],
+    "graph_auroc": 0.8446460196822663,
+    "linear_auroc": 0.732326674544311,
+    "graph_auprc": 0.61101060740671,
+    "linear_auprc": 0.32948615821495597,
+    "mean_auprc_gain": 0.281524449191754,
+    "paired_t": 4.525593327692563,
+    "paired_t_p": 0.020180254075825705
+  },
+  "folate_pathway": {
+    "n_antibiotics": 3,
+    "antibiotics": [
+      "trimethoprim/sulfamethoxazole",
+      "trimethoprim",
+      "sulfamethoxazole"
+    ],
+    "graph_auroc": 0.8955068339061388,
+    "linear_auroc": 0.656398457758132,
+    "graph_auprc": 0.8578333333761047,
+    "linear_auprc": 0.5834248591965122,
+    "mean_auprc_gain": 0.2744084741795925,
+    "paired_t": 11.227673172341092,
+    "paired_t_p": 0.007839529394640337
+  },
+  "tetracyclines": {
+    "n_antibiotics": 2,
+    "antibiotics": [
+      "tetracycline",
+      "doxycycline"
+    ],
+    "graph_auroc": 0.8632504981344065,
+    "linear_auroc": 0.6339203619072771,
+    "graph_auprc": 0.944003743173362,
+    "linear_auprc": 0.8138944595731744,
+    "mean_auprc_gain": 0.1301092836001876,
+    "paired_t": 12.75945205488335,
+    "paired_t_p": 0.04979219335569905
+  },
+  "phenicols": {
+    "n_antibiotics": 1,
+    "antibiotics": [
+      "chloramphenicol"
+    ],
+    "graph_auroc": 0.9172775038920602,
+    "linear_auroc": 0.6992479983690415,
+    "graph_auprc": 0.9202223843690115,
+    "linear_auprc": 0.6939884300232272,
+    "mean_auprc_gain": 0.2262339543457843,
+    "paired_t": null,
+    "paired_t_p": null
+  }
+}

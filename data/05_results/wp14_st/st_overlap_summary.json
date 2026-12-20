@@ -1,0 +1,25 @@
+{
+  "n_liverpool": 762,
+  "organism": "Escherichia coli (all 762, Tax ID 562 per accession_mapping)",
+  "n_known_st": 736,
+  "n_unknown_st": 26,
+  "n_distinct_st": 147,
+  "n_training_st": 915,
+  "n_overlap_st": 110,
+  "n_novel_st": 37,
+  "n_same_st_as_training": 696,
+  "n_novel_st_genomes": 40,
+  "frac_known_with_overlap": 0.9457,
+  "top_overlap_st": {
+    "131": 235,
+    "73": 74,
+    "69": 49,
+    "95": 29,
+    "12": 26,
+    "38": 23,
+    "1193": 21,
+    "10": 16,
+    "127": 13,
+    "401": 12
+  }
+}

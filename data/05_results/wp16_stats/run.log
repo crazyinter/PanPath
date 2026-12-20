@@ -1,0 +1,44 @@
+evidence loaded
+done ciprofloxacin
+done gentamicin
+done ceftazidime
+done cefotaxime
+done ampicillin
+done meropenem
+done piperacillin/tazobactam
+done trimethoprim/sulfamethoxazole
+done cefuroxime
+done amoxicillin/clavulanic acid
+done imipenem
+done nalidixic acid
+done aztreonam
+done cefepime
+done cefoxitin
+done tobramycin
+done tetracycline
+done chloramphenicol
+done amoxicillin
+done trimethoprim
+done ertapenem
+done ceftriaxone
+done cefazolin
+done streptomycin
+done levofloxacin
+done ampicillin/sulbactam
+done kanamycin
+done doxycycline
+done cefotaxime/clavulanic acid
+done ceftazidime/clavulanic acid
+done cephalothin
+done sulfamethoxazole
+done amoxycillin_clavulanic_acid
+
+=== mechanism summary ===
+quinolones: n_ab=3 graph AUPRC=0.889 vs linear=0.773 gain=+0.116
+aminoglycosides: n_ab=4 graph AUPRC=0.858 vs linear=0.592 gain=+0.266
+penicillins: n_ab=6 graph AUPRC=0.752 vs linear=0.571 gain=+0.181
+cephalosporins: n_ab=10 graph AUPRC=0.765 vs linear=0.547 gain=+0.218
+carbapenems_monobactams: n_ab=4 graph AUPRC=0.611 vs linear=0.329 gain=+0.282
+folate_pathway: n_ab=3 graph AUPRC=0.858 vs linear=0.583 gain=+0.274
+tetracyclines: n_ab=2 graph AUPRC=0.944 vs linear=0.814 gain=+0.130
+phenicols: n_ab=1 graph AUPRC=0.920 vs linear=0.694 gain=+0.226

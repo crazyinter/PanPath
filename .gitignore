@@ -20,10 +20,40 @@ graphs/*
 data/06_external/**/genomes/
 data/06_external/**/evidence/
 data/06_external/**/ecoli_fastq/
+data/06_external/**/real_reads/
+data/06_external/**/real_evidence/
 data/06_external/**/__MACOSX/
 data/06_external/**/*.zip
 data/06_external/**/record_page.html
 data/06_external/**/supp.docx
+
+# 第二物种大数据目录（只提交队列清单、表型矩阵与汇总 JSON）
+data/07_kpneumoniae/fasta/
+data/07_kpneumoniae/evidence/
+data/07_kpneumoniae/ppanggolin_out/
+data/07_kpneumoniae/anchor/
+data/07_kpneumoniae/kp_ast_raw.jsonl
+
+# 本地数据库（第三方，不入库，由脚本/环境获取）
+localDB/
+
+# 通用测序/组装/证据大文件（任何位置均不提交）
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.fna
+*.fasta
+*.fa
+*.npz
+*.mmi
+*.bam
+*.sam
+*.paf
+*.time
+*.aria2
+*.gff
+*.gbk
 
 # 模型权重
 *.pt

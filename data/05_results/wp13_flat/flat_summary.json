@@ -1,0 +1,15 @@
+{
+  "flat_equals_graph_presence": true,
+  "basis": "flat library = node_rep_cds.fasta (22,319 representatives, no edges); same SGKF split (seed 20261218) and LogisticRegression as main result",
+  "flat_mean": {
+    "auroc": 0.8445584922590655,
+    "auprc": 0.7906495030001068,
+    "f1": 0.7386170110802097
+  },
+  "linear_mean": {
+    "auroc": 0.6811642044936086,
+    "auprc": 0.5748833546702175,
+    "f1": 0.5633521236615687
+  },
+  "flat_vs_linear_auprc_gain": 0.2158
+}
