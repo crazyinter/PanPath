@@ -1,6 +1,6 @@
 # PanPath — Supplementary Information
 
-> This supplement contains the supplementary figures, supplementary tables and additional method details beyond the main text. Supplementary Figures are numbered S1–S8 and Supplementary Tables S1–S23, with numbering matching the citations in the main text one-to-one.
+> This supplement contains the supplementary figures, supplementary tables and additional method details beyond the main text. Supplementary Figures are numbered S1–S8 and Supplementary Tables S1–S23, matching the citations in the main text one-to-one.
 
 ---
 
@@ -8,31 +8,31 @@
 
 ### Figure S1 Structural partition of nodes by background interpretability
 
-Of the 22,319 nodes in the full graph, 19,040 are *E. coli*-specific nodes (unexplainable by the genomes of nine background species) and 3,279 are taxonomically ambiguous nodes (explainable by closely related Enterobacteriaceae). Specific nodes are the reliable carrier for species detection and abundance estimation, while ambiguous nodes are handled by soft attribution.
+Of the 22,319 nodes in the full graph, 19,040 are *E. coli*-specific nodes (unexplainable by the genomes of nine background species) and 3,279 are taxonomically ambiguous nodes (explainable by closely related Enterobacteriaceae). Specific nodes provide the reliable basis for species detection and abundance estimation, whereas ambiguous nodes are handled by soft attribution.
 
 > Display file: data/05_results/figures/wp6_structure.png
 
 ### Figure S2 Linear relationship between the specific-node read fraction and true abundance
 
-Across seven mock abundance gradients, the read fraction on specific nodes and the true *E. coli* abundance lie almost perfectly on y = x in log coordinates. After calibration the abundance error at every gradient is no more than 0.0007, with negative background noise of about 0.05%.
+Across seven mock abundance gradients, the read fraction on specific nodes and the true *E. coli* abundance lie almost exactly on y = x in log coordinates. After calibration, the abundance error at every gradient is no more than 0.0007, with negative background noise of about 0.05%.
 
 > Display file: data/05_results/figures/wp6_abundance.png
 
 ### Figure S3 False-positive nodes: unfiltered baseline versus DLE attribution
 
-The unfiltered baseline consistently produces about 590 false-positive nodes per sample, and DLE attribution reduces this to 30–63, a reduction of about 90%, while true-node recall stays above 0.97 at intermediate and high abundance.
+The unfiltered baseline yields about 590 false-positive nodes per sample, and DLE attribution reduces this to 30–63, a drop of roughly 90%, while true-node recall stays above 0.97 at intermediate and high abundance.
 
 > Display file: data/05_results/figures/wp6_fp.png
 
 ### Figure S4 Heat map of phenotype inference on mock communities
 
-After depth normalisation, phenotype accuracy across attributable samples is 29/30, with all samples at or above 5% abundance correct. The single error is gentamicin at 1% abundance (insufficient target coverage); the negative and 0.1% samples are marked n/a and receive no erroneous attribution.
+After depth normalisation, phenotype accuracy across attributable samples is 29/30, with every sample at or above 5% abundance correct. The single error is gentamicin at 1% abundance (insufficient target coverage); the negative and 0.1% samples are marked n/a and receive no erroneous attribution.
 
 > Display file: data/05_results/figures/wp6_phenotype.png
 
 ### Figure S5 Three-partition coverage and node coverage of the graph versus linear reference
 
-Across seven holdout genomes, the graph and linear reference are nearly tied in the persistent partition, while the graph leads strongly in the shell and cloud partitions; the node space visible to the graph occupies 82.6% of the full graph against only 18.4% for the linear reference.
+Across seven holdout genomes, the graph and linear reference are nearly tied in the persistent partition, while the graph leads by a wide margin in the shell and cloud partitions. The node space visible to the graph occupies 82.6% of the full graph, against only 18.4% for the linear reference.
 
 > Display files: data/05_results/figures/wp3_partition.png and wp35_coverage.png
 
@@ -44,13 +44,13 @@ The top-50 coefficient nodes for each antibiotic are enriched 30–68-fold for C
 
 ### Figure S7 Agreement of community abundance estimates with true values
 
-Using a real premature-infant faecal community as background with spiked-in real sequencing reads from the target strain, estimated and true abundance lie on y = x across six gradients with no systematic bias, showing that specific-read calibration holds under real sequencing error and GC bias.
+With a real premature-infant faecal community as background and real sequencing reads from the target strain spiked in, estimated and true abundance lie on y = x across six gradients with no systematic bias, showing that specific-read calibration holds under real sequencing error and GC bias.
 
 > Display file: data/05_results/figures/wp6_real_abundance.png
 
 ### Figure S8 Node convergence and resistance probabilities for real nanopore long reads
 
-Across four real ONT replicate runs of the same *E. coli* sample at different depths, the number of graph-anchored nodes rises from 589 to 4,982 and stays above the linear reference throughout. Resistance probabilities converge with depth: strong signals (AMP R; MEM/FOX/ETP S) are consistent at all depths, while weak signals (AMC/CIP) are correct only in the deepest run.
+Across four real ONT replicate runs of the same *E. coli* sample at different depths, the number of graph-anchored nodes rises from 589 to 4,982 and stays above the linear reference throughout. Resistance probabilities converge with depth: strong signals (AMP R; MEM/FOX/ETP S) are consistent at all depths, whereas weak signals (AMC/CIP) are correct only in the deepest run.
 
 > Display file: data/05_results/figures/wp10_nanopore_convergence.png
 
@@ -60,7 +60,7 @@ Across four real ONT replicate runs of the same *E. coli* sample at different de
 
 ### Table S1 Complete grouped-CV AUPRC data for all 33 antibiotics
 
-Under ST grouping, the pangenome-graph AUPRC is higher than the linear reference for every one of the 33 antibiotics.
+Under ST grouping, the pangenome-graph AUPRC exceeds the linear reference for every one of the 33 antibiotics.
 
 | Antibiotic | n | Resistant | Graph AUPRC | Linear AUPRC |
 |---|---|---|---|---|
@@ -155,7 +155,7 @@ DLE has high precision and conservative recall; COA has high recall with reduced
 | ecoli_0.001 (0.001) | 0.977 | 0.226 | 0.367 | 0.969 | 0.296 | 0.454 |
 | ecoli_0 (0) | 0.543 | 0.007 | 0.014 | 0.726 | 0.026 | 0.050 |
 
-After feeding the same standard model with depth normalisation, DLE gives 29/30 correct phenotypes and COA 28/30; the node-F1 advantage does not translate into a phenotype advantage.
+When fed into the same standard model with depth normalisation, DLE gives 29/30 correct phenotypes and COA 28/30; the node-F1 advantage does not translate into a phenotype advantage.
 
 ### Table S7 Positioning of related methods from the last five years relative to PanPath (all verified)
 
@@ -192,7 +192,7 @@ Nested five-fold cross-validation fits the calibrator without leakage, and discr
 | Linear | Platt | 0.0369 | 0.1339 |
 | Linear | Isotonic | 0.0552 | 0.1374 |
 
-Platt scaling reduces the pooled graph ECE from 0.0667 to 0.0123 and Brier from 0.0895 to 0.0802, so calibrated probabilities can be used directly for confidence expression in clinical reports.
+Platt scaling reduces the pooled graph ECE from 0.0667 to 0.0123 and Brier from 0.0895 to 0.0802, so the calibrated probabilities can be used directly to express confidence in clinical reports.
 
 ### Table S9 Detection limit and phenotype accuracy on dense abundance gradients
 
@@ -219,7 +219,7 @@ At one million total reads, most gradients from 0.8% abundance give 6/6 phenotyp
 | 1,000,000 | 1.78 | 499 | 5,434 |
 | 2,000,000 | 3.38 | 886 | 5,460 |
 
-Anchoring time grows nearly linearly with read count, and node count is near saturation at 100k reads; as a control, the MMseqs all-versus-all scheme at the same scale takes 553.7 seconds. Node-representative plus minimap2 handles clinical samples in real time on an ordinary workstation.
+Anchoring time grows nearly linearly with read count, and node count is close to saturation at 100k reads; as a control, the MMseqs all-versus-all scheme at the same scale takes 553.7 seconds. Node-representative plus minimap2 handles clinical samples in real time on an ordinary workstation.
 
 ### Table S11 Anchoring robustness under different sequencing error rates and read lengths
 
@@ -288,7 +288,7 @@ Training labels are randomly flipped at the given proportion while test labels s
 | 20% | 0.4707 | 0.6941 |
 | 30% | 0.4221 | 0.6396 |
 
-Performance falls nearly linearly with noise, and at 30% label flipping AUROC remains above chance, so the model tolerates the mislabelling present in real databases to some degree.
+Performance falls nearly linearly with noise, and at 30% label flipping AUROC remains above chance, so the model tolerates the mislabelling found in real databases to some degree.
 
 ### Table S14 EUCAST v15.0 MIC breakpoint table and complete agar-dilution results
 
@@ -505,7 +505,7 @@ The gain decomposition uses a precomputed symmetrically normalised adjacency mat
 \hat A = D^{-1/2}(A+I)D^{-1/2}
 \]
 
-One- and two-hop smoothing take \(\hat A X\) and \(\hat A^2 X\) respectively. The filter contains no learnable parameters and introduces adjacency topology alone, followed by the same linear probe, ensuring that the comparison changes only topology.
+One- and two-hop smoothing take \(\hat A X\) and \(\hat A^2 X\) respectively. The filter contains no learnable parameters and introduces adjacency topology alone, followed by the same linear probe, so the comparison changes only topology.
 
 ### Label cleaning
 
@@ -513,13 +513,8 @@ Acquired-resistance labels retain only CARD protein-homology models, requiring i
 
 ### Calibration protocol
 
-Probability calibration uses nested five-fold folds: outer folds hold out test samples, and inner folds fit Platt (sigmoid) or isotonic calibrators on the training set before applying them to the outer test. Calibrators never touch the samples they calibrate, avoiding calibration leakage.
+Probability calibration uses nested five-fold cross-validation: outer folds hold out test samples, and inner folds fit Platt (sigmoid) or isotonic calibrators on the training set before applying them to the outer test. Calibrators never touch the samples they calibrate, avoiding calibration leakage.
 
 ### Computing environment
 
 Graph construction and anchoring run in the WSL Ubuntu conda environment panpath-graph, containing minigraph, PPanGGOLiN, MMseqs2, minimap2 and seqkit; model training runs in the panpath-ml environment, containing PyTorch, scikit-learn, SciPy and Matplotlib, on a 24 GB GPU.
-
-
-
-
-
