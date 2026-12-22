@@ -1,0 +1,236 @@
+# 参考库范围与图拓扑：基于泛基因组的大肠杆菌抗菌耐药预测
+
+> 目标物种：*大肠杆菌（Escherichia coli）*
+> 文章类型：方法学研究论文（正文）
+> 正文展示项：图 1–6、表 1–2；补充材料见《PanPath 补充信息》（图 S1–S8、表 S1–S23）；参考文献编号 [1]–[43]。
+
+---
+
+## 摘要
+
+一个细菌泛基因组的预测价值，究竟有多少来自其参考库的覆盖范围，又有多少来自其图结构的拓扑？我们在 9,412 株大肠杆菌构成的集合上，采用按序列分型（ST）分组的交叉验证，将基因家族存在特征与单一参考的编码序列特征进行比较。在全部 33 个表型列上，泛基因组库的精确率–召回率曲线下面积均值为 0.791，单一参考为 0.575，配对差值为 0.216。在全部 210,066,428 个菌株–家族条目上，移除图的边与路径后存在矩阵保持不变；固定的一跳、两跳图平滑也未改善判别能力。在 0.5 的固定判定阈值下，更宽的参考库达到 0.778 的平衡准确率中位数。同一参考库在一个按选定药敏表型富集的英国单中心队列的八个纸片扩散终点上同样取得更高的精确率–召回面积，并在第二个物种中独立复现。这些结果把预测增益归因于参考库覆盖范围的扩大，而非图拓扑。物种级预测在混合样本中的临床表现仍有待确立。
+
+---
+
+## 引言
+
+参考基因组是解读测序读段的坐标系统，而这些坐标能够延伸多远，决定了能从样本中读出多少信息。二十多年来，这一系统一直锚定在单一代表性菌株上。在大肠杆菌这类开放泛基因组物种中，许多决定耐药性的附属基因库都位于单一参考之外：模式菌株 MG1655 编码约 4,300 个基因，而该物种在物种层面拥有两万多个基因，其多出的部分主要由质粒、基因组岛和前噬菌体携带，与耐药、毒力和环境适应密切相关。
+
+这一局限的代价是具体的，因为它与全球抗菌耐药负担相交。一项覆盖 204 个国家和地区的系统分析估计，2019 年约有 127 万人直接死于细菌耐药，另有 495 万人的死亡与之相关，其中耐第三代头孢菌素和耐氟喹诺酮的大肠杆菌均属高负担的病原体–药物组合 [42]。随着药敏判定从培养转向测序，携带参考中缺失决定因子的读段要么被丢弃，要么被强行匹配到旁系同源位点，误差便从不完整的基因谱传递到错误的表型。
+
+泛基因组是自然的回应：它把众多菌株的变异整合起来，使保守区域形成共同骨架、可变区域形成备选路径、附属基因作为节点被保留而非被丢弃。参考的单位由此从一个菌株转向一个物种的基因空间。在人类遗传学中，这一转变伴随着对其收益的明确测量——人类泛基因组草案新增了 1.19 亿个碱基对，并使短读段变异发现错误减少 34% [43]。微生物学中对应的问题是定量的，而非架构层面的：当一个泛基因组改善了耐药预测时，究竟是泛基因组的哪一项属性在起作用？
+
+有两项属性常被混为一谈。其一是**参考库范围**，即参考库所包含基因的数量与多样性，它决定一个耐药决定因子是否可被观测；其二是**图拓扑**，即连接各节点的边与路径，原则上允许模型在相邻节点间聚合信息。泛基因组图同时提供了两者，但它们支撑的是不同的主张。范围是参考库的属性，由包含相同基因序列的扁平、无拓扑集合即可提供；拓扑则是这些序列如何连接的属性。区分二者之所以重要，是因为一个只接收节点存在特征、且其拟合模型不使用边的图预测器，无法把其性能归因于拓扑。
+
+这一区分构成了 PanPath 的设计框架。我们构建了一套双尺度泛基因组表示——minigraph 碱基级序列图与 PPanGGOLiN 基因邻接图——同时构建一个显式扁平、无边的参考库，包含相同的 22,319 条代表性基因家族序列。随后我们保持数据、划分和评价协议固定，只改变参考表示，从而把范围与拓扑的贡献分开。按序列分型分组的交叉验证防止同一克隆谱系同时出现在训练集与测试集中，以避免随机划分带来的乐观偏差。我们还补充了固定阈值操作特性、独立外部队列、第二物种的独立重复以及标签打乱的阴性对照，并把混合物种推断视为探索性，而非已验证的临床能力。
+
+证据指向一个明确的结论。在 33 个耐药表型上，把参考从一个菌株扩展到覆盖整个物种的家族库，使精确率–召回面积均值提高 0.216；而移除边与路径不改变任何结果，固定图平滑也没有正向增量。增益来自参考库范围，图在该任务中的价值在于组织并使一个更宽的参考库可追溯，而不在于其拓扑改善了基于存在的预测。
+
+---
+
+## 结果
+
+### 两种参考表示编码了相同的输入
+
+拓扑是否有贡献，其决定性检验在于图与扁平库是否为预测器产生不同的特征。PanPath 的读段锚定使用每个基因家族一条代表性序列，其表型模型是接收节点存在指示、不使用边信息的逻辑回归。因此我们构建了一个扁平多参考库，包含相同的 22,319 条代表性序列、移除全部边与路径，并在全队列上比较其存在矩阵与图导出矩阵。
+
+在 9,412 株、22,319 个家族——共 210,066,428 个条目——上，两个矩阵完全相同，逐元素差异为零。对该预测器而言，图与扁平库是同一输入。表 1 给出它们相对单一菌株参考的性能；两个扩展表示在每个指标上都一致。
+
+**表 1. 三种参考坐标在全队列上的性能（33 个抗生素的均值）**
+
+| 参考坐标 | 节点数 | AUROC 均值 | AUPRC 均值 | F1 均值 |
+|---|---|---|---|---|
+| 线性 MG1655 | 4,340 | 0.681 | 0.575 | 0.563 |
+| 扁平多参考（无拓扑） | 22,319 | 0.845 | 0.791 | 0.739 |
+| 图（22,319 节点 + 拓扑） | 22,319 | 0.845 | 0.791 | 0.739 |
+
+这一结果把分析置于任何建模选择之前：由于特征完全相同，任何下游比较都无法把相对 MG1655 的增益归因于图拓扑。图作为家族得以导出、坐标得以追溯的结构仍然有用，但预测本身只依赖参考库包含哪些基因家族。
+
+### 更宽的参考覆盖驱动判别能力
+
+扩展库与 MG1655 的首要差异在于它能观测到什么。在七个留出基因组上，扩展参考的总体节点覆盖率为 99.48%，单一菌株为 84.37%，差异集中在附属基因组：两者在持久核心上几乎持平（100% 对 99.43%），而单一菌株仅能找回 0.12% 的云基因，扩展参考为 74.08%（图 2）。单一参考所缺失的覆盖，正是携带获得性耐药的附属基因库。
+
+![图 2 扩展参考与单一菌株在留出基因组上的节点覆盖，按基因频率分区](../data/05_results/figures/wp3_coverage.png)
+
+在全队列 9,412 株的序列分型分组交叉验证下，这一覆盖在全部 33 个抗生素上转化为一致的表型优势（图 3）。扩展库的 AUPRC 均值为 0.791，MG1655 为 0.575，配对差值为 0.216；AUROC 均值为 0.845 对 0.681。扩展库在每一项比较中都胜出，最大优势出现在由获得性附属基因驱动的表型——庆大霉素、甲氧苄啶/磺胺甲噁唑和头孢他啶；即便在最稀有的标签美罗培南（100 株耐药）上，仍保持约四倍的 AUPRC 优势（0.236 对 0.058）。
+
+![图 3 扩展库与单一菌株在全部 33 个抗生素上的分组交叉验证 AUPRC](../data/05_results/figures/wp4_33antibiotics.png)
+
+### 固定图平滑没有正向增量
+
+即便预测器接收存在特征，若在分类前传播邻居信息，图仍可能通过拓扑产生贡献。我们在 2,000 株、八个代表性抗生素上直接检验：把同一线性探针分别拟合到四种输入——单一菌株存在、家族直接存在、以及经固定一跳或两跳对称归一化图滤波器平滑后的家族存在。固定滤波器只引入邻接拓扑，不增加新的可学习参数。
+
+**表 2. 增益分解（八个抗生素的 AUPRC 均值）**
+
+| 输入 | AUPRC 均值 | 增量 |
+|---|---|---|
+| 单一菌株存在 | 0.455 | — |
+| 家族直接存在 | 0.716 | 覆盖 +0.262 |
+| 一跳图平滑 | 0.708 | 拓扑 −0.009 |
+| 两跳图平滑 | 0.701 | 拓扑 −0.016 |
+
+扩展参考使 AUPRC 提高 0.262；在其上叠加邻接拓扑，两跳均产生小幅负向增量。当节点存在已经表明一株菌携带哪些决定因子时，对相邻节点取平均只会轻微模糊而非增强信号。结合扁平库特征完全相同的事实，结论从两个方向得到约束：增益来自范围，固定拓扑不增加判别信息。
+
+### 固定阈值操作特性与统计推断
+
+排序指标本身并不能描述在可用判定点上的表现。在留出概率以 0.5 为固定阈值时，扩展库在 33 个抗生素上的平衡准确率中位数为 0.778，敏感度中位数为 0.775、特异度中位数为 0.878（图 4）。完整的逐药混淆计数见补充信息。
+
+![图 4 33 个抗生素在固定阈值下的敏感度与特异度](../data/05_results/figures/wp9_robust_validation.png)
+
+800 次重采样的配对 bootstrap 给出口径自洽的推断：经验双侧 p 值（分辨率下限 0.00125）在 32/33 个 AUPRC 比较和全部 33 个 AUROC 比较中低于 0.05，且 AUPRC 差值的 95% 置信区间在 32/33 个上界位于零以上。唯一例外是最小的列（amoxycillin_clavulanic_acid，n = 345），其区间 [−0.017, 0.111] 跨越零。33 个终点共享菌株、彼此并不独立，因此这些数值描述的是一组相关的比较，而非 33 个相互独立的实验；bootstrap 区间与单独的解析 Wilcoxon 检验在不同分栏报告，以避免混淆二者的零假设。
+
+所报告的精确率–召回面积采用阶梯式平均精度定义，即在每个阈值点用召回率增量对精度加权。对同一曲线做梯形插值的差异最大仅为 0.0047，因此精确率–召回口径的选择不改变结论。
+
+### 点突变为喹诺酮增加可迁移的判别能力
+
+基因存在对驱动喹诺酮耐药的靶点突变不敏感。在有环丙沙星标签的菌株中，gyrA 第 83 位在耐药株中的频率为 0.933、敏感株为 0.109，parC 第 80 位为 0.896 对 0.026；仅点突变特征的 AUPRC 即达 0.954，高于存在特征的 0.861。在机制优先融合下结合二者，AUROC 升至 0.984、AUPRC 升至 0.970，但 F1 从仅突变的 0.945 变为融合的 0.936（图 5）。融合改善了排序，却在固定阈值上付出小幅代价，这一权衡如实报告而非隐藏。
+
+![图 5 环丙沙星在存在、点突变及其融合下的判别能力](../data/05_results/figures/wp5_full_fusion.png)
+
+突变数量与耐药之间的关联很强，但属于观测性。观测到的耐药率从无突变位点的 0.019，经一个位点的 0.189，升至三、四个位点的 0.978–0.990，Spearman 相关为 0.888。这是在所记录队列中的分级关联，并非对单个突变的因果估计，也不确立治疗阈值或预测联合治疗的效果。
+
+### 富集单中心队列的外部验证
+
+我们把在全内部数据上训练、未再调参的模型应用于利物浦大学的 762 株临床队列 [29]。该队列按药敏表型选取、对罕见表型过采样，因此适合评估分布变化下的相对性能，而不适合估计连续就诊人群中的患病率。在八个直接解读的纸片扩散抗生素上，扩展库的 AUPRC 均值为 0.772，单一菌株为 0.526（AUROC 均值 0.838 对 0.640；图 6）。另一组八个仅 MIC 的终点在 EUCAST v15.0 断点下转换，给出相近数值（AUPRC 均值 0.760），作为携带断点版本假设的次级证据，不与纸片标签合并。
+
+![图 6 外部队列中扩展库与单一菌株的 AUPRC 及内部–外部比较](../data/05_results/figures/wp10_external_validation.png)
+
+重新运行 MLST 显示，外部队列由训练中也存在的谱系主导：736 株已分型菌株中 696 株与训练集共享序列类型，仅 40 株属于新类型。在新类型分层上，扩展库的 AUPRC 仍达 0.774，AUROC 高出单一菌株 0.217，因此该优势并非对熟悉克隆的识别。队列的组成如实报告；外部证据支持范围优势在变化的单中心分布下得以保持，其范围窄于人群层面的泛化。
+
+### 第二物种中的独立重复
+
+为检验范围优势是否为大肠杆菌所特有，我们在*肺炎克雷伯菌*中独立重建了完整流程——独立的图构建、节点代表锚定和十个抗生素的分组交叉验证。物种级库（33,687 节点）的 AUPRC 均值为 0.851，持久核心对照（4,243 节点）为 0.638（AUROC 均值 0.862 对 0.662），在全部十个物种内比较中胜出，AUPRC 平均增益 0.212。这是第二物种内的独立重复，而非单一拟合模型跨物种迁移的证据；由于参考定义不同，两个物种的效应量不直接比较。在两个独立构建的数据集上方向与量级一致，说明范围优势并非某一物种参考库的假象。
+
+### 混合物种推断仍属探索性
+
+上述分析针对菌株与参考库；而从混合宏基因组样本中恢复物种级表型这一进一步主张，建立在额外、更弱的证据之上。在可控模拟群落中，特异节点的读段比例与真实丰度线性相关，精度优先的归属达到 0.98 的节点精度，而约束优化的替代方案以精度换召回，并未提高表型准确率。在真实背景的真实读段上，正确的表型判定集中在较高丰度水平、错误出现在较低水平，且没有独立的、具临床代表性的混合样本验证。因此我们不把固定丰度阈值报告为临床可靠界限。混合样本结果作为探索性可行性研究放在补充信息中，包括背景特异节点的定义和归属权衡，不主张已验证的临床性能。
+
+### 与近年方法的基准比较
+
+在统一的数据、划分和指标上，我们在每个阶段与近五年方法比较。图构建阶段在 Roary、Panaroo 和 PPanGGOLiN 之间测量家族数、分区和资源占用；注释阶段在相同节点和标签上比较 k-mer、固定 GCN、ESM-MLP 和路径感知模型；推理阶段把学习模型与直接耐药基因命中比较。三个阶段的排序一致——更完整的参考坐标、学习权重和蛋白质语言模型先验解释了所测性能，而图传播本身并未带来增益。无法在本地复现的方法，其文献值连同原始数据集和协议在单独的补充表中报告，不混入统一测量。与既往大肠杆菌耐药预测研究的同终点比较见补充信息，并明确说明各方法能观测到哪些输入。
+
+---
+
+## 讨论
+
+核心问题是泛基因组的哪一项属性承载其预测价值，答案在若干独立检验中保持一致。图与扁平、无边库在 2.1 亿个条目上产生相同的存在特征；固定的一跳、两跳图平滑没有正向增量；唯一显著且可复现的增益来自把参考从一个菌株扩展到 22,319 个覆盖物种的家族。0.216 的精确率–召回平均优势因此是参考库范围效应。它对交叉验证的克隆分组稳健，在新序列类型和外部单中心队列上得以保持，并在第二个物种以相近量级复现，但不应被描述为图拓扑的收益。
+
+这为所考察任务中的图神经网络划出清晰边界。对单基因功能分类，蛋白质语言模型的序列先验已经足够，图消息传递没有可测增量；对基于存在的表型预测，节点存在已经充分，邻居平均轻微降低估计。图仍有两个真实作用。作为参考结构，它提供更完整、覆盖物种的基因空间和稳定坐标；在集合与区域层面，其拓扑编码功能相关基因的邻接与共现，支持检索与追溯，即便它不改变留出分类得分。把贡献定位在这两个作用上，符合测量事实，并直接促成使用简单线性探针而非在线图网络的工程选择。
+
+突变分析补充了一条互补经验。可迁移、机制层面的证据——决定喹诺酮耐药的靶点突变——本身就有很强判别力，机制优先融合改善排序的同时，在固定阈值上付出小幅 F1 代价。突变数量与耐药之间的分级关联虽有信息量，仍是观测性的：它不是单个变异的因果估计，也不支撑治疗阈值或联合治疗主张。同样的克制适用于更广泛的证据。外部队列按选定表型富集、由熟悉谱系主导，因此它支持分布变化下的相对性能，而非人群层面的泛化；混合样本实验确立了可行性，却没有独立的临床验证，我们不主张固定的临床丰度界限。
+
+本研究宜作为回顾性、统一的方法比较来读。其实践贡献是关于参考设计对基因型到表型预测带来什么的一个有测量支撑的陈述，加上可复现的流程和对各方法能观测哪些输入的明确交代。三个局限界定了其范围。转导式路径上未注释节点的生物学验证尚不完整，反向互补和重组关系仅预留而未充分使用；两个图尺度通过固定坐标和线性探针耦合，而非单一可学习架构；验证覆盖两个肠杆菌科的短读段数据，外加一次长读段收敛实验。向更远缘类群和常规长读段工作流的部署，需要更多队列。
+
+---
+
+## 方法
+
+### 总体框架
+
+PanPath 由三个共享同一套节点标识的连接模块组成（图 1）。第一个构建双尺度泛基因组表示；第二个执行节点编码与功能注释；第三个把测序读段锚定到代表性基因家族序列，并通过两层证据框架输出目标检测、丰度和耐药表型。扁平库与图库使用相同的 22,319 条代表性序列，因此二者唯一差异是边与路径的有无。
+
+![图 1 PanPath 总体框架：三个共享统一节点坐标的连接模块](../data/05_results/figures/panpath_framework.png)
+
+### 泛基因组构建
+
+*序列变异图。* minigraph 0.21 以 `-x ggs` 预设从完整大肠杆菌基因组构建碱基级图；节点为保守序列段，边为变异连接。该版本不写 walk 行，单倍型路径通过 `-x asm -c --vc` 把每个基因组映射回来重建。
+
+*基因邻接图。* PPanGGOLiN 2.3.3 用 MMseqs2 聚类蛋白质，以基因家族为节点、物理邻接为边，并按频率把家族分为持久、壳和云三组；其 `rgp` 和 `spot` 命令识别可塑性区域和插入热点。在 308 株构建集上，1,467,892 个基因聚类为 22,319 个家族，含 45,385 条无向边（持久 3,277、壳 6,082、云 12,960）。两个尺度通过 contig 坐标连接，形成从碱基段、单倍型路径到注释位点和家族节点的可追溯链。每个家族一条代表性 CDS，构成同时作为锚定索引输入的无拓扑扁平库。
+
+### 节点编码与注释
+
+每个家族节点组合三个通道：1,280 维 ESM-2（650M）蛋白质语言模型嵌入、512 维反向互补归一化的 6-mer 哈希谱，以及七个结构统计量。各通道投影到 256 维并以 softmax 门控结合。关系路径感知模型在骨架邻接和共现边上执行多头消息传递，配合由 30 基因滑动窗口构建的单倍型超图。多标签训练使用 focal loss，它降低已良好分类（简单）样本的权重，把学习集中在困难的稀有标签样本上。原始正 PPMI 共现对低支持对过度加权；稳健构建要求支持数至少四、超几何富集 p ≤ 10⁻⁴、排除近核心基因、Jaccard 权重至少 0.5，每个节点保留前十个邻居。
+
+### 锚定与突变提取
+
+在高冗余下，直接对全部原始编码序列建索引会失去判别力。PanPath 改用 minimap2 以 `-k15 -w10` 对 22,319 条代表性 CDS（19 MB）建索引；锚定使用 `-N 30 --secondary=yes`，并把每条读段分配给匹配碱基数最多的节点。MG1655 对照使用相同引擎和参数。点突变方面，CARD 蛋白质变异模型定义 gyrA、parC 和 parE 中的耐药位点；contig 经映射、链调整和翻译，在读框检查后读取靶点位点。
+
+### 两层证据与归属
+
+九个背景物种完整锚定，把节点分为目标特异和分类模糊两类。群落层保留全部命中节点，输出未过滤耐药组；归属层硬分配特异节点，并以带同一性裕度调整的全局丰度后验为模糊节点打分。约束优化归属额外求解有界资源分配问题，使共享节点分配在匹配目标读段预算的同时贴近局部后验，采用带乘数二分的 KKT 闭式解。深度归一化在应用标准模型前，把节点计数二项式降采样到固定训练深度。
+
+### 数据与评价协议
+
+内部队列来自 BV-BRC 实验室药敏记录。清洗漏斗从 266,659 条原始记录，经移除缺失、中间和冲突条目，到覆盖 9,412 株的 103,094 个耐药/敏感配对；选取耐药和敏感各至少 100 株的终点，得到 33 个抗生素列、90,185 个有标签配对。阿莫西林/克拉维酸的两种拼写经核验为同一药物并合并，33 列对应 32 种不同药物。每株由 300,000 条 1% 错误率的 150 bp 模拟 R1 读段表示；相对 5.191 Mb 的平均基因组，这对应约 8.7 倍名义深度，而非 16 倍。主结果采用 Achtman 序列分型分组交叉验证，使谱系不跨折，使用平衡类权重，以精确率–召回面积为主要标准。
+
+### 外部队列与标签类型
+
+外部队列是公开的利物浦大学 762 株集合，按表型选取、罕见表型过采样。纸片扩散终点在移除中间标签后直接给出 R/S，构成主要分析。琼脂稀释 MIC 按 EUCAST v15.0 断点转换为 R/S，移除中间带和与之不同的技术不确定性区域（ATU）；这是携带断点版本假设的次级分析。两类标签不合并。外部队列在任何阶段都不进入训练、特征选择或阈值设定。
+
+### 统计分析
+
+图与单一菌株视图共享菌株和折，构成配对设计，通过配对差异分析。800 次重采样的配对 bootstrap（种子 20261220）给出百分位 95% 置信区间和经验双侧 p 值 \((1+\#\{d^{(b)}\le0\})/(1+B)\)，分辨率下限为 1/(B+1) = 0.00125。单独的解析 Wilcoxon 符号秩检验及 33 个相关终点上的 Benjamini–Hochberg 校正，在不同分栏报告并写明零假设；下溢的解析 p 值报告为低于机器精度，而非零。由于终点共享菌株，BH 值描述一组相关比较。精确率–召回面积采用阶梯式平均精度定义 \(\sum_n (R_n-R_{n-1})P_n\)，梯形插值作为核对。校准用期望校准误差和 Brier 分数，Platt 缩放仅在训练折拟合。所有随机步骤使用固定种子，假设检验为双侧、alpha = 0.05。
+
+---
+
+## 数据可用性
+
+内部药敏记录和基因组登录号来自 BV-BRC。外部队列及其文档来自利物浦大学 DataCat [29]，MIC 转换使用 EUCAST v15.0 断点表。逐药指标、混淆矩阵、bootstrap 区间和数据清洗漏斗以 CSV/JSON 随稿提供，展示项源数据见补充信息。
+
+## 代码可用性
+
+PanPath 库、工作流脚本、环境配置以及审计和复现脚本以 MIT 许可发布于 https://github.com/<org>/PanPath，版本化存档位于 https://doi.org/<zenodo-doi>。仓库 README 把每个工作流映射到其复现的图表。
+
+## 致谢
+
+所用计算资源和软件见补充信息。
+
+## 作者贡献
+
+A.B. 设计研究、构建流程并完成分析。C.D. 指导工作、解释结果并与 A.B. 共同撰写手稿。所有作者批准最终版本。
+
+## 利益竞争
+
+作者声明不存在利益竞争。
+
+## 伦理批准
+
+本研究使用公开、去标识的基因组和药敏数据，无需新的伦理批准。
+
+---
+
+## 参考文献
+
+[1] Li H, et al. The design and construction of reference pangenome graphs with minigraph. *Genome Biology*. 2020;21:265.
+[2] Gautreau G, et al. PPanGGOLiN: depicting microbial pangenomes via a partition in persistent, shell and cloud groups. *PLoS Computational Biology*. 2020;16:e1007732.
+[3] Steinegger M, Söding J. MMseqs2 enables sensitive protein sequence searching for the analysis of massive data sets. *Nature Biotechnology*. 2017;35:1026–1028.
+[4] Lin Z, et al. Evolutionary-scale prediction of atomic-level protein structure with a language model. *Science*. 2023;379:1123–1130.
+[5] Li H. Minimap2: pairwise alignment for nucleotide sequences. *Bioinformatics*. 2018;34:3094–3100.
+[6] Li H, et al. wgsim: simulated sequencing reads from a reference genome. GitHub repository.
+[7] Alcock B F, et al. CARD 2023: expanded curation, support for machine learning, and resistome prediction. *Nucleic Acids Research*. 2023;51:D690–D699.
+[8] The UniProt Consortium. UniProt: the Universal Protein Knowledgebase in 2023. *Nucleic Acids Research*. 2023;51:D523–D531.
+[9] Chen L, et al. VFDB: a reference database for bacterial virulence factors. *Nucleic Acids Research*. 2005;33:D325–D328.
+[10] Jia B, et al. CARD 2017: expansion and model-centric curation. *Nucleic Acids Research*. 2017;45:D566–D573.
+[11] Garrison E, et al. Variation graph toolkit improves read mapping by representing genetic variation in the graph. *Nature Biotechnology*. 2018;36:875–879.
+[12] Sirén J, et al. Pangenomics enables genotyping of known structural variants in 5202 diverse genomes. *Science*. 2021;374:abg8871.
+[13] Eizenga J M, et al. Pangenome graphs. *Annual Review of Genomics and Human Genetics*. 2020;21:139–162.
+[14] Armstrong J, et al. Progressive Cactus: aligning multiple genomes. *Nature*. 2020;582:181–186.
+[15] R Core Team. R: a language and environment for statistical computing. R Foundation. 2024.
+[16] Pedregosa F, et al. Scikit-learn: machine learning in Python. *Journal of Machine Learning Research*. 2011;12:2825–2830.
+[17] Paszke A, et al. PyTorch: an imperative style, high-performance deep learning library. *NeurIPS*. 2019.
+[18] Fey M, Lenssen J E. Fast graph representation learning with PyTorch Geometric. *ICLR Workshop*. 2019.
+[19] Vaswani A, et al. Attention is all you need. *NeurIPS*. 2017.
+[20] Lin T Y, et al. Focal loss for dense object detection. *IEEE Transactions on Pattern Analysis and Machine Intelligence*. 2020;42:318–327.
+[21] Buitinck L, et al. API design for machine learning software: the scikit-learn project. *ECML PKDD Workshop*. 2013.
+[22] Wattam A R, et al. PATRIC, the bacterial bioinformatics database and analysis resource. *Nucleic Acids Research*. 2014;42:D581–D591.
+[23] Olson R D, et al. Introducing the Bacterial and Viral Bioinformatics Resource Center (BV-BRC). *PLoS Biology*. 2023;21:e3002180.
+[24] Camacho C, et al. BLAST+: architecture and applications. *BMC Bioinformatics*. 2009;10:421.
+[25] Zhang W, Liu Y, Li G, et al. Strain-level metagenomic profiling using pangenome graphs with PanTax. *Genome Research*. 2026. DOI:10.1101/gr.280858.125.
+[26] Chen X, Yin X, Xu X, Zhang T. Species-resolved profiling of antibiotic resistance genes in complex metagenomes through long-read overlapping with Argo. *Nature Communications*. 2025;16:1744. DOI:10.1038/s41467-025-57088-y.
+[27] Du Y, Sun F. MetaCC allows scalable and integrative analyses of both long-read and short-read metagenomic Hi-C data. *Nature Communications*. 2023;14:6231.
+[28] European Committee on Antimicrobial Susceptibility Testing. Breakpoint tables for interpretation of MICs and zone diameters, version 15.0. EUCAST. 2025. https://www.eucast.org.
+[29] Liverpool E. coli clinical isolate collection with paired phenotypic and genomic data. University of Liverpool Data Catalogue. DOI:10.17638/datacat.liverpool.ac.uk/3008.
+[30] Page A J, Cummins C A, Hunt M, et al. Roary: rapid large-scale prokaryote pan genome analysis. *Bioinformatics*. 2015;31:3691–3693.
+[31] Tonkin-Hill G, MacAlasdair N, Ruis C, et al. Producing polished prokaryotic pangenomes with the Panaroo pipeline. *Genome Biology*. 2020;21:180.
+[32] Horsfield S T, Tonkin-Hill G, Croucher N J, Lees J A. Accurate and fast graph-based pangenome annotation and clustering with ggCaller. *Genome Research*. 2023;33:1622–1637.
+[33] Le D Q, Nguyen T A, Nguyen S H, et al. Efficient inference of large prokaryotic pangenomes with PanTA. *Genome Biology*. 2024;25:209.
+[34] Bu C, Zhang H, Zhang F, et al. PGAP2: a comprehensive toolkit for prokaryotic pan-genome analysis based on fine-grained feature networks. *Nature Communications*. 2025;16:9865.
+[35] Jang Y J, Qin Q Q, Huang S Y, et al. Accurate prediction of protein function using statistics-informed graph networks (PhiGnet). *Nature Communications*. 2024;15:6601.
+[36] Lai B, Xu J. Accurate protein function prediction via graph attention networks with predicted structure information (GAT-GO). *Briefings in Bioinformatics*. 2022;23:bbab502.
+[37] Zhang G, Wang H, et al. Highly accurate classification and discovery of microbial protein-coding gene functions using FunGeneTyper. *Briefings in Bioinformatics*. 2024;25:bbae319.
+[38] Li Y, Xu Z, Han W, et al. HMD-ARG: hierarchical multi-task deep learning for annotating antibiotic resistance genes. *Microbiome*. 2021;9:40.
+[39] Arango-Argoty G, Garner E, Pruden A, et al. DeepARG: a deep learning approach for predicting antibiotic resistance genes from metagenomic data. *Microbiome*. 2018;6:23.
+[40] Davies T J, Swann J, Sheppard A E, et al. Discordance between different bioinformatic methods for identifying resistance genes from short-read genomic data, with a focus on Escherichia coli. *Microbial Genomics*. 2023;9:mgen001151.
+[41] Clausen P T L C, Aarestrup F M, Lund O. Rapid and precise alignment of raw reads against redundant databases with KMA. BMC Bioinformatics. 2018;19:307.
+[42] Antimicrobial Resistance Collaborators (Murray C J L, Ikuta K S, Sharara F, et al.). Global burden of bacterial antimicrobial resistance in 2019: a systematic analysis. *The Lancet*. 2022;399(10325):629–655. DOI:10.1016/S0140-6736(21)02724-0.
+[43] Liao W W, Asri M, et al. A draft human pangenome reference. *Nature*. 2023;617(7960):312–324. DOI:10.1038/s41586-023-05896-x.

@@ -1,6 +1,6 @@
 # PanPath — Supplementary Information
 
-> This supplement contains the supplementary figures, supplementary tables and additional method details beyond the main text. Supplementary Figures are numbered S1–S8 and Supplementary Tables S1–S23, matching the citations in the main text one-to-one.
+> This supplement contains the supplementary figures, supplementary tables and additional method details beyond the main text. Supplementary Figures are numbered S1–S8 and Supplementary Tables S1–S25, matching the citations in the main text.
 
 ---
 
@@ -26,7 +26,7 @@ The unfiltered baseline yields about 590 false-positive nodes per sample, and DL
 
 ### Figure S4 Heat map of phenotype inference on mock communities
 
-After depth normalisation, phenotype accuracy across attributable samples is 29/30, with every sample at or above 5% abundance correct. The single error is gentamicin at 1% abundance (insufficient target coverage); the negative and 0.1% samples are marked n/a and receive no erroneous attribution.
+After depth normalisation, phenotype accuracy across attributable samples is 29/30; the three highest proportions (0.0471 and above) are all correct. The single error is gentamicin at the 0.0098 proportion (insufficient target coverage); the negative and 0.0030 proportion are marked n/a and receive no erroneous attribution.
 
 > Display file: data/05_results/figures/wp6_phenotype.png
 
@@ -38,7 +38,7 @@ Across seven holdout genomes, the graph and linear reference are nearly tied in 
 
 ### Figure S6 Enrichment of known resistance nodes and functional retrieval
 
-The top-50 coefficient nodes for each antibiotic are enriched 30–68-fold for CARD known resistance nodes. Functional nearest-neighbour retrieval on the graph representation reaches R@1 of 0.642 and R@5 of 0.766, above ESM-only, supporting neighbour-based completion of unannotated nodes.
+For six representative antibiotics (ciprofloxacin, ceftazidime, gentamicin, ampicillin, trimethoprim/sulfamethoxazole and meropenem), the top-50 coefficient nodes are enriched 30–68-fold for CARD known resistance nodes relative to random expectation; enrichment values for the remaining endpoints are provided in the source data. Functional nearest-neighbour retrieval on the graph representation reaches R@1 of 0.642 and R@5 of 0.766, above ESM-only, supporting neighbour-based completion of unannotated nodes.
 
 > Display file: data/05_results/figures/wp35_interpretation.png
 
@@ -88,7 +88,7 @@ Under ST grouping, the pangenome-graph AUPRC exceeds the linear reference for ev
 | ceftriaxone | 1051 | 499 | 0.918 | 0.745 |
 | cefazolin | 987 | 827 | 0.951 | 0.867 |
 | streptomycin | 973 | 736 | 0.919 | 0.796 |
-| levofloxacin | 950 | 768 | 0.910 | 0.866 |
+| levofloxacin | 959 | 768 | 0.910 | 0.866 |
 | ampicillin/sulbactam | 725 | 507 | 0.874 | 0.777 |
 | kanamycin | 600 | 477 | 0.914 | 0.846 |
 | doxycycline | 556 | 440 | 0.935 | 0.815 |
@@ -126,13 +126,17 @@ Under ST grouping, the pangenome-graph AUPRC exceeds the linear reference for ev
 
 | Partition | Families | Mean frequency | Biological meaning |
 |---|---|---|---|
-| persistent | 3277 | 0.99 | Core housekeeping genes, stable backbone |
-| shell | 6082 | 0.49 | Intermediate frequency, environmental adaptation |
-| cloud | 12960 | 0.09 | Rare genes, mostly recent acquisitions |
+| persistent | 3277 | 0.994 | Core housekeeping genes, stable backbone |
+| shell | 6082 | 0.204 | Intermediate frequency, environmental adaptation |
+| cloud | 12960 | 0.008 | Rare genes, mostly recent acquisitions |
+
+Weighting families by these frequencies gives 3,277 × 0.994 + 6,082 × 0.204 + 12,960 × 0.008 ≈ 4,604 expected distinct families per isolate, consistent with the observed mean of about 4,766 genes per isolate once multi-copy genes are included. The earlier values 0.49 and 0.09 were inconsistent with the presence matrix and produced an impossible weighted count.
 
 ### Table S5 Complete results of the real-read spike-in samples
 
-| Sample | True abundance | Estimated abundance | Detected | Graph nodes | Linear nodes | Correct |
+These are exploratory feasibility measurements on a single real background, not a clinical validation, and no fixed abundance threshold is claimed as a clinical reliability boundary. The internal detection criterion is the pipeline's own signal-to-background rule and is reported descriptively.
+
+| Sample | True abundance | Estimated abundance | Internal criterion met | Graph nodes | Linear nodes | Correct |
 |---|---|---|---|---|---|---|
 | mix_1000000 | 0.4969 | 0.4908 | Yes | 5698 | 3713 | 6/6 |
 | mix_200000 | 0.1649 | 0.1636 | Yes | 5603 | 3704 | 6/6 |
@@ -141,9 +145,11 @@ Under ST grouping, the pangenome-graph AUPRC exceeds the linear reference for ev
 | mix_3000 | 0.0030 | 0.0048 | Yes | 2599 | 1853 | 2/6 |
 | mix_0 | 0 | 0.0018 | No | 1254 | 880 | n/a |
 
+The 18 correct calls at the three highest proportions are three proportions times six drugs (the same six drugs each time), not 18 independent clinical samples. The 0.0471 proportion is reported as observed; because no clinical threshold is imposed, it is not reclassified against a 5% rule. The two lower proportions (0.0098 and 0.0030) show the loss of phenotype accuracy as target coverage falls, and the zero-proportion sample is correctly not flagged.
+
 ### Table S6 Complete node-level comparison of DLE and COA attribution
 
-DLE has high precision and conservative recall; COA has high recall with reduced precision at intermediate and high abundance. The two converge in pure culture and at very low abundance, with differences concentrated in the 1%–50% abundance range.
+DLE has high precision and conservative recall; COA has high recall with reduced precision at intermediate and high abundance. The two converge in pure culture and at very low abundance, with differences concentrated in the 1%–50% abundance range. Recall here is node-level recall against the true target node set in pure culture; it measures whether genuinely target nodes are recovered, not whether the sample is independently confirmed to contain the target. Values above 0.97 are attained only by COA, whereas DLE recall stays near 0.52–0.75 at intermediate and high abundance.
 
 | Sample (true abundance) | DLE precision | DLE recall | DLE F1 | COA precision | COA recall | COA F1 |
 |---|---|---|---|---|---|---|
@@ -157,13 +163,13 @@ DLE has high precision and conservative recall; COA has high recall with reduced
 
 When fed into the same standard model with depth normalisation, DLE gives 29/30 correct phenotypes and COA 28/30; the node-F1 advantage does not translate into a phenotype advantage.
 
-### Table S7 Positioning of related methods from the last five years relative to PanPath (all verified)
+### Table S7 Positioning of related methods relative to PanPath
 
-Only methods with verified authors and sources are included, grouped by pipeline, with numbers corresponding to the main-text references.
+Methods are grouped by pipeline, with numbers corresponding to the main-text references. The table states the inputs each method can observe and where its chain stops; it does not rank methods on a common dataset, and harmonised numerical comparisons are reported separately in Tables 6–8.
 
 | Method (ref.) | Source | Core idea | Endpoint task | Key difference from PanPath |
 |---|---|---|---|---|
-| PanTax [25] | Genome Res 2026;36:405 | Pangenome graph + linear optimisation for strain-level abundance | Species classification and quantification | No resistance phenotype; PanPath reaches antibiotic-level phenotype |
+| PanTax [25] | Genome Res 2026, DOI:10.1101/gr.280858.125 | Pangenome graph + linear optimisation for strain-level abundance | Species classification and quantification | No resistance phenotype; PanPath reaches antibiotic-level phenotype |
 | Argo [26] | Nat Commun 2025;16:1744 | Long-read overlap to label read clusters collectively | Species-level ARG attribution | Relies on long reads; PanPath targets short-read clinical samples |
 | MetaCC [27] | Nat Commun 2023;14:6231 | Hi-C graph normalisation + Leiden binning | Metagenomic binning | Requires Hi-C data; focused on reconstruction rather than phenotype |
 | Roary [30] | Bioinformatics 2015;31:3691 | CD-HIT + MCL for rapid pangenome clustering | Gene-family construction | High fragmentation; no annotation or clinical inference |
@@ -196,7 +202,7 @@ Platt scaling reduces the pooled graph ECE from 0.0667 to 0.0123 and Brier from 
 
 ### Table S9 Detection limit and phenotype accuracy on dense abundance gradients
 
-At one million total reads, most gradients from 0.8% abundance give 6/6 phenotypes, with 5/6 arising from single-point random-downsampling fluctuation.
+At one million total reads under ideal simulated conditions, most gradients from 0.8% abundance give 6/6 phenotypes, with 5/6 arising from single-point random-downsampling fluctuation. These ideal-simulation values are not comparable to the real-read results in Table S5, where sequencing error, GC bias and a complex background raise the proportion at which all six calls are correct; neither set defines a clinical threshold.
 
 | True abundance | Estimated abundance | Detected | Node precision | Phenotypes correct |
 |---|---|---|---|---|
@@ -404,60 +410,65 @@ The increase in PanPath hits at low abundance comes from AMR nodes of the backgr
 
 ### Table S20 Complete per-antibiotic CV in *K. pneumoniae*
 
-| Antibiotic | n | Graph AUPRC | Linear AUPRC | Graph F1 | Linear F1 |
-|---|---|---|---|---|---|
-| ciprofloxacin | 255 | 0.913 | 0.721 | 0.881 | 0.734 |
-| gentamicin | 236 | 0.774 | 0.600 | 0.615 | 0.477 |
-| meropenem | 242 | 0.862 | 0.671 | 0.684 | 0.370 |
-| cefepime | 245 | 0.884 | 0.560 | 0.848 | 0.584 |
-| ceftazidime | 124 | 0.922 | 0.500 | 0.912 | 0.651 |
-| amikacin | 256 | 0.910 | 0.802 | 0.710 | 0.614 |
-| trimethoprim/sulfamethoxazole | 221 | 0.903 | 0.593 | 0.854 | 0.608 |
-| ertapenem | 199 | 0.809 | 0.692 | 0.625 | 0.443 |
-| piperacillin/tazobactam | 227 | 0.827 | 0.661 | 0.776 | 0.672 |
-| levofloxacin | 205 | 0.820 | 0.816 | 0.740 | 0.764 |
+The two columns previously labelled AUPRC were in fact AUROC values; the corrected table reports both metrics separately. Amikacin is a KP endpoint and is not among the 33 E. coli columns, so the ten KP antibiotics do not all overlap with the E. coli panel.
+
+| Antibiotic | n | G AUROC | G AUPRC | L AUROC | L AUPRC | G F1 | L F1 |
+|---|---|---|---|---|---|---|---|
+| ciprofloxacin | 255 | 0.913 | 0.951 | 0.721 | 0.840 | 0.881 | 0.734 |
+| gentamicin | 236 | 0.774 | 0.666 | 0.600 | 0.424 | 0.615 | 0.477 |
+| meropenem | 242 | 0.862 | 0.754 | 0.671 | 0.403 | 0.684 | 0.370 |
+| cefepime | 245 | 0.884 | 0.900 | 0.560 | 0.624 | 0.848 | 0.584 |
+| ceftazidime | 124 | 0.922 | 0.979 | 0.500 | 0.805 | 0.912 | 0.651 |
+| amikacin | 256 | 0.910 | 0.789 | 0.802 | 0.510 | 0.710 | 0.614 |
+| trimethoprim/sulfamethoxazole | 221 | 0.903 | 0.938 | 0.593 | 0.705 | 0.854 | 0.608 |
+| ertapenem | 199 | 0.809 | 0.767 | 0.692 | 0.535 | 0.625 | 0.443 |
+| piperacillin/tazobactam | 227 | 0.827 | 0.874 | 0.661 | 0.670 | 0.776 | 0.672 |
+| levofloxacin | 205 | 0.820 | 0.888 | 0.816 | 0.868 | 0.740 | 0.764 |
+| **Mean** |  | 0.862 | 0.851 | 0.662 | 0.638 | 0.765 | 0.592 |
 
 The graph wins AUPRC 10/10, with a mean gain of +0.212; the KP cohort contains 106 distinct STs and 22 isolates with unknown ST, and grouped CV is partitioned by ST.
 
-### Table S21 Complete bootstrap confidence intervals and BH correction for all 33 antibiotics
+### Table S21 Paired inference for the graph–linear AUPRC difference across 33 antibiotics
 
-| Antibiotic | n | Graph AUPRC | Linear AUPRC | Difference 95% CI | BH q |
+The percentile bootstrap interval and empirical p are computed from the same 800 paired resamples (seed 20261220); the analytic Wilcoxon p and its BH-adjusted q are reported separately because they answer a different null (signed-rank of paired OOF scores, large-sample normal approximation). Values that underflow to zero are shown as <1e-300.
+
+| Antibiotic | n | AUPRC diff 95% CI | empirical p | Wilcoxon p (analytic) | BH q |
 |---|---|---|---|---|---|
-| ciprofloxacin | 7966 | 0.862 | 0.726 | [0.118, 0.154] | 1.82e-73 |
-| gentamicin | 7934 | 0.839 | 0.331 | [0.483, 0.535] | 0.00e+00 |
-| ceftazidime | 7633 | 0.769 | 0.386 | [0.349, 0.410] | 5.35e-305 |
-| cefotaxime | 7269 | 0.879 | 0.497 | [0.357, 0.406] | 2.48e-120 |
-| ampicillin | 7177 | 0.957 | 0.781 | [0.163, 0.189] | 1.54e-03 |
-| meropenem | 6471 | 0.236 | 0.057 | [0.102, 0.254] | 0.00e+00 |
-| piperacillin/tazobactam | 6406 | 0.484 | 0.163 | [0.272, 0.366] | 0.00e+00 |
-| trimethoprim/sulfamethoxazole | 4741 | 0.889 | 0.617 | [0.249, 0.294] | 1.48e-09 |
-| cefuroxime | 4678 | 0.631 | 0.320 | [0.272, 0.348] | 3.89e-132 |
-| amoxicillin/clavulanic acid | 4406 | 0.671 | 0.435 | [0.208, 0.263] | 2.49e-110 |
-| imipenem | 2307 | 0.708 | 0.283 | [0.355, 0.500] | 1.94e-91 |
-| nalidixic acid | 1769 | 0.895 | 0.726 | [0.141, 0.199] | 2.95e-02 |
-| aztreonam | 1756 | 0.776 | 0.600 | [0.137, 0.214] | 3.43e-02 |
-| cefepime | 1742 | 0.670 | 0.464 | [0.159, 0.245] | 9.83e-18 |
-| cefoxitin | 1720 | 0.786 | 0.471 | [0.270, 0.356] | 2.47e-22 |
-| tobramycin | 1666 | 0.759 | 0.393 | [0.316, 0.415] | 6.27e-36 |
-| tetracycline | 1550 | 0.953 | 0.812 | [0.112, 0.167] | 2.25e-25 |
-| chloramphenicol | 1326 | 0.920 | 0.694 | [0.195, 0.258] | 1.45e-05 |
-| amoxicillin | 1241 | 0.928 | 0.717 | [0.179, 0.241] | 3.47e-08 |
-| trimethoprim | 1225 | 0.856 | 0.538 | [0.277, 0.355] | 4.22e-01 |
-| ertapenem | 1098 | 0.723 | 0.377 | [0.272, 0.410] | 2.47e-27 |
-| ceftriaxone | 1051 | 0.918 | 0.745 | [0.136, 0.206] | 3.08e-01 |
-| cefazolin | 987 | 0.951 | 0.867 | [0.055, 0.113] | 1.83e-50 |
-| streptomycin | 973 | 0.919 | 0.796 | [0.093, 0.152] | 3.24e-23 |
-| levofloxacin | 959 | 0.910 | 0.866 | [0.019, 0.067] | 1.19e-02 |
-| ampicillin/sulbactam | 725 | 0.875 | 0.776 | [0.065, 0.135] | 2.69e-02 |
-| kanamycin | 600 | 0.914 | 0.846 | [0.035, 0.101] | 2.09e-13 |
-| doxycycline | 556 | 0.935 | 0.815 | [0.079, 0.156] | 3.24e-15 |
-| cefotaxime/clavulanic acid | 540 | 0.614 | 0.511 | [0.053, 0.146] | 4.41e-01 |
-| ceftazidime/clavulanic acid | 539 | 0.468 | 0.318 | [0.080, 0.214] | 4.13e-05 |
-| cephalothin | 441 | 0.964 | 0.893 | [0.049, 0.100] | 6.80e-04 |
-| sulfamethoxazole | 388 | 0.828 | 0.595 | [0.169, 0.290] | 1.03e-01 |
-| amoxycillin_clavulanic_acid | 345 | 0.600 | 0.554 | [-0.022, 0.109] | 1.08e-03 |
+| amoxicillin | 1241 | [0.178, 0.239] | 0.0012 | 2.10e-08 | 3.47e-08 |
+| amoxicillin/clavulanic acid | 4406 | [0.209, 0.265] | 0.0012 | 5.29e-111 | 2.49e-110 |
+| amoxycillin_clavulanic_acid | 345 | [-0.017, 0.111] | 0.0774 | 7.83e-04 | 1.08e-03 |
+| ampicillin | 7177 | [0.162, 0.191] | 0.0012 | 1.17e-03 | 1.54e-03 |
+| ampicillin/sulbactam | 725 | [0.059, 0.137] | 0.0012 | 2.20e-02 | 2.69e-02 |
+| aztreonam | 1756 | [0.140, 0.212] | 0.0012 | 3.01e-02 | 3.43e-02 |
+| cefazolin | 987 | [0.056, 0.111] | 0.0012 | 5.55e-51 | 1.83e-50 |
+| cefepime | 1742 | [0.164, 0.248] | 0.0012 | 4.77e-18 | 9.83e-18 |
+| cefotaxime | 7269 | [0.357, 0.405] | 0.0012 | 4.51e-121 | 2.48e-120 |
+| cefotaxime/clavulanic acid | 540 | [0.053, 0.147] | 0.0012 | 4.41e-01 | 4.41e-01 |
+| cefoxitin | 1720 | [0.271, 0.352] | 0.0012 | 1.12e-22 | 2.47e-22 |
+| ceftazidime | 7633 | [0.354, 0.409] | 0.0012 | 6.49e-306 | 5.35e-305 |
+| ceftazidime/clavulanic acid | 539 | [0.081, 0.208] | 0.0012 | 2.75e-05 | 4.13e-05 |
+| ceftriaxone | 1051 | [0.131, 0.210] | 0.0012 | 2.89e-01 | 3.08e-01 |
+| cefuroxime | 4678 | [0.275, 0.350] | 0.0012 | 5.89e-133 | 3.89e-132 |
+| cephalothin | 441 | [0.049, 0.095] | 0.0012 | 4.74e-04 | 6.80e-04 |
+| chloramphenicol | 1326 | [0.193, 0.258] | 0.0012 | 9.21e-06 | 1.45e-05 |
+| ciprofloxacin | 7966 | [0.117, 0.153] | 0.0012 | 4.96e-74 | 1.82e-73 |
+| doxycycline | 556 | [0.083, 0.158] | 0.0012 | 1.67e-15 | 3.24e-15 |
+| ertapenem | 1098 | [0.273, 0.413] | 0.0012 | 8.97e-28 | 2.47e-27 |
+| gentamicin | 7934 | [0.483, 0.534] | 0.0012 | <1e-300 | <1e-300 |
+| imipenem | 2307 | [0.358, 0.499] | 0.0012 | 4.71e-92 | 1.94e-91 |
+| kanamycin | 600 | [0.037, 0.100] | 0.0012 | 1.14e-13 | 2.09e-13 |
+| levofloxacin | 959 | [0.021, 0.066] | 0.0012 | 9.39e-03 | 1.19e-02 |
+| meropenem | 6471 | [0.094, 0.249] | 0.0012 | <1e-300 | <1e-300 |
+| nalidixic acid | 1769 | [0.141, 0.200] | 0.0012 | 2.50e-02 | 2.95e-02 |
+| piperacillin/tazobactam | 6406 | [0.276, 0.361] | 0.0012 | <1e-300 | <1e-300 |
+| streptomycin | 973 | [0.093, 0.149] | 0.0012 | 1.38e-23 | 3.24e-23 |
+| sulfamethoxazole | 388 | [0.167, 0.300] | 0.0012 | 9.35e-02 | 1.03e-01 |
+| tetracycline | 1550 | [0.114, 0.164] | 0.0012 | 8.87e-26 | 2.25e-25 |
+| tobramycin | 1666 | [0.318, 0.415] | 0.0012 | 2.09e-36 | 6.27e-36 |
+| trimethoprim | 1225 | [0.274, 0.362] | 0.0012 | 4.09e-01 | 4.22e-01 |
+| trimethoprim/sulfamethoxazole | 4741 | [0.248, 0.295] | 0.0012 | 8.53e-10 | 1.48e-09 |
 
-For 32/33 antibiotics the lower CI bound of the difference is above zero; only amoxycillin_clavulanic_acid spans zero. After BH correction 29/33 retain q < 0.05. Bootstrap: 800 resamples, seed 20261220.
+The empirical bootstrap p is significant at the 0.05 level for 32/33 AUPRC comparisons; only amoxycillin_clavulanic_acid (n=345) is non-significant, with its interval spanning zero. The analytic Wilcoxon q is non-significant for four antibiotics because the two procedures test different nulls, not because of conflicting evidence. The empirical p is bounded below by 1/800 = 0.00125.
 
 ### Table S22 Label-shuffled negative control (1,500-isolate subset, graph view)
 
@@ -472,7 +483,7 @@ For 32/33 antibiotics the lower CI bound of the difference is above zero; only a
 | tetracycline | 0.724 | 0.827 | 0.922 | 0.535 | 0.764 |
 | amoxicillin/clavulanic acid | 0.310 | 0.680 | 0.464 | 0.486 | 0.310 |
 
-After shuffling, AUROC falls everywhere to 0.415–0.562 (chance level 0.5), and shuffled AUPRC converges to the positive rate (e.g. ampicillin 0.637 ≈ 0.619, tetracycline 0.764 ≈ 0.724). Three shuffles per antibiotic are averaged; subset seed 77, LR uses liblinear with sparse CSR. The linear view likewise returns to chance (e.g. shuffled ciprofloxacin AUROC 0.461).
+After shuffling, AUROC falls everywhere to 0.415–0.562 (chance level 0.5), and shuffled AUPRC converges to the positive rate (e.g. ampicillin 0.637 ≈ 0.619, tetracycline 0.764 ≈ 0.724). Three shuffles per antibiotic are averaged; subset seed 77, LR uses liblinear with sparse CSR. The linear view likewise returns to chance (e.g. shuffled ciprofloxacin AUROC 0.461). This control tests whether the model fits accidental label–feature combinations; it does not rule out genuine associations carried by lineage, submitting laboratory, sampling year or the composition of the antibiotic panel, all of which are preserved under permutation. Sequence-type grouping addresses clonal leakage but cannot remove every such confounder.
 
 ### Table S23 Complete anchoring statistics for real raw reads from the external cohort (76 isolates, mean ± s.d.)
 
@@ -488,6 +499,29 @@ After shuffling, AUROC falls everywhere to 0.415–0.562 (chance level 0.5), and
 | Linear node real recall | 0.998 ± 0.002 | — |
 
 Real reads were retrieved as paired Illumina runs through ENA, with R1+R2 anchored directly without assembly or simulation. Graph node Jaccard compares the hit node sets of real and wgsim on the same isolate. Full per-isolate data are in data/05_results/wp15_real_reads/real_vs_wgsim_per_isolate.csv, and run mappings in real_reads/ena_run_map.csv.
+
+### Table S24 Same-endpoint comparison with prior *E. coli* resistance-prediction studies
+
+Both studies predict the same binary endpoint (resistant vs susceptible) from whole-genome data but use their own cohorts, labels and protocols. Their reported numbers are operating-point metrics (accuracy, precision, recall, F1); they are not curve areas and are not re-scaled into the harmonised measurements.
+
+| Study | Observable inputs | Test objects and protocol | Reported operating-point result |
+|---|---|---|---|
+| Moradigaravand et al. 2018 [44] | Gene presence/absence, population structure, isolation year, core polymorphism | 1,936 E. coli, 11 antibiotics, held-out split; gradient-boosted decision trees | Mean accuracy 0.91 (range 0.81–0.97); population structure alone 0.79; best models use gene presence on all 11 |
+| Do et al. (PanKA) 2024 [45] | Gene presence matrix, AMR protein k-mer, core gene amino-acid variants | E. coli and K. pneumoniae, 20 antibiotics, LightGBM; PanTA progressive mode integrates query genomes into the pangenome | Higher F1 than k-mer and PanPred on 9 of 11 E. coli endpoints; the progressive pangenome step is a transductive component absent from the frozen PanPath reference |
+
+The two studies differ from PanPath in cohort size, antibiotic panel and reference construction, so the table states what each method can observe rather than ranking them on a shared number. PanPath uses a frozen independent reference (zero overlap with the CV cohort; Table S25), whereas PanKA's progressive pangenome includes the query genome.
+
+### Table S25 Reference–cohort overlap audit
+
+| Quantity | Count |
+|---|---|
+| Construction genomes (independent NCBI complete genomes) | 308 |
+| CV cohort genomes | 9,412 |
+| Construction genomes found anywhere in BV-BRC | 133 |
+| Construction genomes inside the CV cohort | 0 |
+| Transductive test genomes used in reference construction | 0 |
+
+The label-free reference shares no genome with the CV cohort, confirming a frozen independent reference rather than a transductive setting. Reproducible through verify_reference_independence.py; machine-readable report in data/05_results/wp16_stats/reference_independence.json.
 
 ---
 
