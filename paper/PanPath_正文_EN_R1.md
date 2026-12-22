@@ -78,7 +78,7 @@ Switching the learner raised the macro average precision on both workflows but d
 
 ### Fixed-threshold operating characteristics and inference
 
-Ranking metrics do not by themselves describe performance at a usable decision point. At the fixed 0.5 threshold on out-of-fold probabilities, the expanded library reached a median balanced accuracy of 0.778 across the 33 antibiotics, with median sensitivity of 0.775 and specificity of 0.878 (Fig. 4). The full per-antibiotic confusion counts are given in the Supplementary Information.
+Ranking metrics do not by themselves describe performance at a usable decision point. At the fixed 0.5 threshold on out-of-fold probabilities, the expanded library reached a median balanced accuracy of 0.778 across the 33 antibiotics, with median sensitivity of 0.775 and specificity of 0.878 (Fig. 4). The full per-antibiotic confusion counts are given in Table S26.
 
 ![Figure 4 Fixed-threshold sensitivity, balanced accuracy and specificity across the 33 antibiotics](../data/05_results/figures/fig4_fixed_threshold.png)
 
@@ -97,7 +97,7 @@ To check whether the advantage depends on the evaluation set, we recomputed the 
 | BioSample-auditable subset | 32 | +0.1731 | 631 | [+0.1531, +0.1950] |
 | Known-ST isolates only | 33 | +0.2166 | — | point estimate only |
 
-The two common-task rows exclude cephalothin, which leaves only 101 resistant labels in the auditable subset, so full-cohort and subset estimates use the same 32 tasks. The auditable subset contains 45,753 label pairs across 4,261 isolates; the smaller difference reflects subset selection and does not establish leakage, and the training data were not redefined. Of the 9,412 isolates, 4,261 carry a non-empty BioSample, 4,322 have a genome identifier but no BioSample and 829 have no matching accession; zero overlap with the construction BioSamples is established only for the 4,261 auditable isolates.
+The two common-task rows exclude cephalothin, which leaves only 101 resistant labels in the auditable subset, so full-cohort and subset estimates use the same 32 tasks. The auditable subset contains 45,753 label pairs across 4,261 isolates; the smaller difference reflects subset selection and does not establish leakage, and the training data were not redefined. Of the 9,412 isolates, 4,261 carry a non-empty BioSample, 4,322 have a genome identifier but no BioSample and 829 have no matching accession (Table S25b); zero overlap with the construction BioSamples is established only for the 4,261 auditable isolates.
 
 The reported precision–recall areas use the stepwise average-precision definition, summing precision against the recall increment at each threshold. A trapezoidal interpolation over the same curves changed the areas by at most 0.0047 for the expanded workflow and 0.0059 for the single-reference workflow, so the precision–recall convention does not alter the conclusions.
 
@@ -167,7 +167,7 @@ A direct index over all raw coding sequences is non-discriminative under high re
 
 ### Two-layer evidence and attribution
 
-Nine background species are anchored in full to partition nodes into target-specific and taxonomically ambiguous sets. The community layer retains all hit nodes for an unfiltered resistome; the attribution layer hard-assigns specific nodes and scores ambiguous nodes from a global abundance posterior with an identity-margin adjustment. Constraint-optimized attribution additionally solves a bounded resource-allocation problem that keeps shared-node assignments near local posteriors while matching the target-read budget, using a KKT closed form with bisection on the multiplier. Depth normalisation binomially downsamples node counts to the fixed training depth before applying the standard model.
+Nine background species are anchored in full to partition nodes into target-specific and taxonomically ambiguous sets. The community layer retains all hit nodes for an unfiltered resistome; the attribution layer hard-assigns specific nodes and scores ambiguous nodes from a global abundance posterior with an identity-margin adjustment. Constraint-optimized attribution additionally solves a bounded resource-allocation problem that keeps shared-node assignments near local posteriors while matching the target-read budget, using a KKT closed form with bisection on the multiplier; feasibility diagnostics are in Table S6b. Depth normalisation binomially downsamples node counts to the fixed training depth before applying the standard model.
 
 ### Data and evaluation protocol
 
