@@ -1,6 +1,6 @@
 # PanPath — Supplementary Information
 
-> This supplement contains the supplementary figures, supplementary tables and additional method details beyond the main text. Supplementary Figures are numbered S1–S8 and Supplementary Tables S1–S25, matching the citations in the main text.
+> This supplement contains the supplementary figures, supplementary tables and additional method details beyond the main text. Supplementary Figures are numbered S1–S8 and Supplementary Tables S1–S25, with an additional Table S6b inserted after Table S6, matching the citations in the main text.
 
 ---
 
@@ -26,7 +26,7 @@ The unfiltered baseline yields about 590 false-positive nodes per sample, and DL
 
 ### Figure S4 Heat map of phenotype inference on mock communities
 
-After depth normalisation, phenotype accuracy across attributable samples is 29/30; the three highest proportions (0.0471 and above) are all correct. The single error is gentamicin at the 0.0098 proportion (insufficient target coverage); the negative and 0.0030 proportion are marked n/a and receive no erroneous attribution.
+These wgsim mock-community measurements are distinct from the real-read spike-in results in Table S5. After depth normalisation, phenotype accuracy across attributable wgsim samples is 29/30; the three highest proportions (0.0471 and above) are all correct. The single error is gentamicin at the 0.0098 proportion (insufficient target coverage); the negative and 0.0030 proportion are marked n/a and receive no erroneous attribution.
 
 > Display file: data/05_results/figures/wp6_phenotype.png
 
@@ -50,7 +50,7 @@ With a real premature-infant faecal community as background and real sequencing 
 
 ### Figure S8 Node convergence and resistance probabilities for real nanopore long reads
 
-Across four real ONT replicate runs of the same *E. coli* sample at different depths, the number of graph-anchored nodes rises from 589 to 4,982 and stays above the linear reference throughout. Resistance probabilities converge with depth: strong signals (AMP R; MEM/FOX/ETP S) are consistent at all depths, whereas weak signals (AMC/CIP) are correct only in the deepest run.
+Across four real ONT replicate runs of the same *E. coli* sample at different depths, the number of graph-anchored nodes rises from 589 to 4,982 and stays above the linear reference throughout. Resistance probabilities converge with depth. Strong signals (AMP R; MEM/FOX/ETP S) are consistent at all depths. The weak signals are unstable at low depth: AMC crosses the 0.5 line twice, at 3,194 reads (0.74) and at the deepest run (1.00), but falls back to 0.09 at 4,920 reads, whereas CIP crosses 0.5 only in the deepest run (1.00). The non-monotonic AMC trajectory at shallow depth shows that a single sub-threshold crossing is not a stable call before the probability settles at full depth.
 
 > Display file: data/05_results/figures/wp10_nanopore_convergence.png
 
@@ -145,7 +145,7 @@ These are exploratory feasibility measurements on a single real background, not 
 | mix_3000 | 0.0030 | 0.0048 | Yes | 2599 | 1853 | 2/6 |
 | mix_0 | 0 | 0.0018 | No | 1254 | 880 | n/a |
 
-The 18 correct calls at the three highest proportions are three proportions times six drugs (the same six drugs each time), not 18 independent clinical samples. The 0.0471 proportion is reported as observed; because no clinical threshold is imposed, it is not reclassified against a 5% rule. The two lower proportions (0.0098 and 0.0030) show the loss of phenotype accuracy as target coverage falls, and the zero-proportion sample is correctly not flagged.
+Across the five non-zero proportions there are 30 drug-level judgements (five proportions times six drugs), of which 23 are correct (23/30). The 18 correct calls at the three highest proportions are three proportions times six drugs (the same six drugs each time), not 18 independent clinical samples; the 0.0471 row therefore denotes six judgements on one spike-in condition, not an isolate-level rate. The 0.0471 proportion is reported as observed; because no clinical threshold is imposed, it is not reclassified against a 5% rule. The two lower proportions (0.0098 and 0.0030) show the loss of phenotype accuracy as target coverage falls, and the zero-proportion sample is correctly not flagged. This 23/30 real-read spike-in result is distinct from the 29/30 wgsim mock-community result shown in Figures S3–S4.
 
 ### Table S6 Complete node-level comparison of DLE and COA attribution
 
@@ -161,7 +161,23 @@ DLE has high precision and conservative recall; COA has high recall with reduced
 | ecoli_0.001 (0.001) | 0.977 | 0.226 | 0.367 | 0.969 | 0.296 | 0.454 |
 | ecoli_0 (0) | 0.543 | 0.007 | 0.014 | 0.726 | 0.026 | 0.050 |
 
-When fed into the same standard model with depth normalisation, DLE gives 29/30 correct phenotypes and COA 28/30; the node-F1 advantage does not translate into a phenotype advantage.
+On the wgsim mock communities, feeding these node-level outputs into the same standard model with depth normalisation gives DLE 29/30 correct phenotypes and COA 28/30; the node-F1 advantage does not translate into a phenotype advantage. These wgsim denominators differ from the 23/30 real-read spike-in total in Table S5.
+
+### Table S6b Feasibility diagnostics of the constrained allocation
+
+The constrained allocation is a box-constrained quadratic program solved by bisection on a Lagrange multiplier. The requested target is projected onto the feasible box \(0 \le t_j \le r_j\) before solving, so none of the seven problems is infeasible; when the request exceeds the available shared reads the upper bound binds and a residual remains. The diagnostics below record the clipping, residual and shared reads withheld from the target.
+
+| Sample | Shared nodes | Raw target reads | Feasible upper bound | Clipping | Residual reads (fraction of request) | Shared nodes assigned zero (reads withheld) |
+|---|---|---|---|---|---|---|
+| ecoli_1 | 2,512 | 3,181,578 | 2,547,971 | Upper | 633,607 (19.91%) | 0 (0) |
+| ecoli_0.5 | 3,051 | 1,592,967 | 1,331,226 | Upper | 261,741 (16.43%) | 0 (0) |
+| ecoli_0.1 | 3,063 | 319,870 | 359,923 | None | 0 (0%) | 0 (0) |
+| ecoli_0.05 | 3,067 | 161,099 | 238,028 | None | 0 (0%) | 0 (0) |
+| ecoli_0.01 | 3,067 | 33,369 | 141,222 | None | 0 (0%) | 0 (0) |
+| ecoli_0.001 | 2,758 | 4,740 | 118,992 | None | 0 (0%) | 0 (0) |
+| ecoli_0 | 2,355 | 1,491 | 116,362 | None | 0 (0%) | 2,154 (113,140) |
+
+Two high-abundance conditions hit the upper bound because the requested target mass exceeds the shared reads available; the residual (19.91% and 16.43% of the request) is the mass that cannot be placed on shared nodes and is not silently redistributed. In the negative control, 2,154 shared nodes (113,140 reads) are correctly assigned zero to the target and retained by the background.
 
 ### Table S7 Positioning of related methods relative to PanPath
 
@@ -187,7 +203,7 @@ Methods are grouped by pipeline, with numbers corresponding to the main-text ref
 
 ### Table S8 Probability calibration results (pooled, eight antibiotics)
 
-Nested five-fold cross-validation fits the calibrator without leakage, and discrimination (AUROC/AUPRC) is unchanged before and after calibration; only the probability scale is corrected.
+These are pooled results on a 2,000-isolate sampling frame across eight antibiotics. The outer loop groups isolates by sequence type and the inner loop uses ordinary five-fold splits to fit the calibrator, so the inner folds are not sequence-type isolated; the calibrator is fitted only on training folds and never touches the samples it calibrates. Calibration changes the probability scale and does not by itself establish a clinical-report use.
 
 | View | Method | ECE | Brier |
 |---|---|---|---|
@@ -198,7 +214,7 @@ Nested five-fold cross-validation fits the calibrator without leakage, and discr
 | Linear | Platt | 0.0369 | 0.1339 |
 | Linear | Isotonic | 0.0552 | 0.1374 |
 
-Platt scaling reduces the pooled graph ECE from 0.0667 to 0.0123 and Brier from 0.0895 to 0.0802, so the calibrated probabilities can be used directly to express confidence in clinical reports.
+Platt scaling reduces the pooled graph ECE from 0.0667 to 0.0123 and Brier from 0.0895 to 0.0802. Calibration does not improve every task: for meropenem the graph average precision moves from 0.1694 uncalibrated to 0.1396 after Platt and 0.0921 after isotonic calibration, showing that correcting the probability scale can lower a ranking metric on a rare endpoint. These values therefore describe calibration error and Brier change rather than readiness for a clinical report.
 
 ### Table S9 Detection limit and phenotype accuracy on dense abundance gradients
 
@@ -264,7 +280,9 @@ Values are means over three random seeds, with standard deviations in parenthese
 | Simple mean | 0.815 (0.049) | 0.758 (0.035) | 0.830 (0.013) |
 | ESM simple mean | 0.794 | 0.773 | 0.833 |
 
-**C. Phenotype loss function (full cohort)**
+**C. Node annotation loss function (308-isolate graph, WP2 annotation task)**
+
+The same full PanPathEncoder, fixed split and hyperparameters are used; only the loss changes, with unlabelled positions ignored. This is a node-level annotation comparison, not a full-cohort phenotype loss.
 
 | Loss | micro-F1 | macro-F1 | micro-AUPRC | macro-AUPRC |
 |---|---|---|---|---|
@@ -300,29 +318,31 @@ Performance falls nearly linearly with noise, and at 30% label flipping AUROC re
 
 **A. Breakpoint table (Enterobacterales, mg/L)**
 
+Chloramphenicol is omitted because EUCAST v15.0 gives it only an annotation and screening cut-off, not a routine clinical breakpoint. The intermediate band (I) and the technical-uncertainty area (ATU) are tracked separately below.
+
 | Liverpool antibiotic | Corresponding internal column | S ≤ | R > |
 |---|---|---|---|
 | amoxicillin | amoxicillin | 8 | 8 |
 | amoxicillin_clavulanic_acid | amoxycillin_clavulanic_acid | 8 | 8 |
 | cefepime | cefepime | 1 | 4 |
 | ceftazidime | ceftazidime | 1 | 4 |
-| chloramphenicol | chloramphenicol | 8 | 8 |
 | ciprofloxacin | ciprofloxacin | 0.25 | 0.5 |
 | gentamicin | gentamicin | 2 | 2 |
 | meropenem | meropenem | 2 | 8 |
 
 **B. Label-conversion counts**
 
-| Antibiotic | Total n | S | R | ATU removed | Resistance rate |
-|---|---|---|---|---|---|
-| amoxicillin | 544 | 66 | 478 | 0 | 0.879 |
-| amoxicillin_clavulanic_acid | 450 | 59 | 391 | 0 | 0.869 |
-| cefepime | 722 | 473 | 205 | 44 | 0.302 |
-| ceftazidime | 721 | 440 | 212 | 69 | 0.325 |
-| chloramphenicol | 709 | 656 | 53 | 0 | 0.075 |
-| ciprofloxacin | 703 | 430 | 266 | 7 | 0.382 |
-| gentamicin | 532 | 355 | 177 | 0 | 0.333 |
-| meropenem | 711 | 687 | 14 | 10 | 0.020 |
+"I-band" records fall in the intermediate susceptibility band (susceptible at increased exposure); "ATU" records fall in the technical-uncertainty area. The two are distinct categories and are excluded under a fixed priority rule so that no record is counted twice.
+
+| Antibiotic | Total n | S | R | I-band | ATU | Resistance rate |
+|---|---|---|---|---|---|---|
+| amoxicillin | 544 | 66 | 478 | 0 | 0 | 0.879 |
+| amoxicillin_clavulanic_acid | 450 | 59 | 391 | 0 | 0 | 0.869 |
+| cefepime | 722 | 473 | 205 | 44 | 0 | 0.302 |
+| ceftazidime | 721 | 440 | 212 | 69 | 0 | 0.325 |
+| ciprofloxacin | 703 | 430 | 266 | 0 | 7 | 0.382 |
+| gentamicin | 532 | 355 | 177 | 0 | 0 | 0.333 |
+| meropenem | 711 | 687 | 14 | 10 | 0 | 0.020 |
 
 **C. External validation on MIC-converted labels (graph versus linear)**
 
@@ -332,10 +352,22 @@ Performance falls nearly linearly with noise, and at 30% label flipping AUROC re
 | amoxycillin_clavulanic_acid | 0.679 | 0.925 | 0.595 | 0.360 | 0.824 | 0.373 |
 | cefepime | 0.887 | 0.791 | 0.746 | 0.783 | 0.566 | 0.720 |
 | ceftazidime | 0.920 | 0.864 | 0.856 | 0.813 | 0.639 | 0.745 |
-| chloramphenicol | 0.749 | 0.297 | 0.700 | 0.686 | 0.155 | 0.667 |
 | ciprofloxacin | 0.935 | 0.926 | 0.877 | 0.924 | 0.896 | 0.866 |
 | gentamicin | 0.876 | 0.829 | 0.801 | 0.712 | 0.461 | 0.656 |
 | meropenem | 0.866 | 0.487 | 0.774 | 0.743 | 0.122 | 0.641 |
+
+After removing the unsupported chloramphenicol row, the arithmetic mean of the seven remaining graph AUPRC values is 0.8265 versus 0.6323 for the linear values. This is a row-deletion sensitivity check on the harmonised subset, not a replacement for the main-text mean, and it does not re-verify the remaining endpoints or model version.
+
+**S14 (continued). Same-isolate disk–MIC label overlap.** The discordance compares two reference labels on the same isolate; the two directions are counted separately because they point different ways.
+
+| Task | Same-isolate pairs | Disk S, MIC R | Disk R, MIC S | Discordance |
+|---|---|---|---|---|
+| AMC | 444 | 116 | 7 | 27.7% |
+| CIP | 681 | 14 | 12 | 3.8% |
+| GEN | 528 | 41 | 1 | 8.0% |
+| MEM | 636 | 1 | 100 | 15.9% |
+
+AMC and MEM show strong, opposite asymmetries; these are label-method differences rather than model errors, and neither label is assumed correct by default.
 
 ### Table S15 Literature values for the graph-construction pipeline (non-harmonised, for positioning only)
 
@@ -365,13 +397,13 @@ Performance falls nearly linearly with noise, and at 30% label flipping AUROC re
 
 The values in Tables S15–S17 come from the original papers, with datasets, splits, labels and metrics all differing, so they cannot be compared directly with the harmonised measurements in main-text Tables 6–8; they serve only to locate the PanPath components within the method landscape.
 
-### Table S18 Flat-library verification and complete external ST stratification
+### Table S18 Flat-library input check and external ST stratification
 
-Element-wise verification of the flat multi-reference library and graph presence: 9,412 isolates × 22,319 nodes = 210,066,428 cells, with zero differences.
+The flat check compares an edge-free representation against the matrix the classifier reads and confirms the input form; it is derived from the same family calls and is not an independent prediction experiment.
 
-External ST stratification of the 762 isolates (summary across eight disk antibiotics):
+External ST stratification. The record counts below are label records across the eight disk antibiotics (5,611 records from 735 evaluable isolates), not isolate counts. The novel-ST stratum covers 39 isolates, with 31–39 isolates per antibiotic and as few as three in one class.
 
-| Stratum | View | n | Mean AUROC | Mean AUPRC | Balanced accuracy |
+| Stratum | View | Records | Mean AUROC | Mean AUPRC | Balanced accuracy |
 |---|---|---|---|---|---|
 | Novel ST | Graph | 292 | 0.785 | 0.774 | 0.704 |
 | Novel ST | Linear | 292 | 0.568 | 0.635 | 0.553 |
@@ -380,7 +412,20 @@ External ST stratification of the 762 isolates (summary across eight disk antibi
 | ST unknown | Graph | 176 | 0.821 | 0.738 | 0.758 |
 | ST unknown | Linear | 176 | 0.676 | 0.614 | 0.655 |
 
-ST overlap: the training set has 915 STs, with 110 overlapping externally; 696/736 external isolates with a known ST (94.6%) are shared ST, 40 are novel ST and 26 have unknown ST.
+At collection the 736 sequenced isolates split 696 shared ST, 40 novel ST and 26 untyped; among the 735 evaluable isolates the counts are 673, 39 and 23. The training set contains 915 STs, 110 of which overlap the external cohort. Given the small novel-ST cells, the 0.774 AUPRC is treated as exploratory.
+
+**S18 (continued). Per-task disk-diffusion counts at the fixed 0.5 threshold.** Hits and misses use the disk R label; the average-precision columns do not depend on that threshold.
+
+| Task | Total | R | Expanded AP | Single-strain AP | Hits | Misses | Sensitivity |
+|---|---|---|---|---|---|---|---|
+| AMC | 724 | 491 | 0.872 | 0.742 | 332 | 159 | 67.6% |
+| AMP | 719 | 649 | 0.982 | 0.955 | 568 | 81 | 87.5% |
+| FOX | 718 | 117 | 0.393 | 0.307 | 44 | 73 | 37.6% |
+| CIP | 721 | 275 | 0.915 | 0.888 | 233 | 42 | 84.7% |
+| ETP | 697 | 163 | 0.900 | 0.355 | 123 | 40 | 75.5% |
+| GEN | 731 | 182 | 0.887 | 0.400 | 151 | 31 | 83.0% |
+| MEM | 667 | 120 | 0.376 | 0.193 | 10 | 110 | 8.3% |
+| TZP | 634 | 191 | 0.852 | 0.368 | 136 | 55 | 71.2% |
 
 ### Table S19 Complete assembly–annotation–RGI route comparison
 
