@@ -1,6 +1,6 @@
 # PanPath — Supplementary Information
 
-> This supplement contains the supplementary figures, supplementary tables and additional method details beyond the main text. Supplementary Figures are numbered S1–S8 and Supplementary Tables S1–S25, with an additional Table S6b inserted after Table S6, matching the citations in the main text.
+> This supplement contains the supplementary figures, supplementary tables and additional method details beyond the main text. Supplementary Figures are numbered S1–S8. Supplementary Tables run S1–S27, with Table S6b inserted after Table S6 and Table S25b after Table S25, matching the citations in the main text.
 
 ---
 
@@ -20,19 +20,19 @@ Across seven mock abundance gradients, the read fraction on specific nodes and t
 
 ### Figure S3 False-positive nodes: unfiltered baseline versus DLE attribution
 
-The unfiltered baseline yields about 590 false-positive nodes per sample, and DLE attribution reduces this to 30–63, a drop of roughly 90%, while true-node recall stays above 0.97 at intermediate and high abundance.
+The unfiltered baseline yields about 590 false-positive nodes per sample, and DLE attribution reduces this to 30–63, a drop of roughly 90%. This precision comes with conservative node recall of 0.52–0.75 at intermediate and high abundance; the high-recall counterpart (COA) is compared in Table S6.
 
 > Display file: data/05_results/figures/wp6_fp.png
 
 ### Figure S4 Heat map of phenotype inference on mock communities
 
-These wgsim mock-community measurements are distinct from the real-read spike-in results in Table S5. After depth normalisation, phenotype accuracy across attributable wgsim samples is 29/30; the three highest proportions (0.0471 and above) are all correct. The single error is gentamicin at the 0.0098 proportion (insufficient target coverage); the negative and 0.0030 proportion are marked n/a and receive no erroneous attribution.
+These wgsim mock-community measurements are distinct from the real-read spike-in results in Table S5. After depth normalisation, phenotype accuracy across attributable wgsim samples is 29/30. The single error is gentamicin at the 0.01 fraction (insufficient target coverage); the 0 and 0.001 fractions are below detection and marked n/a, receiving no erroneous attribution. The five fractions from 0.01 to 1 give 30 drug-level judgements, of which 29 are correct.
 
 > Display file: data/05_results/figures/wp6_phenotype.png
 
 ### Figure S5 Three-partition coverage and node coverage of the graph versus linear reference
 
-Across seven holdout genomes, the graph and linear reference are nearly tied in the persistent partition, while the graph leads by a wide margin in the shell and cloud partitions. The node space visible to the graph occupies 82.6% of the full graph, against only 18.4% for the linear reference.
+Across seven comparison genomes, the graph and linear reference are nearly tied in the persistent partition, while the graph leads by a wide margin in the shell and cloud partitions. The node space visible to the graph occupies 82.6% of the full graph, against only 18.4% for the linear reference.
 
 > Display files: data/05_results/figures/wp3_partition.png and wp35_coverage.png
 
@@ -64,39 +64,39 @@ Under ST grouping, the pangenome-graph AUPRC exceeds the linear reference for ev
 
 | Antibiotic | n | Resistant | Graph AUPRC | Linear AUPRC |
 |---|---|---|---|---|
-| ciprofloxacin | 7966 | 2410 | 0.863 | 0.726 |
-| gentamicin | 7934 | 1219 | 0.840 | 0.331 |
-| ceftazidime | 7633 | 1205 | 0.768 | 0.386 |
+| ciprofloxacin | 7966 | 2410 | 0.863 | 0.727 |
+| gentamicin | 7934 | 1219 | 0.840 | 0.330 |
+| ceftazidime | 7633 | 1205 | 0.769 | 0.386 |
 | cefotaxime | 7269 | 1751 | 0.878 | 0.497 |
 | ampicillin | 7177 | 4270 | 0.957 | 0.780 |
 | piperacillin/tazobactam | 6406 | 504 | 0.484 | 0.163 |
-| meropenem | 6471 | 100 | 0.236 | 0.058 |
-| trimethoprim/sulfamethoxazole | 4741 | 1900 | 0.889 | 0.617 |
-| cefuroxime | 4678 | 712 | 0.631 | 0.319 |
-| amoxicillin/clavulanic acid | 4406 | 1481 | 0.673 | 0.435 |
-| imipenem | 2307 | 138 | 0.709 | 0.282 |
-| nalidixic acid | 1769 | 734 | 0.895 | 0.726 |
+| meropenem | 6471 | 100 | 0.231 | 0.058 |
+| trimethoprim/sulfamethoxazole | 4741 | 1900 | 0.889 | 0.618 |
+| cefuroxime | 4678 | 712 | 0.632 | 0.320 |
+| amoxicillin/clavulanic acid | 4406 | 1481 | 0.671 | 0.435 |
+| imipenem | 2307 | 138 | 0.710 | 0.282 |
+| nalidixic acid | 1769 | 734 | 0.896 | 0.726 |
 | aztreonam | 1756 | 618 | 0.777 | 0.600 |
 | cefepime | 1742 | 491 | 0.670 | 0.464 |
-| cefoxitin | 1720 | 486 | 0.785 | 0.471 |
-| tobramycin | 1666 | 383 | 0.759 | 0.394 |
+| cefoxitin | 1720 | 486 | 0.786 | 0.472 |
+| tobramycin | 1666 | 383 | 0.760 | 0.393 |
 | tetracycline | 1550 | 1105 | 0.952 | 0.812 |
 | chloramphenicol | 1326 | 752 | 0.920 | 0.694 |
 | amoxicillin | 1241 | 767 | 0.928 | 0.717 |
-| trimethoprim | 1225 | 540 | 0.857 | 0.538 |
-| ertapenem | 1098 | 234 | 0.723 | 0.378 |
-| ceftriaxone | 1051 | 499 | 0.918 | 0.745 |
+| trimethoprim | 1225 | 540 | 0.856 | 0.538 |
+| ertapenem | 1098 | 234 | 0.724 | 0.378 |
+| ceftriaxone | 1051 | 499 | 0.918 | 0.744 |
 | cefazolin | 987 | 827 | 0.951 | 0.867 |
 | streptomycin | 973 | 736 | 0.919 | 0.796 |
-| levofloxacin | 959 | 768 | 0.910 | 0.866 |
+| levofloxacin | 959 | 768 | 0.910 | 0.867 |
 | ampicillin/sulbactam | 725 | 507 | 0.874 | 0.777 |
-| kanamycin | 600 | 477 | 0.914 | 0.846 |
+| kanamycin | 600 | 477 | 0.913 | 0.846 |
 | doxycycline | 556 | 440 | 0.935 | 0.815 |
 | cefotaxime/clavulanic acid | 540 | 295 | 0.614 | 0.511 |
-| ceftazidime/clavulanic acid | 539 | 136 | 0.468 | 0.318 |
+| ceftazidime/clavulanic acid | 539 | 136 | 0.466 | 0.319 |
 | cephalothin | 441 | 302 | 0.964 | 0.893 |
 | sulfamethoxazole | 388 | 199 | 0.828 | 0.595 |
-| amoxycillin/clavulanic acid | 345 | 185 | 0.601 | 0.553 |
+| amoxycillin/clavulanic acid | 345 | 185 | 0.600 | 0.554 |
 
 ### Table S2 Distribution of base-level mutation sites (full 9,412 isolates)
 
@@ -181,7 +181,7 @@ Two high-abundance conditions hit the upper bound because the requested target m
 
 ### Table S7 Positioning of related methods relative to PanPath
 
-Methods are grouped by pipeline, with numbers corresponding to the main-text references. The table states the inputs each method can observe and where its chain stops; it does not rank methods on a common dataset, and harmonised numerical comparisons are reported separately in Tables 6–8.
+Methods are grouped by pipeline, with numbers corresponding to the main-text references. The table states the inputs each method can observe and where its chain stops; it does not rank methods on a common dataset, and harmonised numerical comparisons are reported in Tables S19 and S24.
 
 | Method (ref.) | Source | Core idea | Endpoint task | Key difference from PanPath |
 |---|---|---|---|---|
@@ -395,7 +395,7 @@ AMC and MEM show strong, opposite asymmetries; these are label-method difference
 | HMD-ARG | Microbiome 2021;9:40 | Same benchmark | F1: human gut 0.549, wastewater 0.459, soil 0.512 |
 | DeepARG | Microbiome 2018;6:23 | Same benchmark | F1: human gut 0.515, wastewater 0.259, soil 0.161 |
 
-The values in Tables S15–S17 come from the original papers, with datasets, splits, labels and metrics all differing, so they cannot be compared directly with the harmonised measurements in main-text Tables 6–8; they serve only to locate the PanPath components within the method landscape.
+The values in Tables S15–S17 come from the original papers, with datasets, splits, labels and metrics all differing, so they cannot be compared directly with the harmonised measurements in Table S19; they serve only to locate the PanPath components within the method landscape.
 
 ### Table S18 Flat-library input check and external ST stratification
 
@@ -412,7 +412,7 @@ External ST stratification. The record counts below are label records across the
 | ST unknown | Graph | 176 | 0.821 | 0.738 | 0.758 |
 | ST unknown | Linear | 176 | 0.676 | 0.614 | 0.655 |
 
-At collection the 736 sequenced isolates split 696 shared ST, 40 novel ST and 26 untyped; among the 735 evaluable isolates the counts are 673, 39 and 23. The training set contains 915 STs, 110 of which overlap the external cohort. Given the small novel-ST cells, the 0.774 AUPRC is treated as exploratory.
+At collection the 762 sequenced isolates comprise 736 with an assigned sequence type (696 shared ST, 40 novel ST) and 26 untyped; among the 735 evaluable isolates the counts are 673 shared, 39 novel and 23 untyped, totalling 735. The training set contains 915 STs, 110 of which overlap the external cohort. Given the small novel-ST cells, the 0.774 AUPRC is treated as exploratory.
 
 **S18 (continued). Per-task disk-diffusion counts at the fixed 0.5 threshold.** Hits and misses use the disk R label; the average-precision columns do not depend on that threshold.
 
@@ -426,6 +426,21 @@ At collection the 736 sequenced isolates split 696 shared ST, 40 novel ST and 26
 | GEN | 731 | 182 | 0.887 | 0.400 | 151 | 31 | 83.0% |
 | MEM | 667 | 120 | 0.376 | 0.193 | 10 | 110 | 8.3% |
 | TZP | 634 | 191 | 0.852 | 0.368 | 136 | 55 | 71.2% |
+
+**S18 (continued). Paired expanded–single-reference AP differences and grouped bootstrap intervals.** Differences are the per-task expanded-workflow AP minus the single-reference AP from the table above; intervals use 5,000 ST-group resamples (seed 20261222), with untyped isolates treated as singleton groups.
+
+| Task | n | AP difference | 95% CI (ST-group bootstrap) |
+|---|---|---|---|
+| AMC | 724 | +0.130 | [+0.066, +0.166] |
+| AMP | 719 | +0.027 | [+0.016, +0.057] |
+| FOX | 718 | +0.086 | [+0.004, +0.164] |
+| CIP | 721 | +0.027 | [−0.030, +0.070] |
+| ETP | 697 | +0.545 | [+0.390, +0.637] |
+| GEN | 731 | +0.487 | [+0.384, +0.548] |
+| MEM | 667 | +0.183 | [+0.114, +0.301] |
+| TZP | 634 | +0.484 | [+0.292, +0.565] |
+
+The macro-mean AP is 0.7721 for the expanded workflow and 0.5259 for the single-reference workflow, a difference of +0.2461. The macro-difference interval is [+0.1945, +0.2690] under ST-group resampling and [+0.2193, +0.2680] under isolate resampling. Seven of the eight per-task intervals exclude zero; the ciprofloxacin interval spans zero. The ertapenem, gentamicin and piperacillin/tazobactam differences together account for about 77% of the sum of the eight differences, while the mean difference across the remaining five tasks is +0.091. Meropenem retains a sensitivity of 8.3% (10 of 120 resistant isolates detected) at the fixed threshold, alongside a specificity of 98.35%.
 
 ### Table S19 Complete assembly–annotation–RGI route comparison
 
@@ -473,47 +488,64 @@ The two columns previously labelled AUPRC were in fact AUROC values; the correct
 
 The graph wins AUPRC 10/10, with a mean gain of +0.212; the KP cohort contains 106 distinct STs and 22 isolates with unknown ST, and grouped CV is partitioned by ST.
 
+### Table S21b Per-task paired differences for fixed neighbourhood features (average precision)
+
+The decomposition file stores task-level summaries but no per-isolate predictions for the hop branches, so the eight related tasks are not independent replicates and no per-isolate paired interval can be constructed; the values are descriptive and use the same fixed filter as main-text Table 2.
+
+| Task | Direct AP | One-hop paired difference | One- and two-hop paired difference |
+|---|---|---|---|
+| ampicillin | 0.9297 | −0.00299 | −0.00525 |
+| ceftazidime | 0.6550 | −0.02270 | −0.04317 |
+| ciprofloxacin | 0.8596 | −0.00584 | −0.01009 |
+| gentamicin | 0.7371 | −0.00927 | −0.01750 |
+| imipenem | 0.6775 | −0.00472 | −0.00724 |
+| meropenem | 0.1693 | −0.01624 | −0.02937 |
+| tetracycline | 0.9547 | −0.00317 | −0.00558 |
+| trimethoprim | 0.7474 | −0.00340 | −0.00682 |
+
+The one-hop paired differences range from −0.02270 to −0.00299 and the one- and two-hop differences from −0.04317 to −0.00525, matching the main-text mean differences of −0.0085 and −0.0156.
+
 ### Table S21 Paired inference for the graph–linear AUPRC difference across 33 antibiotics
 
-The percentile bootstrap interval and empirical p are computed from the same 800 paired resamples (seed 20261220); the analytic Wilcoxon p and its BH-adjusted q are reported separately because they answer a different null (signed-rank of paired OOF scores, large-sample normal approximation). Values that underflow to zero are shown as <1e-300.
+The percentile bootstrap interval and empirical one-sided proportion are computed from the same 800 paired resamples (seed 20261220). The empirical proportion is the added-one count of non-positive paired differences, \((1+\#\{d^{(b)}\le0\})/801\), and is not interpreted as a two-sided test.
 
-| Antibiotic | n | AUPRC diff 95% CI | empirical p | Wilcoxon p (analytic) | BH q |
-|---|---|---|---|---|---|
-| amoxicillin | 1241 | [0.178, 0.239] | 0.0012 | 2.10e-08 | 3.47e-08 |
-| amoxicillin/clavulanic acid | 4406 | [0.209, 0.265] | 0.0012 | 5.29e-111 | 2.49e-110 |
-| amoxycillin_clavulanic_acid | 345 | [-0.017, 0.111] | 0.0774 | 7.83e-04 | 1.08e-03 |
-| ampicillin | 7177 | [0.162, 0.191] | 0.0012 | 1.17e-03 | 1.54e-03 |
-| ampicillin/sulbactam | 725 | [0.059, 0.137] | 0.0012 | 2.20e-02 | 2.69e-02 |
-| aztreonam | 1756 | [0.140, 0.212] | 0.0012 | 3.01e-02 | 3.43e-02 |
-| cefazolin | 987 | [0.056, 0.111] | 0.0012 | 5.55e-51 | 1.83e-50 |
-| cefepime | 1742 | [0.164, 0.248] | 0.0012 | 4.77e-18 | 9.83e-18 |
-| cefotaxime | 7269 | [0.357, 0.405] | 0.0012 | 4.51e-121 | 2.48e-120 |
-| cefotaxime/clavulanic acid | 540 | [0.053, 0.147] | 0.0012 | 4.41e-01 | 4.41e-01 |
-| cefoxitin | 1720 | [0.271, 0.352] | 0.0012 | 1.12e-22 | 2.47e-22 |
-| ceftazidime | 7633 | [0.354, 0.409] | 0.0012 | 6.49e-306 | 5.35e-305 |
-| ceftazidime/clavulanic acid | 539 | [0.081, 0.208] | 0.0012 | 2.75e-05 | 4.13e-05 |
-| ceftriaxone | 1051 | [0.131, 0.210] | 0.0012 | 2.89e-01 | 3.08e-01 |
-| cefuroxime | 4678 | [0.275, 0.350] | 0.0012 | 5.89e-133 | 3.89e-132 |
-| cephalothin | 441 | [0.049, 0.095] | 0.0012 | 4.74e-04 | 6.80e-04 |
-| chloramphenicol | 1326 | [0.193, 0.258] | 0.0012 | 9.21e-06 | 1.45e-05 |
-| ciprofloxacin | 7966 | [0.117, 0.153] | 0.0012 | 4.96e-74 | 1.82e-73 |
-| doxycycline | 556 | [0.083, 0.158] | 0.0012 | 1.67e-15 | 3.24e-15 |
-| ertapenem | 1098 | [0.273, 0.413] | 0.0012 | 8.97e-28 | 2.47e-27 |
-| gentamicin | 7934 | [0.483, 0.534] | 0.0012 | <1e-300 | <1e-300 |
-| imipenem | 2307 | [0.358, 0.499] | 0.0012 | 4.71e-92 | 1.94e-91 |
-| kanamycin | 600 | [0.037, 0.100] | 0.0012 | 1.14e-13 | 2.09e-13 |
-| levofloxacin | 959 | [0.021, 0.066] | 0.0012 | 9.39e-03 | 1.19e-02 |
-| meropenem | 6471 | [0.094, 0.249] | 0.0012 | <1e-300 | <1e-300 |
-| nalidixic acid | 1769 | [0.141, 0.200] | 0.0012 | 2.50e-02 | 2.95e-02 |
-| piperacillin/tazobactam | 6406 | [0.276, 0.361] | 0.0012 | <1e-300 | <1e-300 |
-| streptomycin | 973 | [0.093, 0.149] | 0.0012 | 1.38e-23 | 3.24e-23 |
-| sulfamethoxazole | 388 | [0.167, 0.300] | 0.0012 | 9.35e-02 | 1.03e-01 |
-| tetracycline | 1550 | [0.114, 0.164] | 0.0012 | 8.87e-26 | 2.25e-25 |
-| tobramycin | 1666 | [0.318, 0.415] | 0.0012 | 2.09e-36 | 6.27e-36 |
-| trimethoprim | 1225 | [0.274, 0.362] | 0.0012 | 4.09e-01 | 4.22e-01 |
-| trimethoprim/sulfamethoxazole | 4741 | [0.248, 0.295] | 0.0012 | 8.53e-10 | 1.48e-09 |
+| Antibiotic | n | AUPRC diff 95% CI | Empirical proportion |
+|---|---|---|---|
+| amoxicillin | 1241 | [0.178, 0.239] | 0.0012 |
+| amoxicillin/clavulanic acid | 4406 | [0.209, 0.265] | 0.0012 |
+| amoxycillin_clavulanic_acid | 345 | [-0.017, 0.111] | 0.0774 |
+| ampicillin | 7177 | [0.162, 0.191] | 0.0012 |
+| ampicillin/sulbactam | 725 | [0.059, 0.137] | 0.0012 |
+| aztreonam | 1756 | [0.140, 0.212] | 0.0012 |
+| cefazolin | 987 | [0.056, 0.111] | 0.0012 |
+| cefepime | 1742 | [0.164, 0.248] | 0.0012 |
+| cefotaxime | 7269 | [0.357, 0.405] | 0.0012 |
+| cefotaxime/clavulanic acid | 540 | [0.053, 0.147] | 0.0012 |
+| cefoxitin | 1720 | [0.271, 0.352] | 0.0012 |
+| ceftazidime | 7633 | [0.354, 0.409] | 0.0012 |
+| ceftazidime/clavulanic acid | 539 | [0.081, 0.208] | 0.0012 |
+| ceftriaxone | 1051 | [0.131, 0.210] | 0.0012 |
+| cefuroxime | 4678 | [0.275, 0.350] | 0.0012 |
+| cephalothin | 441 | [0.049, 0.095] | 0.0012 |
+| chloramphenicol | 1326 | [0.193, 0.258] | 0.0012 |
+| ciprofloxacin | 7966 | [0.117, 0.153] | 0.0012 |
+| doxycycline | 556 | [0.083, 0.158] | 0.0012 |
+| ertapenem | 1098 | [0.273, 0.413] | 0.0012 |
+| gentamicin | 7934 | [0.483, 0.534] | 0.0012 |
+| imipenem | 2307 | [0.358, 0.499] | 0.0012 |
+| kanamycin | 600 | [0.037, 0.100] | 0.0012 |
+| levofloxacin | 959 | [0.021, 0.066] | 0.0012 |
+| meropenem | 6471 | [0.094, 0.249] | 0.0012 |
+| nalidixic acid | 1769 | [0.141, 0.200] | 0.0012 |
+| piperacillin/tazobactam | 6406 | [0.276, 0.361] | 0.0012 |
+| streptomycin | 973 | [0.093, 0.149] | 0.0012 |
+| sulfamethoxazole | 388 | [0.167, 0.300] | 0.0012 |
+| tetracycline | 1550 | [0.114, 0.164] | 0.0012 |
+| tobramycin | 1666 | [0.318, 0.415] | 0.0012 |
+| trimethoprim | 1225 | [0.274, 0.362] | 0.0012 |
+| trimethoprim/sulfamethoxazole | 4741 | [0.248, 0.295] | 0.0012 |
 
-The empirical bootstrap p is significant at the 0.05 level for 32/33 AUPRC comparisons; only amoxycillin_clavulanic_acid (n=345) is non-significant, with its interval spanning zero. The analytic Wilcoxon q is non-significant for four antibiotics because the two procedures test different nulls, not because of conflicting evidence. The empirical p is bounded below by 1/800 = 0.00125.
+Thirty-two of the 33 percentile intervals exclude zero; the interval for amoxycillin_clavulanic_acid (n=345) spans zero. The empirical proportion is bounded below by 1/801 = 0.001248. The 33 tasks share the same isolates and are not independent replicates, so the intervals are reported as effect-size summaries rather than as a multiplicity-adjusted family of tests.
 
 ### Table S22 Label-shuffled negative control (1,500-isolate subset, graph view)
 
@@ -554,7 +586,7 @@ Both studies predict the same binary endpoint (resistant vs susceptible) from wh
 | Moradigaravand et al. 2018 [44] | Gene presence/absence, population structure, isolation year, core polymorphism | 1,936 E. coli, 11 antibiotics, held-out split; gradient-boosted decision trees | Mean accuracy 0.91 (range 0.81–0.97); population structure alone 0.79; best models use gene presence on all 11 |
 | Do et al. (PanKA) 2024 [45] | Gene presence matrix, AMR protein k-mer, core gene amino-acid variants | E. coli and K. pneumoniae, 20 antibiotics, LightGBM; PanTA progressive mode integrates query genomes into the pangenome | Higher F1 than k-mer and PanPred on 9 of 11 E. coli endpoints; the progressive pangenome step is a transductive component absent from the frozen PanPath reference |
 
-The two studies differ from PanPath in cohort size, antibiotic panel and reference construction, so the table states what each method can observe rather than ranking them on a shared number. PanPath uses a frozen independent reference (zero overlap with the CV cohort; Table S25), whereas PanKA's progressive pangenome includes the query genome.
+The two studies differ from PanPath in cohort size, antibiotic panel and reference construction, so the table states what each method can observe rather than ranking them on a shared number. PanPath uses a frozen independent reference; the construction and CV BioSamples show no overlap on the 4,261 isolates with an auditable BioSample (Tables S25–S25b), whereas PanKA's progressive pangenome includes the query genome.
 
 ### Table S25 Reference–cohort overlap audit
 
@@ -567,6 +599,99 @@ The two studies differ from PanPath in cohort size, antibiotic panel and referen
 | Transductive test genomes used in reference construction | 0 |
 
 The label-free reference shares no genome with the CV cohort, confirming a frozen independent reference rather than a transductive setting. Reproducible through verify_reference_independence.py; machine-readable report in data/05_results/wp16_stats/reference_independence.json.
+
+### Table S25b Cohort accession matching status
+
+The 9,412 CV isolates split into three matching states against the accession records.
+
+| Matching state | Isolates |
+|---|---|
+| Non-empty BioSample accession | 4,261 |
+| Genome id present but no BioSample | 4,322 |
+| No identifier found in accession records | 829 |
+| Total | 9,412 |
+
+The zero-overlap conclusion applies to the 4,261 isolates with a non-empty BioSample; the 5,151 isolates without a resolvable BioSample (4,322 + 829) cannot be tested for overlap by that route.
+
+### Table S26 Complete fixed-threshold confusion counts for the expanded workflow (internal grouped CV)
+
+Counts use the fixed 0.5 threshold on out-of-fold probabilities and are ordered by balanced accuracy. R denotes the number of resistant isolates; TP, FP, TN and FN are the four confusion cells.
+
+| Antibiotic | n | R | TP | FP | TN | FN | Sensitivity | Specificity | Balanced accuracy |
+|---|---|---|---|---|---|---|---|---|---|
+| amoxycillin_clavulanic_acid | 345 | 185 | 109 | 76 | 84 | 76 | 0.589 | 0.525 | 0.557 |
+| cefotaxime/clavulanic acid | 540 | 295 | 152 | 93 | 152 | 143 | 0.515 | 0.620 | 0.568 |
+| meropenem | 6471 | 100 | 24 | 49 | 6322 | 76 | 0.240 | 0.992 | 0.616 |
+| ceftazidime/clavulanic acid | 539 | 136 | 49 | 50 | 353 | 87 | 0.360 | 0.876 | 0.618 |
+| levofloxacin | 959 | 768 | 595 | 90 | 101 | 173 | 0.775 | 0.529 | 0.652 |
+| kanamycin | 600 | 477 | 414 | 60 | 63 | 63 | 0.868 | 0.512 | 0.690 |
+| ampicillin/sulbactam | 725 | 507 | 368 | 72 | 146 | 139 | 0.726 | 0.670 | 0.698 |
+| cefazolin | 987 | 827 | 762 | 83 | 77 | 65 | 0.921 | 0.481 | 0.701 |
+| streptomycin | 973 | 736 | 664 | 115 | 122 | 72 | 0.902 | 0.515 | 0.708 |
+| piperacillin/tazobactam | 6406 | 504 | 232 | 231 | 5671 | 272 | 0.460 | 0.961 | 0.711 |
+| amoxicillin/clavulanic acid | 4406 | 1481 | 881 | 507 | 2418 | 600 | 0.595 | 0.827 | 0.711 |
+| doxycycline | 556 | 440 | 389 | 51 | 65 | 51 | 0.884 | 0.560 | 0.722 |
+| cefepime | 1742 | 491 | 278 | 126 | 1125 | 213 | 0.566 | 0.899 | 0.733 |
+| cefuroxime | 4678 | 712 | 439 | 435 | 3531 | 273 | 0.617 | 0.890 | 0.753 |
+| aztreonam | 1756 | 618 | 375 | 102 | 1036 | 243 | 0.607 | 0.910 | 0.759 |
+| cefoxitin | 1720 | 486 | 323 | 150 | 1084 | 163 | 0.665 | 0.878 | 0.772 |
+| sulfamethoxazole | 388 | 199 | 157 | 44 | 145 | 42 | 0.789 | 0.767 | 0.778 |
+| ertapenem | 1098 | 234 | 144 | 36 | 828 | 90 | 0.615 | 0.958 | 0.787 |
+| tobramycin | 1666 | 383 | 269 | 126 | 1157 | 114 | 0.702 | 0.902 | 0.802 |
+| imipenem | 2307 | 138 | 86 | 17 | 2152 | 52 | 0.623 | 0.992 | 0.808 |
+| amoxicillin | 1241 | 767 | 640 | 94 | 380 | 127 | 0.834 | 0.802 | 0.818 |
+| cephalothin | 441 | 302 | 259 | 29 | 110 | 43 | 0.858 | 0.791 | 0.824 |
+| trimethoprim | 1225 | 540 | 424 | 78 | 607 | 116 | 0.785 | 0.886 | 0.836 |
+| ceftazidime | 7633 | 1205 | 872 | 321 | 6107 | 333 | 0.724 | 0.950 | 0.837 |
+| tetracycline | 1550 | 1105 | 1012 | 106 | 339 | 93 | 0.916 | 0.762 | 0.839 |
+| chloramphenicol | 1326 | 752 | 639 | 93 | 481 | 113 | 0.850 | 0.838 | 0.844 |
+| ciprofloxacin | 7966 | 2410 | 1827 | 388 | 5168 | 583 | 0.758 | 0.930 | 0.844 |
+| nalidixic acid | 1769 | 734 | 594 | 104 | 931 | 140 | 0.809 | 0.900 | 0.854 |
+| ceftriaxone | 1051 | 499 | 441 | 92 | 460 | 58 | 0.884 | 0.833 | 0.859 |
+| trimethoprim/sulfamethoxazole | 4741 | 1900 | 1559 | 257 | 2584 | 341 | 0.821 | 0.910 | 0.865 |
+| ampicillin | 7177 | 4270 | 3731 | 349 | 2558 | 539 | 0.874 | 0.880 | 0.877 |
+| gentamicin | 7934 | 1219 | 997 | 299 | 6416 | 222 | 0.818 | 0.955 | 0.887 |
+| cefotaxime | 7269 | 1751 | 1458 | 272 | 5246 | 293 | 0.833 | 0.951 | 0.892 |
+
+### Table S27 PanKA-style gradient-boosting comparator under an identical protocol
+
+Average precision on the same 22,319-family presence matrices and frozen folds, comparing the published logistic regression (LR) with an in-fold chi-square-selected gradient-boosting learner (LGB). Rows are ordered by LGB expanded-workflow average precision. The expanded workflow exceeds the single-reference workflow on all 33 tasks under both learners.
+
+| Task | n | n_R | LR expanded | LR single-reference | LGB expanded | LGB single-reference |
+|---|---|---|---|---|---|---|
+| meropenem | 6471 | 100 | 0.231 | 0.058 | 0.449 | 0.114 |
+| ceftazidime/clavulanic acid | 539 | 136 | 0.466 | 0.319 | 0.509 | 0.334 |
+| piperacillin/tazobactam | 6406 | 504 | 0.484 | 0.163 | 0.633 | 0.177 |
+| amoxycillin_clavulanic_acid | 345 | 185 | 0.600 | 0.554 | 0.666 | 0.610 |
+| cefotaxime/clavulanic acid | 540 | 295 | 0.614 | 0.511 | 0.704 | 0.489 |
+| cefuroxime | 4678 | 712 | 0.632 | 0.320 | 0.766 | 0.463 |
+| imipenem | 2307 | 138 | 0.710 | 0.282 | 0.794 | 0.449 |
+| cefepime | 1742 | 491 | 0.670 | 0.464 | 0.806 | 0.539 |
+| amoxicillin/clavulanic acid | 4406 | 1481 | 0.671 | 0.435 | 0.816 | 0.461 |
+| ertapenem | 1098 | 234 | 0.724 | 0.378 | 0.852 | 0.440 |
+| tobramycin | 1666 | 383 | 0.760 | 0.393 | 0.868 | 0.450 |
+| cefoxitin | 1720 | 486 | 0.786 | 0.472 | 0.876 | 0.543 |
+| aztreonam | 1756 | 618 | 0.777 | 0.600 | 0.879 | 0.596 |
+| nalidixic acid | 1769 | 734 | 0.896 | 0.726 | 0.881 | 0.773 |
+| sulfamethoxazole | 388 | 199 | 0.828 | 0.595 | 0.884 | 0.613 |
+| ceftazidime | 7633 | 1205 | 0.769 | 0.386 | 0.890 | 0.430 |
+| levofloxacin | 959 | 768 | 0.910 | 0.867 | 0.908 | 0.838 |
+| ciprofloxacin | 7966 | 2410 | 0.863 | 0.727 | 0.911 | 0.827 |
+| gentamicin | 7934 | 1219 | 0.840 | 0.330 | 0.919 | 0.419 |
+| ampicillin/sulbactam | 725 | 507 | 0.874 | 0.777 | 0.921 | 0.785 |
+| streptomycin | 973 | 736 | 0.919 | 0.796 | 0.922 | 0.792 |
+| trimethoprim/sulfamethoxazole | 4741 | 1900 | 0.889 | 0.618 | 0.933 | 0.626 |
+| trimethoprim | 1225 | 540 | 0.856 | 0.538 | 0.939 | 0.563 |
+| chloramphenicol | 1326 | 752 | 0.920 | 0.694 | 0.939 | 0.754 |
+| doxycycline | 556 | 440 | 0.935 | 0.815 | 0.943 | 0.878 |
+| kanamycin | 600 | 477 | 0.913 | 0.846 | 0.943 | 0.842 |
+| cefotaxime | 7269 | 1751 | 0.878 | 0.497 | 0.944 | 0.589 |
+| cefazolin | 987 | 827 | 0.951 | 0.867 | 0.957 | 0.911 |
+| amoxicillin | 1241 | 767 | 0.928 | 0.717 | 0.957 | 0.722 |
+| ceftriaxone | 1051 | 499 | 0.918 | 0.744 | 0.966 | 0.807 |
+| tetracycline | 1550 | 1105 | 0.952 | 0.812 | 0.967 | 0.854 |
+| ampicillin | 7177 | 4270 | 0.957 | 0.780 | 0.970 | 0.800 |
+| cephalothin | 441 | 302 | 0.964 | 0.893 | 0.975 | 0.897 |
 
 ---
 
@@ -584,7 +709,7 @@ The gain decomposition uses a precomputed symmetrically normalised adjacency mat
 \hat A = D^{-1/2}(A+I)D^{-1/2}
 \]
 
-One- and two-hop smoothing take \(\hat A X\) and \(\hat A^2 X\) respectively. The filter contains no learnable parameters and introduces adjacency topology alone, followed by the same linear probe, so the comparison changes only topology.
+One- and two-hop smoothing take \(\hat A X\) and \(\hat A^2 X\) respectively. The filter contains no learnable parameters, but applying it changes both the feature columns and the number of coefficients fitted by the downstream linear probe, so the comparison does not isolate adjacency topology from the resulting change in the feature space.
 
 ### Label cleaning
 

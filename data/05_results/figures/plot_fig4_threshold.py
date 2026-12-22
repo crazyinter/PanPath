@@ -4,10 +4,10 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-base = "/mnt/g/DoubaoData/chats/2026-12-17/PanPath"
-with open(f"{base}/data/04_external/bvbrc/selected_antibiotics.json") as f:
+base = r"G:\DoubaoData\chats\2026-12-17\PanPath"
+with open(f"{base}\\data\\04_external\\bvbrc\\selected_antibiotics.json") as f:
     cols = json.load(f)
-with open(f"{base}/data/05_results/wp16_stats/fixed_threshold_confusion.json") as f:
+with open(f"{base}\\data\\05_results\\wp16_stats\\fixed_threshold_confusion.json") as f:
     cm = json.load(f)
 
 rows = [(c, cm[c]["sensitivity"], cm[c]["specificity"], cm[c]["balanced_accuracy"]) for c in cols]
@@ -24,7 +24,7 @@ plt.rcParams.update({
     "figure.facecolor": "white", "axes.facecolor": "white",
 })
 
-fig, ax = plt.subplots(figsize=(13.5, 6.2))
+fig, ax = plt.subplots(figsize=(13.5, 6.8))
 x = np.arange(len(rows))
 w = 0.27
 ax.bar(x - w, sens, w, label="Sensitivity", color="#2A9D8F", edgecolor="white", linewidth=0.4)
@@ -35,12 +35,13 @@ ax.set_xticks(x)
 ax.set_xticklabels(labels, rotation=90, fontsize=7.2)
 ax.set_ylim(0, 1.02)
 ax.set_ylabel("Score at fixed 0.5 threshold")
-ax.set_title("Fixed-threshold operating characteristics across 33 phenotype columns", fontsize=11, pad=10)
-ax.legend(frameon=False, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.13))
+ax.set_title("Fixed-threshold operating characteristics across 33 phenotype columns",
+             fontsize=11, pad=34)
+ax.legend(frameon=False, ncol=3, loc="lower center", bbox_to_anchor=(0.5, 1.005))
 for spine in ("top", "right"):
     ax.spines[spine].set_visible(False)
 fig.tight_layout()
-out = f"{base}/data/05_results/figures/fig4_fixed_threshold.png"
+out = f"{base}\\data\\05_results\\figures\\fig4_fixed_threshold.png"
 fig.savefig(out, dpi=200, bbox_inches="tight")
 print("saved", out)
 print("median sens", np.median(sens), "median spec", np.median(spec), "median bal", np.median(bal))
