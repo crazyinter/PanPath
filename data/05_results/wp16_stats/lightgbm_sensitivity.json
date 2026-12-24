@@ -1,0 +1,274 @@
+{
+  "per_task": {
+    "amoxicillin": {
+      "n": 1241,
+      "n_R": 767,
+      "lr_graph_ap": 0.9275519020465844,
+      "lgb_graph_ap": 0.9572823918736988,
+      "lr_linear_ap": 0.7170246355291858,
+      "lgb_linear_ap": 0.7224672736918689
+    },
+    "amoxicillin/clavulanic acid": {
+      "n": 4406,
+      "n_R": 1481,
+      "lr_graph_ap": 0.6711751742268182,
+      "lgb_graph_ap": 0.8162773737831938,
+      "lr_linear_ap": 0.43485513160157463,
+      "lgb_linear_ap": 0.4606653385826802
+    },
+    "amoxycillin_clavulanic_acid": {
+      "n": 345,
+      "n_R": 185,
+      "lr_graph_ap": 0.5998655952200336,
+      "lgb_graph_ap": 0.6659237994017229,
+      "lr_linear_ap": 0.5535900877029977,
+      "lgb_linear_ap": 0.6102700534255946
+    },
+    "ampicillin": {
+      "n": 7177,
+      "n_R": 4270,
+      "lr_graph_ap": 0.9567064558127489,
+      "lgb_graph_ap": 0.9698559724755544,
+      "lr_linear_ap": 0.7803421362283731,
+      "lgb_linear_ap": 0.7997697514010942
+    },
+    "ampicillin/sulbactam": {
+      "n": 725,
+      "n_R": 507,
+      "lr_graph_ap": 0.8744232536281749,
+      "lgb_graph_ap": 0.9213395308111484,
+      "lr_linear_ap": 0.7765491391915764,
+      "lgb_linear_ap": 0.7848788564725764
+    },
+    "aztreonam": {
+      "n": 1756,
+      "n_R": 618,
+      "lr_graph_ap": 0.7766306733043308,
+      "lgb_graph_ap": 0.8785024927674377,
+      "lr_linear_ap": 0.6002687613575042,
+      "lgb_linear_ap": 0.5956748262203773
+    },
+    "cefazolin": {
+      "n": 987,
+      "n_R": 827,
+      "lr_graph_ap": 0.9513445072066434,
+      "lgb_graph_ap": 0.9570480806360595,
+      "lr_linear_ap": 0.8668117822138507,
+      "lgb_linear_ap": 0.910944397816911
+    },
+    "cefepime": {
+      "n": 1742,
+      "n_R": 491,
+      "lr_graph_ap": 0.6697772856481419,
+      "lgb_graph_ap": 0.8062978483726743,
+      "lr_linear_ap": 0.4637263554708776,
+      "lgb_linear_ap": 0.5391478721760924
+    },
+    "cefotaxime": {
+      "n": 7269,
+      "n_R": 1751,
+      "lr_graph_ap": 0.8784778633435447,
+      "lgb_graph_ap": 0.9441580072534005,
+      "lr_linear_ap": 0.4972785957280487,
+      "lgb_linear_ap": 0.5894578509650437
+    },
+    "cefotaxime/clavulanic acid": {
+      "n": 540,
+      "n_R": 295,
+      "lr_graph_ap": 0.6138964643344439,
+      "lgb_graph_ap": 0.7037448802412327,
+      "lr_linear_ap": 0.5111191808262097,
+      "lgb_linear_ap": 0.4890842288620848
+    },
+    "cefoxitin": {
+      "n": 1720,
+      "n_R": 486,
+      "lr_graph_ap": 0.7859061181282987,
+      "lgb_graph_ap": 0.8759553444536176,
+      "lr_linear_ap": 0.4716029906817427,
+      "lgb_linear_ap": 0.5431619420476939
+    },
+    "ceftazidime": {
+      "n": 7633,
+      "n_R": 1205,
+      "lr_graph_ap": 0.7691254561164825,
+      "lgb_graph_ap": 0.8903313497985195,
+      "lr_linear_ap": 0.38611878717271275,
+      "lgb_linear_ap": 0.42965352844413784
+    },
+    "ceftazidime/clavulanic acid": {
+      "n": 539,
+      "n_R": 136,
+      "lr_graph_ap": 0.4662990752843876,
+      "lgb_graph_ap": 0.5086671682308883,
+      "lr_linear_ap": 0.3187518797195811,
+      "lgb_linear_ap": 0.33400153678584166
+    },
+    "ceftriaxone": {
+      "n": 1051,
+      "n_R": 499,
+      "lr_graph_ap": 0.9181321596437875,
+      "lgb_graph_ap": 0.9664015794558439,
+      "lr_linear_ap": 0.7443546433435908,
+      "lgb_linear_ap": 0.8069192934888543
+    },
+    "cefuroxime": {
+      "n": 4678,
+      "n_R": 712,
+      "lr_graph_ap": 0.6319321025124779,
+      "lgb_graph_ap": 0.7661125710615063,
+      "lr_linear_ap": 0.3197873416395902,
+      "lgb_linear_ap": 0.4630167792269511
+    },
+    "cephalothin": {
+      "n": 441,
+      "n_R": 302,
+      "lr_graph_ap": 0.9643715410446638,
+      "lgb_graph_ap": 0.9747726362970629,
+      "lr_linear_ap": 0.8931013343526415,
+      "lgb_linear_ap": 0.8967734764541627
+    },
+    "chloramphenicol": {
+      "n": 1326,
+      "n_R": 752,
+      "lr_graph_ap": 0.9203474480949604,
+      "lgb_graph_ap": 0.9391770233701029,
+      "lr_linear_ap": 0.6941755356753336,
+      "lgb_linear_ap": 0.7539231885421815
+    },
+    "ciprofloxacin": {
+      "n": 7966,
+      "n_R": 2410,
+      "lr_graph_ap": 0.8631051498826547,
+      "lgb_graph_ap": 0.9109690007977931,
+      "lr_linear_ap": 0.7270218278799535,
+      "lgb_linear_ap": 0.8272244100093484
+    },
+    "doxycycline": {
+      "n": 556,
+      "n_R": 440,
+      "lr_graph_ap": 0.9353457751037939,
+      "lgb_graph_ap": 0.9428506693620011,
+      "lr_linear_ap": 0.8154052095893648,
+      "lgb_linear_ap": 0.878179423091997
+    },
+    "ertapenem": {
+      "n": 1098,
+      "n_R": 234,
+      "lr_graph_ap": 0.7241878172890328,
+      "lgb_graph_ap": 0.8516832745231078,
+      "lr_linear_ap": 0.377860320328568,
+      "lgb_linear_ap": 0.43983983713087443
+    },
+    "gentamicin": {
+      "n": 7934,
+      "n_R": 1219,
+      "lr_graph_ap": 0.8401912741066745,
+      "lgb_graph_ap": 0.9189774943271886,
+      "lr_linear_ap": 0.33046863816509076,
+      "lgb_linear_ap": 0.41945025278384535
+    },
+    "imipenem": {
+      "n": 2307,
+      "n_R": 138,
+      "lr_graph_ap": 0.7095062168718187,
+      "lgb_graph_ap": 0.7938496117131023,
+      "lr_linear_ap": 0.28164915713322075,
+      "lgb_linear_ap": 0.4490189090905066
+    },
+    "kanamycin": {
+      "n": 600,
+      "n_R": 477,
+      "lr_graph_ap": 0.9134444619056609,
+      "lgb_graph_ap": 0.9431793221234921,
+      "lr_linear_ap": 0.8457520866670781,
+      "lgb_linear_ap": 0.842297606858731
+    },
+    "levofloxacin": {
+      "n": 959,
+      "n_R": 768,
+      "lr_graph_ap": 0.9101549380622204,
+      "lgb_graph_ap": 0.907704129671407,
+      "lr_linear_ap": 0.8665552786511074,
+      "lgb_linear_ap": 0.838062007655668
+    },
+    "meropenem": {
+      "n": 6471,
+      "n_R": 100,
+      "lr_graph_ap": 0.23141531170618715,
+      "lgb_graph_ap": 0.44907016086819795,
+      "lr_linear_ap": 0.05768797162506798,
+      "lgb_linear_ap": 0.1136653149906602
+    },
+    "nalidixic acid": {
+      "n": 1769,
+      "n_R": 734,
+      "lr_graph_ap": 0.8958631722181452,
+      "lgb_graph_ap": 0.880719191304153,
+      "lr_linear_ap": 0.7258719042125499,
+      "lgb_linear_ap": 0.7729834562296272
+    },
+    "piperacillin/tazobactam": {
+      "n": 6406,
+      "n_R": 504,
+      "lr_graph_ap": 0.48406467495959593,
+      "lgb_graph_ap": 0.632976301009342,
+      "lr_linear_ap": 0.16307478020676783,
+      "lgb_linear_ap": 0.1774897043086682
+    },
+    "streptomycin": {
+      "n": 973,
+      "n_R": 736,
+      "lr_graph_ap": 0.9190280216600609,
+      "lgb_graph_ap": 0.9224560981696093,
+      "lr_linear_ap": 0.7962858427361619,
+      "lgb_linear_ap": 0.7918658548139836
+    },
+    "sulfamethoxazole": {
+      "n": 388,
+      "n_R": 199,
+      "lr_graph_ap": 0.8281277597184148,
+      "lgb_graph_ap": 0.8836963046424818,
+      "lr_linear_ap": 0.594834443646498,
+      "lgb_linear_ap": 0.6129055467175557
+    },
+    "tetracycline": {
+      "n": 1550,
+      "n_R": 1105,
+      "lr_graph_ap": 0.9524553338891579,
+      "lgb_graph_ap": 0.9666514128971437,
+      "lr_linear_ap": 0.8123247884846667,
+      "lgb_linear_ap": 0.8542075864334816
+    },
+    "tobramycin": {
+      "n": 1666,
+      "n_R": 383,
+      "lr_graph_ap": 0.7595661229158815,
+      "lgb_graph_ap": 0.8679041876981041,
+      "lr_linear_ap": 0.39299157835817483,
+      "lgb_linear_ap": 0.450250491103283
+    },
+    "trimethoprim": {
+      "n": 1225,
+      "n_R": 540,
+      "lr_graph_ap": 0.856428602643252,
+      "lgb_graph_ap": 0.9389164373590275,
+      "lr_linear_ap": 0.5383317238602067,
+      "lgb_linear_ap": 0.5634094482878139
+    },
+    "trimethoprim/sulfamethoxazole": {
+      "n": 4741,
+      "n_R": 1900,
+      "lr_graph_ap": 0.8894214718879602,
+      "lgb_graph_ap": 0.9326723310059746,
+      "lr_linear_ap": 0.6178617333440248,
+      "lgb_linear_ap": 0.6264608541703706
+    }
+  },
+  "macro": {
+    "lr_graph_ap": 0.7905536115277889,
+    "lgb_graph_ap": 0.8571552720532059,
+    "lr_linear_ap": 0.5749525940401181,
+    "lgb_linear_ap": 0.6177915423721382
+  }
+}

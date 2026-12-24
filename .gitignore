@@ -34,6 +34,14 @@ data/07_kpneumoniae/ppanggolin_out/
 data/07_kpneumoniae/anchor/
 data/07_kpneumoniae/kp_ast_raw.jsonl
 
+# 金葡大数据目录（只提交队列清单、表型矩阵、MLST 等小文件；可由脚本再生的中间产物不入库）
+data/08_saureus/fasta/
+data/08_saureus/evidence/
+data/08_saureus/anchor/
+data/08_saureus/ppanggolin_out/
+data/08_saureus/inductive_folds/
+data/08_saureus/bvbrc/saureus_ast_raw.jsonl
+
 # 本地数据库（第三方，不入库，由脚本/环境获取）
 localDB/
 
@@ -71,3 +79,7 @@ results/*
 !results/.gitkeep
 .ipynb_checkpoints/
 .DS_Store
+
+# 临时与备份文件
+*.bak
+*.tmp

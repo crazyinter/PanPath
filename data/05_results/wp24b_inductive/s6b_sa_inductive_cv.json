@@ -1,0 +1,225 @@
+{
+  "protocol": "per-fold fully inductive; reference rebuilt from training isolates only within each fold",
+  "n_isolates": 400,
+  "n_lineage_groups": 111,
+  "fold_sizes": [
+    80,
+    80,
+    80,
+    80,
+    80
+  ],
+  "seed": 20261223,
+  "drugs": [
+    "penicillin",
+    "methicillin",
+    "ciprofloxacin",
+    "erythromycin",
+    "clindamycin",
+    "gentamicin",
+    "tetracycline",
+    "trimethoprim/sulfamethoxazole"
+  ],
+  "results": {
+    "all": {
+      "per_drug": {
+        "penicillin": {
+          "n": 316,
+          "n_resistant": 230,
+          "macro_ap": 0.9807590311864203
+        },
+        "methicillin": {
+          "n": 321,
+          "n_resistant": 182,
+          "macro_ap": 0.9927361970743924
+        },
+        "ciprofloxacin": {
+          "n": 335,
+          "n_resistant": 102,
+          "macro_ap": 0.7370335622067975
+        },
+        "erythromycin": {
+          "n": 318,
+          "n_resistant": 133,
+          "macro_ap": 0.820973064918348
+        },
+        "clindamycin": {
+          "n": 311,
+          "n_resistant": 87,
+          "macro_ap": 0.7630007782969218
+        },
+        "gentamicin": {
+          "n": 330,
+          "n_resistant": 57,
+          "macro_ap": 0.6323087020492242
+        },
+        "tetracycline": {
+          "n": 342,
+          "n_resistant": 54,
+          "macro_ap": 0.8061264493106516
+        },
+        "trimethoprim/sulfamethoxazole": {
+          "n": 313,
+          "n_resistant": 24,
+          "macro_ap": 0.6092841222509822
+        }
+      },
+      "macro_ap": 0.7927777384117172,
+      "fold_macro_ap": [
+        0.6198834182383812,
+        0.8720548324776508,
+        0.887794718534225,
+        0.7194774229530436,
+        0.8088426093264343
+      ],
+      "n_nodes_per_fold": [
+        7205,
+        7012,
+        7531,
+        7569,
+        7370
+      ],
+      "delta_vs_persistent": 0.38145467750485135
+    },
+    "persistent_shell": {
+      "per_drug": {
+        "penicillin": {
+          "n": 316,
+          "n_resistant": 230,
+          "macro_ap": 0.9858860056039698
+        },
+        "methicillin": {
+          "n": 321,
+          "n_resistant": 182,
+          "macro_ap": 0.9940999429815743
+        },
+        "ciprofloxacin": {
+          "n": 335,
+          "n_resistant": 102,
+          "macro_ap": 0.6711146023023841
+        },
+        "erythromycin": {
+          "n": 318,
+          "n_resistant": 133,
+          "macro_ap": 0.8096433903699576
+        },
+        "clindamycin": {
+          "n": 311,
+          "n_resistant": 87,
+          "macro_ap": 0.752911891862965
+        },
+        "gentamicin": {
+          "n": 330,
+          "n_resistant": 57,
+          "macro_ap": 0.6017091616369882
+        },
+        "tetracycline": {
+          "n": 342,
+          "n_resistant": 54,
+          "macro_ap": 0.8231213023573232
+        },
+        "trimethoprim/sulfamethoxazole": {
+          "n": 313,
+          "n_resistant": 24,
+          "macro_ap": 0.6940715447191118
+        }
+      },
+      "macro_ap": 0.7915697302292842,
+      "fold_macro_ap": [
+        0.6593245852469802,
+        0.8869987124200533,
+        0.8689828293202696,
+        0.7194596503718118,
+        0.8282165390855702
+      ],
+      "n_nodes_per_fold": [
+        7205,
+        7012,
+        7531,
+        7569,
+        7370
+      ],
+      "delta_vs_persistent": 0.3802466693224184
+    },
+    "persistent": {
+      "per_drug": {
+        "penicillin": {
+          "n": 316,
+          "n_resistant": 230,
+          "macro_ap": 0.851747216906693
+        },
+        "methicillin": {
+          "n": 321,
+          "n_resistant": 182,
+          "macro_ap": 0.5807761418396593
+        },
+        "ciprofloxacin": {
+          "n": 335,
+          "n_resistant": 102,
+          "macro_ap": 0.3671931257154513
+        },
+        "erythromycin": {
+          "n": 318,
+          "n_resistant": 133,
+          "macro_ap": 0.46115954813776067
+        },
+        "clindamycin": {
+          "n": 311,
+          "n_resistant": 87,
+          "macro_ap": 0.29069350548466666
+        },
+        "gentamicin": {
+          "n": 330,
+          "n_resistant": 57,
+          "macro_ap": 0.2722632986931185
+        },
+        "tetracycline": {
+          "n": 342,
+          "n_resistant": 54,
+          "macro_ap": 0.2708817268569425
+        },
+        "trimethoprim/sulfamethoxazole": {
+          "n": 313,
+          "n_resistant": 24,
+          "macro_ap": 0.1958699236206344
+        }
+      },
+      "macro_ap": 0.4113230609068658,
+      "fold_macro_ap": [
+        0.41516188951290167,
+        0.553782227148044,
+        0.582550642793646,
+        0.35155837449471683,
+        0.4742879763901308
+      ],
+      "n_nodes_per_fold": [
+        7205,
+        7012,
+        7531,
+        7569,
+        7370
+      ],
+      "delta_vs_persistent": 0.0
+    }
+  },
+  "cloud_contrast": {
+    "all_minus_ps_per_fold": [
+      -0.03944116700859901,
+      -0.014943879942402538,
+      0.01881188921395538,
+      1.7772581231811913e-05,
+      -0.019373929759135988
+    ],
+    "fold_mean": -0.010985862982990069,
+    "fold_sd": 0.021821525618656294,
+    "fold_range": [
+      -0.03944116700859901,
+      0.01881188921395538
+    ],
+    "paired_bootstrap_95ci": [
+      -0.012422840061082262,
+      0.01194533866882335
+    ],
+    "n_bootstrap": 1000
+  }
+}

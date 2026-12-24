@@ -179,9 +179,8 @@ ST-grouped and 5,000 isolate resamples (seed 20261222), with 170 groups
    endpoints.
 4. *Meropenem operating point.* At the 0.5 threshold, only 10 of 120
    disk-labelled resistant isolates are detected (110 missed), a sensitivity
-   of 8.3% with an ST-grouped interval of roughly 3–15%, alongside a
-   specificity of 98.35%. The two are reported together so that the curve
-   value cannot be read as clinical applicability.
+   of 8.3%, alongside a specificity of 98.35%. The two are reported together
+   so that the curve value cannot be read as clinical applicability.
 
 Location: External validation subsection; Supplementary Table S18.
 
@@ -345,10 +344,17 @@ sentences now read, in substance:
 > reference workflow yielded higher mean out-of-fold average precision than
 > the MG1655 workflow (0.791 versus 0.575). The classifier used family
 > presence without graph edges. Appending fixed neighbourhood features showed
-> no mean improvement in an eight-task subset, and a PanKA-style boosted
-> learner preserved the workflow ordering on all 33 tasks. The comparison does
+> no mean improvement in an eight-task subset, and a LightGBM sensitivity
+> analysis preserved the workflow ordering on all 33 tasks. The comparison does
 > not isolate reference breadth from other differences between the workflows.
 
-The manuscript, supplement and release package are now internally consistent,
-every experimental result is reported quantitatively, and the central claim is
-limited to what the frozen data support.
+The verified scope is specific. The paired workflow comparison and its 90,185
+records reproduce from the frozen matrices; the internal and external
+cluster-bootstrap intervals regenerate deterministically, with the external
+group order fixed across processes; the figure scripts read the frozen
+out-of-fold artifacts; and 12 package tests, including the data-module import,
+pass under pytest. Two items remain outside this verification: the complete
+PanKA pipeline was not re-run because it requires an independent PanTA/Prokka
+toolchain and re-annotation of all 9,412 genomes, and no wet-laboratory
+experiment, new cohort or clinical deployment was undertaken, consistent with
+the retrospective design.

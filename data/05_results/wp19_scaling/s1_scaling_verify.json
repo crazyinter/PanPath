@@ -1,0 +1,42 @@
+{
+  "all": {
+    "node_fraction": 1.0,
+    "mean_genome_coverage": 1.0,
+    "macro_ap": 0.790559303486141,
+    "per_task": {
+      "amoxicillin": 0.9279416344532947,
+      "amoxicillin/clavulanic acid": 0.671209891400293,
+      "amoxycillin_clavulanic_acid": 0.6003694843527443,
+      "ampicillin": 0.9567747332575615,
+      "ampicillin/sulbactam": 0.874958104190835,
+      "aztreonam": 0.7782229615684261,
+      "cefazolin": 0.9509326719611996,
+      "cefepime": 0.6702959172649405,
+      "cefotaxime": 0.8792324974535086,
+      "cefotaxime/clavulanic acid": 0.6137309744711025,
+      "cefoxitin": 0.7852401220448417,
+      "ceftazidime": 0.7678200869332206,
+      "ceftazidime/clavulanic acid": 0.4687430027776913,
+      "ceftriaxone": 0.9179237465578562,
+      "cefuroxime": 0.6306616539522414,
+      "cephalothin": 0.9643715410446638,
+      "chloramphenicol": 0.9201799859458043,
+      "ciprofloxacin": 0.8629302922068274,
+      "doxycycline": 0.9352813010838192,
+      "ertapenem": 0.7222115378059483,
+      "gentamicin": 0.8408284903026139,
+      "imipenem": 0.7092355731717702,
+      "kanamycin": 0.9135089438130239,
+      "levofloxacin": 0.9097560275835707,
+      "meropenem": 0.23131793266868472,
+      "nalidixic acid": 0.8956171728418786,
+      "piperacillin/tazobactam": 0.48355331803196233,
+      "streptomycin": 0.9191328378481272,
+      "sulfamethoxazole": 0.8281277597184148,
+      "tetracycline": 0.9524471699654791,
+      "tobramycin": 0.7596929922851038,
+      "trimethoprim": 0.8564447924777586,
+      "trimethoprim/sulfamethoxazole": 0.8897618636074429
+    }
+  }
+}
