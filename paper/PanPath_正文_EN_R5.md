@@ -222,7 +222,7 @@ The internal susceptibility records and genome accessions are from BV-BRC [22]. 
 
 ## Code availability
 
-The PanPath library, workflow scripts, environment specifications and the audit and reproduction scripts are released under an MIT licence at https://github.com/<org>/PanPath, with a versioned archive deposited at https://doi.org/<zenodo-doi>. The repository README maps each workflow to the figures and tables it reproduces.
+The PanPath library, workflow scripts, environment specifications and the audit and reproduction scripts are released under an MIT licence. The code repository and the versioned archive will be available at the links below, which are placeholders to be replaced with the live GitHub and Zenodo identifiers under the authors' accounts before submission; they are not presented as working links: https://github.com/<org>/PanPath and https://doi.org/<zenodo-doi>. The repository README maps each workflow to the figures and tables it reproduces, and frozen result JSONs and rendered figures are shipped within the repository.
 
 ## Acknowledgements
 
