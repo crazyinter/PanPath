@@ -28,10 +28,10 @@
 
 ## 四、Seedream 5.5 重绘英文图
 
-- 用 Seedream 5.5 生成两张 16:9 图，满足 Nature style graphical abstract、flat 2D scientific illustration、white background、clean lines、no extra shadows、accurate labels；逐字核对全部英文标签无错别字、无占位符。
-- **fig_framework.png**：整体框图，四阶段 Input / Pangenome / Two libraries / Anchoring，含 22,319 families 与 Persistent/Shell/Cloud 分区。
-- **graphical_abstract.png**：图摘要，Single reference 0.575 → species-wide coordinates（饱和曲线、shell 95%、facility-location 40 genomes）→ 跨三物种结论。
-- 中英文正文 Figure 1 引用由旧 panpath_framework.png 改为新 fig_framework.png；旧图文件保留未删。
+- 用 Seedream 5.5 重绘两张 16:9 图并提升信息密度，满足 Nature style、flat 2D scientific illustration、white background、clean lines、no extra shadows、accurate labels；逐字核对全部英文标签与数字，无错别字、无占位符。
+- **fig_framework.png（整体框图，置于正文 Figure 1 并在正文引用）**：完整呈现五个流水线阶段——①输入数据（308 个 E. coli 构建基因组；全队列 9,412 株、33 个抗生素任务）；②泛基因组构建（minigraph 序列变异图 + PPanGGOLiN/MMseqs2 基因邻接图，22,319 家族、45,385 边，Persistent/Shell/Cloud 三色图例）；③受控库设计（图库有边对扁平库无边，共享同一节点存在矩阵以隔离拓扑变量）；④编码与锚定（ESM-2 1280 维 + 6 聚体 512 维 + 结构特征 → 256 维；minimap2 索引代表 CDS 并映射读段）；⑤预测（节点存在逻辑回归，输出 33 个抗生素耐药表型）；底部第 6 条带汇总分析与验证套件（25 点缩放、逐折归纳交叉验证、bootstrap 95% 区间、facility-location 选择、三物种、762 株外部队列）。
+- **graphical_abstract.png（图摘要）**：以"问题→关键发现→普适性与结论"叙事，左侧单参考 MG1655（macro AP 0.575、附属覆盖有限）；中间三张卡片量化呈现缩放（shell 承载 94.7% 增益、cloud 中性 5.3%、30–40% 节点饱和、P 0.506→P+S 0.775→all 0.791）、原则性选择（次模 facility-location、1−1/e 保证、40/308 基因组达 99.8% 性能与 73% 节点覆盖）、拓扑检验（1/2 跳传播无增益 −0.009/−0.016、扁平与图库存在矩阵相同）；右侧三物种与外部队列（AP 0.772 对 0.526），并以结论句"Coordinate completeness, not topology, drives antimicrobial-resistance prediction"收束。
+- 中英文正文 Figure 1 图注同步更新为五阶段结构；旧图文件 panpath_framework.png、framework_diagram.png 保留未删。
 
 ## 五、Zenodo 真实存档与 DOI
 
