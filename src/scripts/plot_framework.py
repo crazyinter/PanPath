@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
 """PanPath 总体框架示意图 Figure 1。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -69,6 +75,6 @@ ax.text(10.7, 6.0, "Output: detection, abundance, resistance phenotype",
         ha="center", fontsize=10, color="#555", weight="bold")
 
 plt.tight_layout()
-out = "/mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/05_results/figures/panpath_framework.png"
+out = str(_ROOT / "data/05_results/figures/panpath_framework.png")
 plt.savefig(out, dpi=160, bbox_inches="tight")
 print("saved", out)

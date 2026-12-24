@@ -1,7 +1,13 @@
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import re
 import zipfile
 
-p = "/mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/06_external/rase/supp.docx"
+p = str(_ROOT / "data/06_external/rase/supp.docx")
 with zipfile.ZipFile(p) as z:
     xml = z.read("word/document.xml").decode("utf-8", "ignore")
 

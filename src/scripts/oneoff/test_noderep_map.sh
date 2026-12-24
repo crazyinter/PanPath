@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 MM=/root/miniforge3/envs/panpath-graph/bin/minimap2
-ROOT=/root/panpath_anchor
+ROOT=$WORK/panpath_anchor
+WORK="${PANPATH_WORK:-$ROOT/.work}"
 FA=$ROOT/node_rep_cds.fasta
 MMI=$ROOT/node_rep.mmi
 GID=562.100023

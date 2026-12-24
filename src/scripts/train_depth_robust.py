@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
 """深度稳健表型模型：对全量reads计数做二项式多深度降采样增强，
 训练稀疏logreg，使表型预测对测序深度/物种丰度稳健。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import csv
 import json
 from pathlib import Path
@@ -9,7 +15,7 @@ import numpy as np
 from scipy.sparse import csr_matrix, vstack
 from sklearn.linear_model import LogisticRegression
 
-P = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+P = _ROOT
 W6 = P / "data/05_results/wp6_mock"
 ABS = ["ciprofloxacin", "ceftazidime", "gentamicin", "ampicillin",
        "trimethoprim/sulfamethoxazole", "meropenem"]

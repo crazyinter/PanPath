@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
 """WP9 综合验证图：多 seed 稳健性、测序条件敏感性、检测限标定。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import json
 from pathlib import Path
 
@@ -8,7 +14,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-G = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+G = _ROOT
 W9 = G/"data/05_results/wp9_robust"
 FIG = G/"data/05_results/figures"
 ms = json.load(open(W9/"multiseed_cv.json"))

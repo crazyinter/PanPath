@@ -8,6 +8,13 @@
 - dose effect: resistance rate vs number of mutated sites
 - specific gyrA83 x parC80 combinations
 """
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable project root ---
+
 import csv
 import json
 from pathlib import Path
@@ -15,9 +22,9 @@ from pathlib import Path
 import numpy as np
 from scipy import stats
 
-BASE = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+BASE = _ROOT
 OUT = BASE / "data/05_results/wp10_extension"
-MUTDIR = Path("/root/panpath_anchor/mutation")
+MUTDIR = (_WORK / "panpath_anchor/mutation")
 SITES = {"gyrA": [83, 87], "parC": [80, 84], "parE": [476]}
 
 

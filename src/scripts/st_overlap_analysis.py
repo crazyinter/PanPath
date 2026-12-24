@@ -6,6 +6,12 @@
 3) 量化两者的 ST 交集，区分"同 ST（克隆背景在训练中出现过）"与"新 ST"；
 4) 输出物种构成与分层映射，供外部验证按物种、按 ST 重新分层评估。
 """
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import csv
 import json
 import re
@@ -14,7 +20,7 @@ from pathlib import Path
 
 import numpy as np
 
-BASE = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+BASE = _ROOT
 OUT = BASE / "data/05_results/wp14_st"
 OUT.mkdir(parents=True, exist_ok=True)
 

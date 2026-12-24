@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
+# --- portable project root (auto-inserted) ---
+ROOT="${PANPATH_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
+# --- end portable project root ---
+
 set -euo pipefail
 
-OUT="/mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/06_external/rase/ecoli_fastq"
+OUT="$ROOT/data/06_external/rase/ecoli_fastq"
 mkdir -p "$OUT"
 
 # path|expected_bytes

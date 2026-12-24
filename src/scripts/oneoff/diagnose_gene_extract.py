@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[3])
+# --- end portable project root ---
+
 import subprocess
 from pathlib import Path
 import sys
-sys.path.insert(0, "/mnt/g/DoubaoData/chats/2026-12-17/PanPath/src/scripts")
+sys.path.insert(0, str(_ROOT / "src/scripts"))
 from extract_mutations import read_fasta, translate, MM, MMI, MUT
 
-f = sorted(Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/04_external/pilot_fasta").glob("*.fasta"))[0]
+f = sorted((_ROOT / "data/04_external/pilot_fasta").glob("*.fasta"))[0]
 print("file:", f.name)
 proc = subprocess.run([MM, "-t", "2", "-c", str(MMI), str(f)], capture_output=True, text=True)
 for line in proc.stdout.splitlines():

@@ -5,6 +5,12 @@
 回答"图表示能否让功能相近的节点聚拢"，即对未标注节点的补全潜力。
 """
 from __future__ import annotations
+# --- portable work root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable work root ---
 
 import json
 from pathlib import Path
@@ -14,7 +20,7 @@ import torch
 
 ROOT = Path(__file__).resolve().parents[2]
 CLEAN = ROOT / "data/03_processed/clean_labels_308"
-REPR_DIR = Path("/root/panpath_anchor/node_repr")
+REPR_DIR = (_WORK / "panpath_anchor/node_repr")
 RESULTS = ROOT / "data/05_results/wp3_pathB"
 
 node_lab = np.hstack([

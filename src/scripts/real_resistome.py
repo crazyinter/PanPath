@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
 """真实样本第一层群落耐药组：命中节点中的 CARD AMR 家族，按家族汇总并标注归属。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import json
 from pathlib import Path
 
 import numpy as np
 
-P = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+P = _ROOT
 W6 = P / "data/05_results/wp6_mock"
 W6R = P / "data/05_results/wp6_real"
 families = json.load(open(P / "data/03_processed/clean_labels_308/acquired_amr_families.json"))

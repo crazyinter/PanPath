@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
 """分析带 AST 菌株的 accession 构成与序列获取可行性。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import csv
 import json
 from collections import Counter
 from pathlib import Path
 
-DIR = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/04_external/bvbrc")
+DIR = (_ROOT / "data/04_external/bvbrc")
 
 # 表型矩阵里的 genome
 with (DIR / "phenotype_matrix.csv").open() as fh:

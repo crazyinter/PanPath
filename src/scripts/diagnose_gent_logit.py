@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
 """分解纯培养样本庆大logit的正负贡献，定位高维抵消。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import csv
 from pathlib import Path
 import numpy as np
 from sklearn.linear_model import LogisticRegression
 
-P = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+P = _ROOT
 with open(P / "data/04_external/bvbrc/full_cohort.csv") as fh:
     gids = [r["genome_id"] for r in csv.DictReader(fh)]
 pheno = {}

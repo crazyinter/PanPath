@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
 """WP6 mock 群落综合可视化：检测/丰度、节点归属、表型推理、节点结构。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import csv
 import json
 from pathlib import Path
@@ -9,7 +15,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-G = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+G = _ROOT
 FIG = G / "data/05_results/figures"
 W6 = G / "data/05_results/wp6_mock"
 C_G, C_FP, C_TP, C_M = "#2c7fb8", "#d7301f", "#238b45", "#d95f0e"

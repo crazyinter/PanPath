@@ -5,12 +5,18 @@
 代表 gene，从对应 fasta 按坐标提取 CDS（处理反向互补），输出节点代表
 fasta、family 映射与完整 anchor 记录。
 """
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import csv
 import gzip
 import json
 from pathlib import Path
 
-BASE = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+BASE = _ROOT
 RUN = BASE / "data/07_kpneumoniae/ppanggolin_out"
 FASTA_DIR = BASE / "data/07_kpneumoniae/fasta"
 OUT = BASE / "data/07_kpneumoniae/anchor"

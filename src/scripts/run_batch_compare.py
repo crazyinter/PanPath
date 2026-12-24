@@ -6,6 +6,12 @@
 用法（WSL panpath-ml）：python src/scripts/run_batch_compare.py
 """
 from __future__ import annotations
+# --- portable work root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable work root ---
 
 import csv
 import gzip
@@ -20,11 +26,11 @@ PROC = ROOT / "data/03_processed"
 ANCHOR = PROC / "anchor_308"
 FEAT = PROC / "features_308"
 RAW = ROOT / "data/01_raw/genomes"
-BATCH = Path("/root/panpath_anchor/batch")
+BATCH = (_WORK / "panpath_anchor/batch")
 MMSEQS = "/root/miniforge3/envs/panpath-graph/bin/mmseqs"
 SEQKIT = "/root/miniforge3/envs/panpath-graph/bin/seqkit"
-GRAPH_DB = "/root/panpath_anchor/mmseqs_db/cds_db"
-LINEAR_DB = "/root/panpath_anchor/linear/mg1655_db"
+GRAPH_DB = str(_WORK / "panpath_anchor/mmseqs_db/cds_db")
+LINEAR_DB = str(_WORK / "panpath_anchor/linear/mg1655_db")
 
 GENOMES = ["GCF_051521945.1", "GCF_055393375.1", "GCF_055661385.1",
            "GCF_059719305.1", "GCF_060345225.1", "GCF_988230075.1",
@@ -39,7 +45,7 @@ with gzip.open(ANCHOR / "anchor_mapping.csv.gz", "rt") as fh:
         locus_to_genome[l] = gg
         genome_to_nodes.setdefault(gg, set()).add(nn)
 
-mg_map = json.load(open(Path("/root/panpath_anchor/linear/mg_mapping.json")))
+mg_map = json.load(open((_WORK / "panpath_anchor/linear/mg_mapping.json")))
 mg_to_node = {k: v["node"] for k, v in mg_map["mg_to_node"].items()}
 
 data = __import__("torch").load(PROC / "pangenome_pyg_308.pt",

@@ -9,6 +9,12 @@ F1 以命中数 > 0 为判据。在全量样本、同一标签口径下评估。
 用法（WSL panpath-ml）：
   python src/scripts/baselines_clinical_wp12.py
 """
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import csv
 import json
 from pathlib import Path
@@ -16,7 +22,7 @@ from pathlib import Path
 import numpy as np
 from sklearn.metrics import average_precision_score, f1_score, roc_auc_score
 
-BASE = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+BASE = _ROOT
 OUT = BASE / "data/05_results/wp12_baseline/clinical"
 OUT.mkdir(parents=True, exist_ok=True)
 N_NODES = 22319

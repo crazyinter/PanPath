@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
 """拉取 pilot 株的 SRA 登录号，供真实 reads 验证。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import csv
 import json
 import subprocess
 from pathlib import Path
 
-G = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+G = _ROOT
 with open(G / "data/04_external/bvbrc/pilot_cohort.csv") as fh:
     gids = [r["genome_id"] for r in csv.DictReader(fh)]
 

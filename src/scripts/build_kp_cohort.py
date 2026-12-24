@@ -4,12 +4,18 @@
 选 10 个与大肠杆菌重叠的主流抗生素，保留在至少 6 个上有明确 R/S 的菌株，
 取前 400 株，输出 phenotype 矩阵与队列清单。
 """
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import csv
 import json
 from collections import defaultdict
 from pathlib import Path
 
-BASE = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+BASE = _ROOT
 OUT = BASE / "data/07_kpneumoniae"
 RAW = OUT / "kp_ast_raw.jsonl"
 

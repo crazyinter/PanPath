@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# --- portable project root (auto-inserted) ---
+ROOT="${PANPATH_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)}"
+# --- end portable project root ---
+
 # 等待大图消融进程结束，然后输出完整结果。
 set -u
 PID=59201
@@ -12,6 +16,6 @@ done
 echo "=== 进程状态 ==="
 ps -o pid,etime,stat,comm -p "$PID" 2>/dev/null || echo "进程不存在"
 echo "=== runs.csv ==="
-cat /mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/05_results/wp2_308/ablation_runs.csv
+cat $ROOT/data/05_results/wp2_308/ablation_runs.csv
 echo "=== summary.json ==="
-cat /mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/05_results/wp2_308/ablation_summary.json
+cat $ROOT/data/05_results/wp2_308/ablation_summary.json

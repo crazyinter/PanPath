@@ -5,6 +5,13 @@
 图视图用全部 33,687 节点 presence；线性视图用 4,243 个 persistent 节点，
 规模对应单株核心参考。10 个抗生素，报告 AUROC/AUPRC/F1/平衡准确率。
 """
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable project root ---
+
 import csv
 import gzip
 import json
@@ -19,11 +26,11 @@ from sklearn.metrics import (average_precision_score, balanced_accuracy_score,
                              f1_score, roc_auc_score)
 from sklearn.model_selection import StratifiedGroupKFold
 
-BASE = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+BASE = _ROOT
 FASTA_DIR = BASE / "data/07_kpneumoniae/fasta"
 EVID = BASE / "data/07_kpneumoniae/evidence"
-WORK = Path("/root/kp_work")
-G_MMI = "/root/kp_anchor/node_rep.mmi"
+WORK = (_WORK / "kp_work")
+G_MMI = str(_WORK / "kp_anchor/node_rep.mmi")
 WGSIM = "/usr/bin/wgsim"
 MM = "/root/miniforge3/envs/panpath-graph/bin/minimap2"
 N_NODES = 33687

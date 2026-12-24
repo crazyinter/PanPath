@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 from sklearn.metrics import average_precision_score
 
-BASE = Path(r"G:\DoubaoData\chats\2026-12-17\PanPath")
+from _paths import ROOT as BASE
 SEED = 20261222
 B = 2000
 rng = np.random.default_rng(SEED)

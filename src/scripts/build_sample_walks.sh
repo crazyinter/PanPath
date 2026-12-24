@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# --- portable project root (auto-inserted) ---
+ROOT="${PANPATH_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
+# --- end portable project root ---
+
 # PanPath WP1 - 补充：为每个样本生成图上的 walk 路径（GAF）
 # 原因：minigraph 0.21-r606 建图 GFA 不写 W 行，
 #       通过将每个基因组比对回 GFA（asm 预设），从 GAF 路径字段重建样本游走。
@@ -8,7 +12,7 @@
 set -euo pipefail
 
 MG=/root/miniforge3/envs/panpath-graph/bin/minigraph
-PROJ=/mnt/g/DoubaoData/chats/2026-12-17/PanPath
+PROJ=$ROOT
 GFA=$PROJ/graphs/sequence_graph/ecoli_pangenome.gfa
 GENOME_DIR=$PROJ/data/01_raw/genomes
 OUT=$PROJ/graphs/sequence_graph

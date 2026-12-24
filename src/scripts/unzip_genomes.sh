@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
+# --- portable project root (auto-inserted) ---
+ROOT="${PANPATH_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
+# --- end portable project root ---
+
 set -euo pipefail
 
-DIR="/mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/06_external/liverpool"
+DIR="$ROOT/data/06_external/liverpool"
 cd "$DIR"
 
 echo "=== verify zip integrity ==="

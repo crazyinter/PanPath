@@ -1,9 +1,13 @@
 #!/bin/bash
+# --- portable project root (auto-inserted) ---
+ROOT="${PANPATH_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
+# --- end portable project root ---
+
 # T1.3 基因级异质图构建（PPanGGOLiN）
 # 在 WSL 内运行；输入为 data/01_raw/genomes 下各基因组的 gff（含序列）
 set -e
 export PATH=/root/miniforge3/envs/panpath-graph/bin:$PATH
-PAN=/mnt/g/DoubaoData/chats/2026-12-17/PanPath
+PAN=$ROOT
 BIN=/root/miniforge3/envs/panpath-graph/bin
 PP=$BIN/ppanggolin
 RAW=$PAN/data/01_raw/genomes

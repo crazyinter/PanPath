@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
 """全量 9412 株：wgsim 生成 R1，minimap2 图/线性双锚定，存 npz 后清理（流式）。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable project root ---
+
 import csv
 import json
 import shutil
@@ -10,19 +17,19 @@ from pathlib import Path
 
 import numpy as np
 
-BASE = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+BASE = _ROOT
 FASTADIR = BASE / "data/04_external/full_fasta"
 EVID = BASE / "data/04_external/full_evidence"
-WORK = Path("/root/full_work")
+WORK = (_WORK / "full_work")
 WGSIM = "/usr/bin/wgsim"
 MM = "/root/miniforge3/envs/panpath-graph/bin/minimap2"
-G_MMI = "/root/panpath_anchor/node_rep.mmi"
-L_MMI = "/root/panpath_anchor/mg1655.mmi"
+G_MMI = str(_WORK / "panpath_anchor/node_rep.mmi")
+L_MMI = str(_WORK / "panpath_anchor/mg1655.mmi")
 N_NODES = 22319
 N_PAIRS = 300000
 WORKERS = 22
 
-mg_to_node = json.load(open("/root/panpath_anchor/linear/mg_mapping.json"))["mg_to_node"]
+mg_to_node = json.load(open(str(_WORK / "panpath_anchor/linear/mg_mapping.json")))["mg_to_node"]
 
 with open(BASE / "data/04_external/bvbrc/full_cohort.csv") as fh:
     gids = [r["genome_id"] for r in csv.DictReader(fh)]

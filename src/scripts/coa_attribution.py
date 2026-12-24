@@ -1,12 +1,18 @@
 #!/usr/bin/env python3
 """约束优化归属 COA：共享节点 reads 在目标与背景间做带全局丰度约束的最优分配。
 带边界的资源分配用拉格朗日乘子二分法精确求解，与 DLE 独立软归属对照。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import json
 from pathlib import Path
 
 import numpy as np
 
-P = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+P = _ROOT
 EV = P / "data/04_external/mock_evidence"
 W6 = P / "data/05_results/wp6_mock"
 W8 = P / "data/05_results/wp8_coa"

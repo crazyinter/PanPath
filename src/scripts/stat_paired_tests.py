@@ -9,6 +9,12 @@ For each metric (AUROC, AUPRC, F1) across the 33 antibiotics:
 - bootstrap 95% CI of the mean difference
 Also writes per-antibiotic paired differences.
 """
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import json
 from pathlib import Path
 
@@ -16,7 +22,7 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-ROOT = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+ROOT = _ROOT
 SRC = ROOT / "data/05_results/wp4_full/full_grouped_cv.csv"
 OUTDIR = ROOT / "data/05_results/wp10_extension"
 OUTDIR.mkdir(parents=True, exist_ok=True)

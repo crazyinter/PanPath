@@ -1,12 +1,19 @@
 #!/usr/bin/env python3
 """加载图/线性节点证据，构建 AST 预测特征矩阵并统计覆盖。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable project root ---
+
 import csv
 from pathlib import Path
 
 import numpy as np
 
-ROOT = Path("/root/panpath_anchor")
-G = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+ROOT = (_WORK / "panpath_anchor")
+G = _ROOT
 N_NODES = 22319
 ABS = ["ciprofloxacin", "ceftazidime", "gentamicin", "ampicillin",
        "trimethoprim/sulfamethoxazole", "meropenem"]

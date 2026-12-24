@@ -1,12 +1,18 @@
 #!/usr/bin/env python3
 """从 anchor_mapping 计算每节点在308基因组中的出现比例与分区。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import csv
 import gzip
 from pathlib import Path
 
 import numpy as np
 
-P = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+P = _ROOT
 MAP = P / "data/03_processed/anchor_308/anchor_mapping.csv.gz"
 N = 22319
 genomes = [set() for _ in range(N)]

@@ -5,13 +5,20 @@
 满丰度命中的比例（召回保持率），并报告命中规模。PanPath 用 AMR 节点集合，
 RGI 用去重后的 AMR 基因家族命中。
 """
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable project root ---
+
 import csv
 from pathlib import Path
 
 import numpy as np
 
-BASE = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
-WORK = Path("/root/assembly_compare")
+BASE = _ROOT
+WORK = (_WORK / "assembly_compare")
 GRADS = ["1", "0.5", "0.1", "0.05", "0.01", "0.001"]
 
 # AMR 节点集合（节点在任一个抗生素上被标注为获得性 AMR）

@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
 """诊断 (genome,antibiotic) 冲突构成，区分 MISSING 参与与真实 R/S 硬冲突。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[3])
+# --- end portable project root ---
+
 import json
 from collections import Counter, defaultdict
 from pathlib import Path
 
-RAW = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/04_external/bvbrc/ecoli_ast_lab.jsonl")
+RAW = (_ROOT / "data/04_external/bvbrc/ecoli_ast_lab.jsonl")
 pair = defaultdict(list)
 with RAW.open() as fh:
     for line in fh:

@@ -15,6 +15,12 @@ Decomposition:
 - coverage gain = arm2 - arm1
 - topology gain = arm4 - arm2 (hop1/hop2 incremental)
 """
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import csv
 import json
 from pathlib import Path
@@ -26,7 +32,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score, roc_auc_score
 from sklearn.model_selection import StratifiedGroupKFold
 
-BASE = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+BASE = _ROOT
 OUT = BASE / "data/05_results/wp10_extension"
 N_NODES = 22319
 SUBSET = ["ampicillin", "ciprofloxacin", "gentamicin", "ceftazidime",

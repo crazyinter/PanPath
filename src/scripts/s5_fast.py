@@ -29,8 +29,7 @@ import s5_worker
 warnings.filterwarnings("ignore")
 os.environ.setdefault("PYTHONUNBUFFERED", "1")
 
-ROOT = Path(os.environ.get("PANPATH_ROOT",
-                           r"G:\DoubaoData\chats\2026-12-17\PanPath"))
+from _paths import ROOT
 OUT = ROOT / "data" / "05_results" / "wp23_selection"
 STATE = OUT / "s5_random_uncertainty.json"
 N = 22319

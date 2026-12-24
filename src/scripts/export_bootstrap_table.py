@@ -1,5 +1,11 @@
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import json
-BASE = "/mnt/g/DoubaoData/chats/2026-12-17/PanPath"
+BASE = str(_ROOT)
 d = json.load(open(BASE + "/data/05_results/wp16_stats/per_antibiotic_stats.json"))
 for ab, v in d.items():
     ci = v["boot_d_auprc_ci"]

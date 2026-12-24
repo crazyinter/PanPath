@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
 """从 CARD 提取 gyrA/parC 等染色体突变型耐药基因的 variant 模型与位点。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[3])
+# --- end portable project root ---
+
 import json
 from pathlib import Path
 
-card = json.load(open("/mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/04_external/card/card.json"))
+card = json.load(open(str(_ROOT / "data/04_external/card/card.json")))
 aros = card["ARO"]
 
 targets = ["gyrA", "parC", "gyrB", "parE"]

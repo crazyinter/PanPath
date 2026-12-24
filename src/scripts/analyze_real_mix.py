@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
 """真实混合样本：双锚定 + DLE 归属 + 深度归一化表型推理（目标株真实 AST 可评估）。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable project root ---
+
 import csv
 import json
 import subprocess
@@ -8,9 +15,9 @@ from pathlib import Path
 import numpy as np
 from sklearn.linear_model import LogisticRegression
 
-P = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
-ROOT = Path("/root/panpath_anchor")
-MIX = Path("/root/real_mix")
+P = _ROOT
+ROOT = (_WORK / "panpath_anchor")
+MIX = (_WORK / "real_mix")
 W6 = P / "data/05_results/wp6_mock"
 W6R = P / "data/05_results/wp6_real"
 W6R.mkdir(parents=True, exist_ok=True)

@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
+# --- portable project root (auto-inserted) ---
+ROOT="${PANPATH_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)}"
+# --- end portable project root ---
+
 set -euo pipefail
-DIR=/mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/04_external/full_fasta
+DIR=$ROOT/data/04_external/full_fasta
 echo "total files: $(ls "$DIR"/*.fasta | wc -l)"
 echo "total size: $(du -sh "$DIR" | cut -f1)"
 echo "--- empty files ---"

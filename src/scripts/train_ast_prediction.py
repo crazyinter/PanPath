@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
 """图 vs 线性节点证据预测真实 AST 表型：分层 5 折交叉验证对照。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 from pathlib import Path
 
 import numpy as np
@@ -9,7 +15,7 @@ from sklearn.metrics import (average_precision_score, f1_score,
                              precision_score, recall_score, roc_auc_score)
 from sklearn.model_selection import StratifiedKFold
 
-G = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+G = _ROOT
 OUT = G / "data/05_results/wp3_ast"
 OUT.mkdir(parents=True, exist_ok=True)
 

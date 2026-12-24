@@ -6,7 +6,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-BASE = Path(r"G:\DoubaoData\chats\2026-12-17\PanPath")
+from _paths import ROOT as BASE
 OUTDIR = BASE / "data/08_saureus/fasta"
 OUTDIR.mkdir(parents=True, exist_ok=True)
 WORKERS = 10

@@ -3,6 +3,12 @@
 RefSeq GFFs do not embed sequence; Panaroo requires the FASTA inside the GFF.
 We pick a deterministic 50-genome subset and write one GFF per genome.
 """
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import gzip
 import os
 
@@ -22,7 +28,7 @@ def read_any(gdir, names):
                 return fh.read()
     raise FileNotFoundError(f"none of {names} in {gdir}")
 
-ROOT = "/mnt/g/DoubaoData/chats/2026-12-17/PanPath"
+ROOT = str(_ROOT)
 GEN = f"{ROOT}/data/01_raw/genomes"
 OUT = f"{ROOT}/data/05_results/wp12_baseline/panaroo_input"
 os.makedirs(OUT, exist_ok=True)

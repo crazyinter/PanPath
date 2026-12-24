@@ -1,8 +1,15 @@
 #!/usr/bin/env python3
+# --- portable work root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[3])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable work root ---
+
 import subprocess
 from pathlib import Path
 
-ROOT = Path("/root/panpath_anchor")
+ROOT = (_WORK / "panpath_anchor")
 REAL = ROOT / "real_reads"
 MM = "/root/miniforge3/envs/panpath-graph/bin/minimap2"
 SEQKIT = "/root/miniforge3/envs/panpath-graph/bin/seqkit"

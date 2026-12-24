@@ -1,13 +1,20 @@
 #!/usr/bin/env python3
 """用全部真实 reads 锚定节点库，与模拟 reads 图证据对照（修正 seqkit head 采样偏差）。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable project root ---
+
 import csv
 import subprocess
 from pathlib import Path
 
 import numpy as np
 
-G = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
-ROOT = Path("/root/panpath_anchor")
+G = _ROOT
+ROOT = (_WORK / "panpath_anchor")
 REAL = ROOT / "real_reads"
 MM = "/root/miniforge3/envs/panpath-graph/bin/minimap2"
 MMI = ROOT / "node_rep.mmi"

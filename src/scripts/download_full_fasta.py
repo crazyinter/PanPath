@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
 """并行下载全量 9412 株 contig（BV-BRC genome_sequence），复用 pilot 已有文件。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import csv
 import shutil
 import subprocess
@@ -7,7 +13,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-BASE = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+BASE = _ROOT
 OUTDIR = BASE / "data/04_external/full_fasta"
 PILOT = BASE / "data/04_external/pilot_fasta"
 WORKERS = 16

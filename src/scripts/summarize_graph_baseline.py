@@ -2,11 +2,17 @@
 
 所有数值从源文件动态读取，生成 graph_baseline_summary.json 供论文引用。
 """
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import json
 import re
 from pathlib import Path
 
-BASE = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+BASE = _ROOT
 WP = BASE / "data/05_results/wp12_baseline"
 
 

@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
 """按 Achtman ST 分组的交叉验证，与随机分层 CV 对照，量化近缘泄漏。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import csv
 from pathlib import Path
 
@@ -9,7 +15,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score, f1_score, roc_auc_score
 from sklearn.model_selection import StratifiedGroupKFold, StratifiedKFold
 
-G = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+G = _ROOT
 OUT = G / "data/05_results/wp3_ast"
 
 d = np.load(G / "data/04_external/bvbrc/ast_features.npz", allow_pickle=True)

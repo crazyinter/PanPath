@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
 """从 phenotype_matrix 构建全量队列清单，统计 33 抗生素标签分布。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import csv
 from pathlib import Path
 
 import numpy as np
 
-G = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+G = _ROOT
 src = G / "data/04_external/bvbrc/phenotype_matrix.csv"
 
 with open(src) as fh:

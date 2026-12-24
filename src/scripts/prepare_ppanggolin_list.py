@@ -1,6 +1,12 @@
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import os
 
-ROOT = "/mnt/g/DoubaoData/chats/2026-12-17/PanPath"
+ROOT = str(_ROOT)
 GEN = f"{ROOT}/data/01_raw/genomes"
 BASE = f"{ROOT}/data/05_results/wp12_baseline"
 

@@ -1,13 +1,20 @@
 #!/usr/bin/env python3
 """从 contig 提取 gyrA/parC/parE，翻译并检测临床耐药位点。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable project root ---
+
 import csv
 import subprocess
 from pathlib import Path
 
-G = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+G = _ROOT
 MM = "/root/miniforge3/envs/panpath-graph/bin/minimap2"
-MMI = "/root/panpath_anchor/mutation/three_genes.mmi"
-MUT = Path("/root/panpath_anchor/mutation")
+MMI = str(_WORK / "panpath_anchor/mutation/three_genes.mmi")
+MUT = (_WORK / "panpath_anchor/mutation")
 
 # 标准密码子表
 BASES = "TCAG"

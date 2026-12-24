@@ -1,9 +1,13 @@
 #!/bin/bash
+# --- portable project root (auto-inserted) ---
+ROOT="${PANPATH_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
+# --- end portable project root ---
+
 # 构建 308 泛基因组 CDS 核酸 MMseqs 锚定库
 set -euo pipefail
 
 MMSEQS=/root/miniforge3/envs/panpath-graph/bin/mmseqs
-PROC=/mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/03_processed
+PROC=$ROOT/data/03_processed
 ANCHOR=$PROC/anchor_308
 TMP=/tmp/mmseqs_anchor_tmp
 mkdir -p "$ANCHOR/mmseqs_db" "$TMP"

@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[3])
+# --- end portable project root ---
+
 import json
 from pathlib import Path
 
 import numpy as np
 
-G = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+G = _ROOT
 nl = np.load(G / "data/03_processed/clean_labels_308/acquired_amr_node_labels.npy")
 print("node label shape:", nl.shape, "dtype:", nl.dtype)
 print("positive entries:", int((nl > 0).sum()), "labeled nodes:", int((nl.sum(1) > 0).sum()))

@@ -5,6 +5,12 @@
 "仅图能恢复、线性完全丢失"的表型类。
 """
 from __future__ import annotations
+# --- portable work root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable work root ---
 
 import json
 import pickle
@@ -18,8 +24,8 @@ ROOT = Path(__file__).resolve().parents[2]
 PROC = ROOT / "data/03_processed"
 CLEAN = PROC / "clean_labels_308"
 ANCHOR = PROC / "anchor_308"
-BATCH = Path("/root/panpath_anchor/batch")
-CACHE = Path("/root/panpath_anchor/pathB_cache")
+BATCH = (_WORK / "panpath_anchor/batch")
+CACHE = (_WORK / "panpath_anchor/pathB_cache")
 
 HOLDOUTS = ["GCF_051521945.1", "GCF_055393375.1", "GCF_055661385.1",
             "GCF_059719305.1", "GCF_060345225.1", "GCF_988230075.1",
@@ -37,9 +43,8 @@ ncls = node_lab.shape[1]
 genome_nodes = pickle.load(open(CACHE / "genome_nodes.pkl", "rb"))
 locus_to_node = json.load(open(ANCHOR / "locus_to_node.json"))
 locus_genome = pickle.load(open(CACHE / "locus_genome.pkl", "rb"))
-mg_map = json.load(open(Path("/root/panpath_anchor/linear/mg_mapping.json")))
+mg_map = json.load(open((_WORK / "panpath_anchor/linear/mg_mapping.json")))
 mg_to_node = {k: v["node"] for k, v in mg_map["mg_to_node"].items()}
-
 
 def parse_graph_nodes(g):
     done, nodes = set(), set()
@@ -51,7 +56,6 @@ def parse_graph_nodes(g):
             nodes.add(locus_to_node[t]); done.add(q)
     return nodes
 
-
 def parse_linear_nodes(g):
     done, nodes = set(), set()
     for line in open(BATCH / g / "linear/h.m8"):
@@ -62,13 +66,11 @@ def parse_linear_nodes(g):
             nodes.add(mg_to_node[t]); done.add(q)
     return nodes
 
-
 def or_profile(nodes):
     v = np.zeros(ncls, dtype=int)
     for n in nodes:
         v |= node_lab[n]
     return v
-
 
 rows, only_graph_classes = [], set()
 for g in HOLDOUTS:

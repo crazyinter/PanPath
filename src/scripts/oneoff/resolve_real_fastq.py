@@ -1,11 +1,18 @@
 #!/usr/bin/env python3
 """选定 6 株，解析 ENA fastq 地址，下载真实 R1 并锚定对照。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[3])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable project root ---
+
 import csv
 import subprocess
 from pathlib import Path
 
-G = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
-ROOT = Path("/root/panpath_anchor")
+G = _ROOT
+ROOT = (_WORK / "panpath_anchor")
 REAL = ROOT / "real_reads"
 REAL.mkdir(exist_ok=True)
 

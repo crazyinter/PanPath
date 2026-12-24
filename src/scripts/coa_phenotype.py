@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
 """COA 归属 + 深度归一化表型推理，与 DLE 29/30 对照。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import csv
 import json
 from pathlib import Path
@@ -7,7 +13,7 @@ from pathlib import Path
 import numpy as np
 from sklearn.linear_model import LogisticRegression
 
-P = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+P = _ROOT
 W6 = P / "data/05_results/wp6_mock"
 W8 = P / "data/05_results/wp8_coa"
 EV = P / "data/04_external/mock_evidence"

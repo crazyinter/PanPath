@@ -1,9 +1,16 @@
 #!/usr/bin/env python3
 """对照 minimap2 与 MMseqs 在同一株上的节点锚定结果。"""
+# --- portable work root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[3])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable work root ---
+
 import numpy as np
 from pathlib import Path
 
-ROOT = Path("/root/panpath_anchor")
+ROOT = (_WORK / "panpath_anchor")
 GID = "562.100023"
 
 # minimap2：每条 read 取 matches 最高的命中

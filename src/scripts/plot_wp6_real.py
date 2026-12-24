@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
 """WP6.3 真实混合样本可视化：丰度准确性与表型热图（真实背景+真实目标 reads）。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import json
 from pathlib import Path
 
@@ -8,7 +14,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-G = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+G = _ROOT
 FIG = G / "data/05_results/figures"
 W6R = G / "data/05_results/wp6_real"
 C_G, C_TP = "#2c7fb8", "#238b45"

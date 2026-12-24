@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
 """分页拉取 BV-BRC 肺炎克雷伯菌(taxon_id=573) 全部 AST 记录，写 JSONL。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import json
 import subprocess
 import sys
@@ -13,7 +19,7 @@ FIELDS = [
     "measurement_value", "measurement_unit", "date_inserted",
 ]
 PAGE = 5000
-OUT = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/07_kpneumoniae/kp_ast_raw.jsonl")
+OUT = (_ROOT / "data/07_kpneumoniae/kp_ast_raw.jsonl")
 
 
 def fetch(offset, retries=4):

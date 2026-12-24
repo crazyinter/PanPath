@@ -3,7 +3,7 @@ from pathlib import Path
 import numpy as np
 from sklearn.metrics import average_precision_score
 
-BASE = Path(r"G:\DoubaoData\chats\2026-12-17\PanPath")
+from _paths import ROOT as BASE
 oof = BASE / r"data\05_results\wp16_stats\frozen_oof"
 rows = {}
 for f in sorted(oof.glob("*.npz")):

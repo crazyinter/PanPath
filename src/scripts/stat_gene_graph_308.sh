@@ -1,7 +1,11 @@
 #!/bin/bash
+# --- portable project root (auto-inserted) ---
+ROOT="${PANPATH_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
+# --- end portable project root ---
+
 # 308 株基因图核心统计
 set -e
-RUN=/mnt/g/DoubaoData/chats/2026-12-17/PanPath/graphs/gene_graph_308/ppanggolin_run
+RUN=$ROOT/graphs/gene_graph_308/ppanggolin_run
 PART=$RUN/partitions
 
 echo "=== 分区家族数 ==="

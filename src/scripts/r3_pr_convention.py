@@ -4,7 +4,7 @@ import os
 import numpy as np
 from sklearn.metrics import average_precision_score, precision_recall_curve, auc
 
-base = r"G:\DoubaoData\chats\2026-12-17\PanPath"
+from _paths import ROOT as base
 files = sorted(glob.glob(os.path.join(base, "data", "05_results", "wp16_stats",
                                       "frozen_oof", "*.npz")))
 

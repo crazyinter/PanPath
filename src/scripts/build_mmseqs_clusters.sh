@@ -1,9 +1,13 @@
 #!/usr/bin/env bash
+# --- portable project root (auto-inserted) ---
+ROOT="${PANPATH_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
+# --- end portable project root ---
+
 # 对节点代表蛋白做 MMseqs2 同源聚类，供严格划分使用。
 # 用法（WSL）：bash src/scripts/build_mmseqs_clusters.sh
 set -euo pipefail
 
-PROJECT=/mnt/g/DoubaoData/chats/2026-12-17/PanPath
+PROJECT=$ROOT
 MMSEQS=/root/miniforge3/envs/panpath-graph/bin/mmseqs
 PY=/root/miniforge3/envs/panpath-ml/bin/python
 FEAT="$PROJECT/data/03_processed/features"

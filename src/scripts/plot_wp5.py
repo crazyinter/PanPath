@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
 """WP5 可视化：突变频率、机制优先融合的分组CV优势。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable project root ---
+
 import csv
 from pathlib import Path
 import matplotlib
@@ -7,7 +14,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-G = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+G = _ROOT
 FIG = G / "data/05_results/figures"
 RES = G / "data/05_results/wp5_mutation"
 FIG.mkdir(parents=True, exist_ok=True)
@@ -40,7 +47,7 @@ fig.tight_layout(); fig.savefig(FIG / "wp5_fusion.png", dpi=200, bbox_inches="ti
 plt.close(fig)
 
 # ---- 图2：突变频率 R vs S ----
-mf = np.load("/root/panpath_anchor/mutation/pilot_mut_features.npz", allow_pickle=True)
+mf = np.load(str(_WORK / "panpath_anchor/mutation/pilot_mut_features.npz"), allow_pickle=True)
 X, y, cols = mf["X"], mf["y"], list(mf["cols"])
 fr = [X[y == 1, j].mean() for j in range(X.shape[1])]
 fs = [X[y == 0, j].mean() for j in range(X.shape[1])]

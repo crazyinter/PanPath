@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
 """诊断FP节点与纯背景命中集合、背景基因组锚定的关系。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 from pathlib import Path
 import numpy as np
 
-EV = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/04_external/mock_evidence")
+EV = (_ROOT / "data/04_external/mock_evidence")
 pure = np.load(EV / "ecoli_1.npz")
 g_true = set(np.where(pure["g_reads"] > 0)[0])
 bg0 = set(np.where(np.load(EV / "ecoli_0.npz")["g_reads"] > 0)[0])

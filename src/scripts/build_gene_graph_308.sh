@@ -1,4 +1,9 @@
 #!/bin/bash
+# --- portable project root (auto-inserted) ---
+ROOT="${PANPATH_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
+WORK="${PANPATH_WORK:-$ROOT/.work}"
+# --- end portable project root ---
+
 # T1.5 308 株大规模基因级泛基因组图（PPanGGOLiN）
 # 在 WSL 内运行。为规避 drvfs 性能与兼容问题，解压与聚类在 WSL 本地进行，
 # 完成后把结果复制回 G 盘 graphs/gene_graph_308，保留 25 株的 gene_graph。
@@ -6,9 +11,9 @@ set -e
 export PATH=/root/miniforge3/envs/panpath-graph/bin:$PATH
 PP=/root/miniforge3/envs/panpath-graph/bin/ppanggolin
 
-PAN=/mnt/g/DoubaoData/chats/2026-12-17/PanPath
+PAN=$ROOT
 RAW=$PAN/data/01_raw/genomes
-LOCAL=/root/panpath308
+LOCAL=$WORK/panpath308
 G_OUT=$PAN/graphs/gene_graph_308
 
 mkdir -p "$LOCAL/input" "$G_OUT"

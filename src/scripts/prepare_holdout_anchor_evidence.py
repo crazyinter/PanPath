@@ -2,9 +2,15 @@
 
 批量 m8 仅含 query,target,bits（已按 bits 降序）。每条 read 取首个通过
 leave-self 过滤且可映射的 target 节点，统计每节点 reads 支持数。
-输出 /root/panpath_anchor/pathB_cache/holdout_anchor_evidence.pkl。
+输出至 PANPATH_WORK 下 panpath_anchor/pathB_cache/holdout_anchor_evidence.pkl。
 """
 from __future__ import annotations
+# --- portable work root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable work root ---
 
 import json
 import pickle
@@ -12,8 +18,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 ANCHOR = ROOT / "data/03_processed/anchor_308"
-BATCH = Path("/root/panpath_anchor/batch")
-CACHE = Path("/root/panpath_anchor/pathB_cache")
+BATCH = (_WORK / "panpath_anchor/batch")
+CACHE = (_WORK / "panpath_anchor/pathB_cache")
 
 HOLDOUTS = ["GCF_051521945.1", "GCF_055393375.1", "GCF_055661385.1",
             "GCF_059719305.1", "GCF_060345225.1", "GCF_988230075.1",

@@ -1,7 +1,13 @@
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import numpy as np
 import json
 
-D = "/mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/03_processed/features_308"
+D = str(_ROOT / "data/03_processed/features_308")
 
 esm = np.load(f"{D}/esm_features.npy")
 kmer = np.load(f"{D}/kmer_features.npy")

@@ -6,7 +6,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from sklearn.metrics import average_precision_score
 
-base = r"G:\DoubaoData\chats\2026-12-17\PanPath"
+from _paths import ROOT as base
 files = sorted(glob.glob(os.path.join(base, "data", "05_results", "wp16_stats",
                                       "frozen_oof", "*.npz")))
 

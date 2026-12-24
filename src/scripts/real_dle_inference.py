@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
 """真实宏基因组 ERR10298189 的 DLE 归属 + 深度归一化表型推理。
 真实样本无 AST 金标准，只输出物种检测、丰度、节点归属与各抗生素概率。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import csv
 import json
 from pathlib import Path
@@ -8,7 +14,7 @@ from pathlib import Path
 import numpy as np
 from sklearn.linear_model import LogisticRegression
 
-P = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+P = _ROOT
 W6R = P / "data/05_results/wp6_real"
 W6R.mkdir(parents=True, exist_ok=True)
 W6 = P / "data/05_results/wp6_mock"

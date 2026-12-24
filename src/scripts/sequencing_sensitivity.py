@@ -1,16 +1,23 @@
 #!/usr/bin/env python3
 """WP9 实验2：不同测序错误率与读长下的锚定覆盖、identity 与归属稳健性。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable project root ---
+
 import json
 import subprocess
 from pathlib import Path
 
 import numpy as np
 
-G = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+G = _ROOT
 OUT = G / "data/05_results/wp9_robust"
-WORK = Path("/root/wp9_sens")
+WORK = (_WORK / "wp9_sens")
 WORK.mkdir(parents=True, exist_ok=True)
-ROOT = Path("/root/panpath_anchor")
+ROOT = (_WORK / "panpath_anchor")
 WGSIM, MM = "/usr/bin/wgsim", "/root/miniforge3/envs/panpath-graph/bin/minimap2"
 ECOLI_FA = G / "data/04_external/full_fasta/562.100023.fasta"
 N_READS, N_NODES, T = 300_000, 22319, 16

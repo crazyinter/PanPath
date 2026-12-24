@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-BASE = Path(r"G:\DoubaoData\chats\2026-12-17\PanPath")
+from _paths import ROOT as BASE
 out_lines = []
 
 # ---- S1 rebuilt from frozen ----

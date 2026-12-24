@@ -26,8 +26,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import s1_worker
 
 warnings.filterwarnings("ignore")
-ROOT = Path(os.environ.get("PANPATH_ROOT",
-                           r"G:\DoubaoData\chats\2026-12-17\PanPath"))
+from _paths import ROOT
 EV = ROOT / "data" / "04_external" / "full_evidence"
 OOF = ROOT / "data" / "05_results" / "wp16_stats" / "frozen_oof"
 OUT = ROOT / "data" / "05_results" / "wp19_scaling"

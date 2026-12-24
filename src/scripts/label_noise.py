@@ -5,6 +5,12 @@
 Training labels are flipped at rates 0/5/10/20/30%; test labels stay clean.
 Three noise seeds per rate. Reports AUPRC/AUROC mean +/- std.
 """
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import csv
 import json
 from pathlib import Path
@@ -15,7 +21,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score, roc_auc_score
 from sklearn.model_selection import StratifiedGroupKFold
 
-BASE = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+BASE = _ROOT
 OUT = BASE / "data/05_results/wp10_extension"
 N_NODES = 22319
 SUBSET = ["ampicillin", "ciprofloxacin", "gentamicin", "ceftazidime",

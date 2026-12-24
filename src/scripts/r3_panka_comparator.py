@@ -6,7 +6,7 @@ from sklearn.feature_selection import SelectKBest, chi2
 from sklearn.metrics import average_precision_score
 from lightgbm import LGBMClassifier
 
-BASE = Path(r"G:\DoubaoData\chats\2026-12-17\PanPath")
+from _paths import ROOT as BASE
 EV = BASE / r"data\04_external\full_evidence"
 OOF = BASE / r"data\05_results\wp16_stats\frozen_oof"
 KEEP_K = 2000

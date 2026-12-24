@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
 """全量 9412 株、33 抗生素：图 vs 线性，按 ST 分组 5 折 CV。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import csv
 from pathlib import Path
 
@@ -8,7 +14,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score, f1_score, roc_auc_score
 from sklearn.model_selection import StratifiedGroupKFold
 
-BASE = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+BASE = _ROOT
 OUT = BASE / "data/05_results/wp4_full"
 OUT.mkdir(parents=True, exist_ok=True)
 N_NODES = 22319

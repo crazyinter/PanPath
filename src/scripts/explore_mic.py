@@ -1,6 +1,12 @@
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import pandas as pd
 
-ROOT = "/mnt/g/DoubaoData/chats/2026-12-17/PanPath"
+ROOT = str(_ROOT)
 liv = pd.read_csv(
     f"{ROOT}/data/06_external/liverpool/meta_data_bv_brc_format.txt", sep="\t"
 )

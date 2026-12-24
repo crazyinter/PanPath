@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[3])
+# --- end portable project root ---
+
 import csv
 import sys
 from pathlib import Path
@@ -7,7 +13,7 @@ import numpy as np
 import torch
 from scipy.sparse import csr_matrix, diags, eye
 
-BASE = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+BASE = _ROOT
 N_NODES = 22319
 N_SUB = 2000
 

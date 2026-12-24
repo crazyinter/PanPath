@@ -15,6 +15,12 @@
   python src/scripts/train_pathB_sample.py --set_epochs 80
 """
 from __future__ import annotations
+# --- portable work root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable work root ---
 
 import argparse
 import csv
@@ -37,8 +43,8 @@ from panpath.wp2_annotation.evidence_set_encoder import (
 
 PROC = ROOT / "data/03_processed"
 CLEAN = PROC / "clean_labels_308"
-REPR_DIR = Path("/root/panpath_anchor/node_repr")
-CACHE = Path("/root/panpath_anchor/pathB_cache")
+REPR_DIR = (_WORK / "panpath_anchor/node_repr")
+CACHE = (_WORK / "panpath_anchor/pathB_cache")
 RESULTS = ROOT / "data/05_results/wp3_pathB"
 RESULTS.mkdir(parents=True, exist_ok=True)
 HIDDEN = 256
@@ -64,7 +70,6 @@ n_amr, n_vf = amr_y.shape[1], vf_y.shape[1]
 ncls = n_amr + n_vf
 print(f"样本 {len(allg)}，标签 {ncls}（AMR {n_amr} + VF {n_vf}）")
 
-
 def make_sample(genome, node_reads_map=None):
     """构造一个样本：成员节点 + 证据向量。"""
     if node_reads_map is not None:  # holdout：reads 锚定
@@ -81,14 +86,12 @@ def make_sample(genome, node_reads_map=None):
     return {"members": members, "evidence": evidence,
             "label": Yall[gidx[genome]]}
 
-
 train_genomes = [g for g in allg if g not in HOLDOUTS]
 train_base = [make_sample(g) for g in train_genomes]
 holdout_samples = [make_sample(g, holdout_reads[g]) for g in HOLDOUTS]
 _ho_y = np.array([s["label"] for s in holdout_samples])
 EVAL_CLASSES = np.where(_ho_y.sum(axis=0) > 0)[0]
 print(f"holdout 可评估类 {len(EVAL_CLASSES)} / {ncls}")
-
 
 def anchor_dropout(sample, rng):
     """随机保留成员，模拟 reads 不完整锚定。"""
@@ -98,7 +101,6 @@ def anchor_dropout(sample, rng):
     return {"members": [sample["members"][i] for i in sel],
             "evidence": [sample["evidence"][i] for i in sel],
             "label": sample["label"]}
-
 
 def evaluate(node_repr, set_enc, head, samples, device, eval_classes):
     set_enc.eval(); head.eval()
@@ -117,12 +119,10 @@ def evaluate(node_repr, set_enc, head, samples, device, eval_classes):
         "macro_f1": f1_score(yt, pred, average="macro", zero_division=0),
         "mAP": average_precision_score(yt, probs, average="macro")}
 
-
 CONFIG_VARIANT = {
     "full_ev": ("full", True, False), "full_noev": ("full", False, False),
     "full_mean": ("full", True, True), "nograph_ev": ("no_graph", True, False),
     "esm_ev": ("esm_only", True, False)}
-
 
 def run_config(config, seed, epochs, device):
     variant, use_ev, mean_pool = CONFIG_VARIANT[config]
@@ -163,7 +163,6 @@ def run_config(config, seed, epochs, device):
     metrics["amr_micro_f1"] = amr_m; metrics["vf_micro_f1"] = vf_m
     return metrics
 
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--set_epochs", type=int, default=80)
@@ -194,7 +193,6 @@ def main():
     for c, agg in summary.items():
         print(f"{c:11s} microF1 {agg['micro_f1'][0]:.4f}±{agg['micro_f1'][1]:.4f} "
               f"macroF1 {agg['macro_f1'][0]:.4f} mAP {agg['mAP'][0]:.4f}")
-
 
 if __name__ == "__main__":
     main()

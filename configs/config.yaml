@@ -1,7 +1,9 @@
 # PanPath 全局配置
 project:
   name: PanPath
-  root: G:/DoubaoData/chats/2026-12-17/PanPath
+  # Resolved at runtime from PANPATH_ROOT or the package project root, not a
+  # machine-specific absolute path.
+  root: .
   seed: 42
 
 paths:

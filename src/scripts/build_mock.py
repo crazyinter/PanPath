@@ -1,12 +1,19 @@
 #!/usr/bin/env python3
 """构建多物种混合 mock 群落：大肠杆菌丰度梯度，背景9物种等比例。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable project root ---
+
 import json
 import subprocess
 from pathlib import Path
 
-G = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+G = _ROOT
 MS = G / "data/04_external/mock_species"
-WORK = Path("/root/mock_work"); WORK.mkdir(parents=True, exist_ok=True)
+WORK = (_WORK / "mock_work"); WORK.mkdir(parents=True, exist_ok=True)
 WGSIM = "/usr/bin/wgsim"
 TOTAL = 5_000_000
 ECOLI = "562.100023"

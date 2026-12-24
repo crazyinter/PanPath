@@ -3,12 +3,18 @@
 shared reads not assigned to the target. The allocation projects the requested
 target onto the feasible box, so no problem is infeasible, but clipping leaves a
 residual that this script records."""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import json
 from pathlib import Path
 
 import numpy as np
 
-P = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+P = _ROOT
 EV = P / "data/04_external/mock_evidence"
 W6 = P / "data/05_results/wp6_mock"
 W8 = P / "data/05_results/wp8_coa"

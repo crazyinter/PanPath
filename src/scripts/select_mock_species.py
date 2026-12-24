@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
 """挑选并下载 mock 群落背景物种的高质量代表基因组。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import json
 import subprocess
 from pathlib import Path
 
-OUT = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/04_external/mock_species")
+OUT = (_ROOT / "data/04_external/mock_species")
 OUT.mkdir(parents=True, exist_ok=True)
 
 # taxon_id -> (短名, 预期物种名)

@@ -1,12 +1,19 @@
 #!/usr/bin/env python3
 """真实/模拟 reads 映射到该株自身 contig，检验位置覆盖均匀性与采样偏差。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[3])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable project root ---
+
 import subprocess
 from pathlib import Path
 
 import numpy as np
 
-ROOT = Path("/root/panpath_anchor")
-G = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+ROOT = (_WORK / "panpath_anchor")
+G = _ROOT
 MM = "/root/miniforge3/envs/panpath-graph/bin/minimap2"
 gid = "562.100023"
 contig = G / f"data/04_external/pilot_fasta/{gid}.fasta"

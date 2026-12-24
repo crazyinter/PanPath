@@ -1,8 +1,12 @@
 #!/bin/bash
+# --- portable project root (auto-inserted) ---
+ROOT="${PANPATH_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
+# --- end portable project root ---
+
 # T1.4 碱基级序列图构建（minigraph 快速结构骨架）
 # 在 WSL 内运行；输入为各基因组解压后的 genomic.fna
 set -e
-PAN=/mnt/g/DoubaoData/chats/2026-12-17/PanPath
+PAN=$ROOT
 BIN=/root/miniforge3/envs/panpath-graph/bin
 MG=$BIN/minigraph
 RAW=$PAN/data/01_raw/genomes

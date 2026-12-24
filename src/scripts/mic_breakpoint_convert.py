@@ -5,12 +5,18 @@ s_cut and r_cut (the ATU band) are excluded, matching the disk-diffusion analysi
 where intermediate (I) isolates are dropped. Censored MICs (<x, >x) are handled
 by interval logic; a censor whose interval cannot be resolved is excluded.
 """
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import json
 import re
 
 import pandas as pd
 
-ROOT = "/mnt/g/DoubaoData/chats/2026-12-17/PanPath"
+ROOT = str(_ROOT)
 OUTDIR = f"{ROOT}/data/05_results/wp10_extension"
 
 # EUCAST v15.0 Enterobacterales MIC breakpoints (mg/L): liverpool name -> (our column, S<=, R>)

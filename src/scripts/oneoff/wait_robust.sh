@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# --- portable project root (auto-inserted) ---
+ROOT="${PANPATH_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)}"
+# --- end portable project root ---
+
 set -u
 PID=79308
 for i in $(seq 1 90); do
@@ -9,4 +13,4 @@ for i in $(seq 1 90); do
   sleep 5
 done
 echo "=== runs.csv ==="
-cat /mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/05_results/wp2_308/ablation_runs.csv
+cat $ROOT/data/05_results/wp2_308/ablation_runs.csv

@@ -10,7 +10,7 @@ import gzip
 import json
 from pathlib import Path
 
-BASE = Path(r"G:\DoubaoData\chats\2026-12-17\PanPath")
+from _paths import ROOT as BASE
 RUN = BASE / "data/08_saureus/ppanggolin_out"
 FASTA_DIR = BASE / "data/08_saureus/fasta"
 OUT = BASE / "data/08_saureus/anchor"

@@ -4,6 +4,12 @@
 读 accession_mapping.csv 的 BioSample，分批调 ENA portal API，
 汇总 run_accession、布局、reads 数与 fastq 下载路径，输出映射表。
 """
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import csv
 import json
 import subprocess
@@ -11,7 +17,7 @@ import time
 from urllib.parse import quote
 from pathlib import Path
 
-BASE = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+BASE = _ROOT
 OUT = BASE / "data/06_external/liverpool/real_reads"
 OUT.mkdir(parents=True, exist_ok=True)
 

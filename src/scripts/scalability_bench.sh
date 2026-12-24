@@ -1,12 +1,17 @@
 #!/usr/bin/env bash
+# --- portable project root (auto-inserted) ---
+ROOT="${PANPATH_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
+WORK="${PANPATH_WORK:-$ROOT/.work}"
+# --- end portable project root ---
+
 # WP10 #5: scalability benchmark of graph anchoring vs read count.
 set -e
-BASE=/mnt/g/DoubaoData/chats/2026-12-17/PanPath
+BASE=$ROOT
 OUT=$BASE/data/05_results/wp10_extension
-WORK=/root/wp10_scal
+WORK=$WORK/wp10_scal
 MM=/root/miniforge3/envs/panpath-graph/bin/minimap2
 WGSIM=/usr/bin/wgsim
-MMI=/root/panpath_anchor/node_rep.mmi
+MMI=$WORK/panpath_anchor/node_rep.mmi
 FASTA=$BASE/data/04_external/full_fasta/562.100000.fasta
 mkdir -p "$WORK" "$OUT"
 

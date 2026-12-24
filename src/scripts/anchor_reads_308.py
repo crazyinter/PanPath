@@ -1,7 +1,8 @@
 """把模拟/真实 reads 锚定到 308 泛基因组图，输出节点证据。
 
-MMseqs 数据库与工作目录放在 WSL 本地文件系统（/root/panpath_anchor）以避免
-drvfs 随机 IO 拖慢；映射小文件从 G 盘读取，最终证据拷回 G 盘 holdout 目录。
+MMseqs 数据库与工作目录位于 PANPATH_WORK 指向的 scratch 空间（默认仓库内
+.work；指向 WSL 原生文件系统可避免 drvfs 随机 IO 拖慢）；映射小文件从仓库
+读取，最终证据写回 holdout 目录。
 
 流程：MMseqs 核酸搜索 reads → CDS 库 → convertalis m8 → 每条 read 取最佳
 locus 命中 → 映射 family/node → 汇总节点证据。
@@ -11,6 +12,12 @@ locus 命中 → 映射 family/node → 汇总节点证据。
   python src/scripts/anchor_reads_308.py --genome GCF_051521945.1 [--leave-self]
 """
 from __future__ import annotations
+# --- portable work root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable work root ---
 
 import argparse
 import csv
@@ -25,7 +32,7 @@ import numpy as np
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 PROC = PROJECT_ROOT / "data/03_processed"
 ANCHOR = PROC / "anchor_308"
-LOCAL_ROOT = Path("/root/panpath_anchor")
+LOCAL_ROOT = (_WORK / "panpath_anchor")
 CDS_DB = LOCAL_ROOT / "mmseqs_db/cds_db"
 MMSEQS = "/root/miniforge3/envs/panpath-graph/bin/mmseqs"
 

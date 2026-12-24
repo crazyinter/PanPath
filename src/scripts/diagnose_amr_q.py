@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
 """诊断纯培养AMR节点的BASM概率与归属，定位过度过滤。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 from pathlib import Path
 import numpy as np
 
-P = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+P = _ROOT
 W6 = P / "data/05_results/wp6_mock"
 bidx = np.load(W6 / "background_node_index.npz")
 specific = bidx["bg_species"] == 0

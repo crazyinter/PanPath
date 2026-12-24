@@ -2,12 +2,18 @@
 """PanPath 双层证据框架 DLE（最终版）。
 Step1 特异性节点驱动的物种检测与线性丰度估计；
 Step2 节点分数归属：特异性节点硬归属，模糊节点以丰度后验主导、margin微调。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import json
 from pathlib import Path
 
 import numpy as np
 
-P = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+P = _ROOT
 EV = P / "data/04_external/mock_evidence"
 W6 = P / "data/05_results/wp6_mock"
 TRUTH = json.load(open(P / "data/04_external/mock_truth.json"))

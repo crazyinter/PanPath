@@ -5,6 +5,13 @@
 并在全量 BV-BRC 表型头上推理，检验高错误率长读长下的稳定性。
 金标准为已知菌株的 ESBL 携带情况（NCTC13441、INN2 为 ESBL 阳性）。
 """
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable project root ---
+
 import gzip
 import json
 import subprocess
@@ -14,19 +21,19 @@ import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
 
-BASE = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+BASE = _ROOT
 FQDIR = BASE / "data/06_external/rase/ecoli_fastq"
 OUT = BASE / "data/05_results/wp10_extension"
 MM = "/root/miniforge3/envs/panpath-graph/bin/minimap2"
-G_MMI = "/root/panpath_anchor/node_rep.mmi"
-L_MMI = "/root/panpath_anchor/mg1655.mmi"
+G_MMI = str(_WORK / "panpath_anchor/node_rep.mmi")
+L_MMI = str(_WORK / "panpath_anchor/mg1655.mmi")
 N_NODES = 22319
 
 TARGET_ABS = [
     "amoxicillin/clavulanic acid", "ampicillin", "cefoxitin", "ciprofloxacin",
     "ertapenem", "gentamicin", "meropenem", "piperacillin/tazobactam",
 ]
-mg_to_node = json.load(open("/root/panpath_anchor/linear/mg_mapping.json"))["mg_to_node"]
+mg_to_node = json.load(open(str(_WORK / "panpath_anchor/linear/mg_mapping.json")))["mg_to_node"]
 
 
 def count_reads(fq):

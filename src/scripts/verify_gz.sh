@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
-dir="/mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/06_external/rase/ecoli_fastq"
+# --- portable project root (auto-inserted) ---
+ROOT="${PANPATH_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
+# --- end portable project root ---
+
+dir="$ROOT/data/06_external/rase/ecoli_fastq"
 for f in "$dir"/*.fastq.gz; do
   if gzip -t "$f" 2>/dev/null; then
     echo "OK   $(basename "$f") $(stat -c '%s' "$f")"

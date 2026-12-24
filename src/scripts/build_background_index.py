@@ -1,14 +1,21 @@
 #!/usr/bin/env python3
 """用9个背景物种完整contig锚定节点代表，构建无采样遗漏的背景可解释节点图。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable project root ---
+
 import json
 import subprocess
 from pathlib import Path
 
 import numpy as np
 
-ROOT = Path("/root/panpath_anchor")
-MS = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/04_external/mock_species")
-OUT = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/05_results/wp6_mock")
+ROOT = (_WORK / "panpath_anchor")
+MS = (_ROOT / "data/04_external/mock_species")
+OUT = (_ROOT / "data/05_results/wp6_mock")
 MM = "/root/miniforge3/envs/panpath-graph/bin/minimap2"
 N = 22319
 

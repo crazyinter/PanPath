@@ -5,6 +5,12 @@ CDS 从 WSL 本地解压数据切（快），蛋白从 G 盘 protein.faa.gz 建�
 用法（WSL panpath-ml）：python src/scripts/prepare_features_308.py
 """
 from __future__ import annotations
+# --- portable work root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable work root ---
 
 import json
 import sys
@@ -25,13 +31,12 @@ from panpath.features.cds_io import extract_genome_cds
 from panpath.features.functional_labels import parse_fasta, write_fasta
 
 GENOME_DIR = PROJECT_ROOT / "data" / "01_raw" / "genomes"
-LOCAL_INPUT = Path("/root/panpath308/input")
+LOCAL_INPUT = (_WORK / "panpath308/input")
 PROC_DIR = PROJECT_ROOT / "data" / "03_processed"
 FEAT_DIR = PROC_DIR / "features_308"
 GRAPH_JSON = (
     PROJECT_ROOT / "graphs/gene_graph_308/ppanggolin_run/pangenomeGraph.json"
 )
-
 
 def main() -> None:
     data = torch.load(PROC_DIR / "pangenome_pyg_308.pt", weights_only=False)
@@ -94,7 +99,6 @@ def main() -> None:
     print("=== 308 特征准备完成 ===")
     print(f"kmer: {kmer_mat.shape}；结构: {struct_mat.shape}")
     print(f"非零 kmer 行: {int((kmer_mat.sum(1) > 0).sum())}/{n}")
-
 
 if __name__ == "__main__":
     main()

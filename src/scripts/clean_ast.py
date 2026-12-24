@@ -1,12 +1,18 @@
 #!/usr/bin/env python3
 """清洗 BV-BRC E. coli 实验室 AST，构建 genome x antibiotic 二分类表型矩阵。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import csv
 import json
 from collections import defaultdict
 from pathlib import Path
 
-RAW = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/04_external/bvbrc/ecoli_ast_lab.jsonl")
-OUTDIR = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/04_external/bvbrc")
+RAW = (_ROOT / "data/04_external/bvbrc/ecoli_ast_lab.jsonl")
+OUTDIR = (_ROOT / "data/04_external/bvbrc")
 
 # 仅保留干净的 R / S 二分类
 KEEP = {"Resistant": "R", "Susceptible": "S"}

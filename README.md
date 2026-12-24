@@ -54,7 +54,7 @@ pytest
 
 ## Reproducing the results
 
-All analysis scripts resolve paths against the `PANPATH_ROOT` environment variable, which defaults to the original authoring machine path. Set it to this repository root before running on another machine:
+All analysis scripts resolve the repository root without a hard-coded path. They use the `PANPATH_ROOT` environment variable when it is set; otherwise they infer the repository root from the script's own location, so the workflows run unchanged after cloning. Set the variable explicitly only when invoking the scripts from outside the repository layout:
 
 ```bash
 # Linux / macOS
@@ -62,6 +62,8 @@ export PANPATH_ROOT=/path/to/PanPath
 # Windows PowerShell
 $env:PANPATH_ROOT = "C:\path\to\PanPath"
 ```
+
+Intermediate indexes and scratch files are written under `PANPATH_WORK`, which defaults to `<root>/.work`. Point it at a native Linux filesystem (for example `export PANPATH_WORK=/root/panpath_work`) to avoid drvfs overhead on WSL; the directory is git-ignored.
 
 Key entry points and the display items they reproduce:
 

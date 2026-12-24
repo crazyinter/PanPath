@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
 """下载 6 株真实 R1，minimap2 锚定，与模拟 reads 图证据对照。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable project root ---
+
 import csv
 import subprocess
 import time
@@ -8,8 +15,8 @@ from pathlib import Path
 
 import numpy as np
 
-G = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
-ROOT = Path("/root/panpath_anchor")
+G = _ROOT
+ROOT = (_WORK / "panpath_anchor")
 REAL = ROOT / "real_reads"
 REAL.mkdir(exist_ok=True)
 MM = "/root/miniforge3/envs/panpath-graph/bin/minimap2"

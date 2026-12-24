@@ -1,7 +1,13 @@
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import re
 from pathlib import Path
 
-BASE = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath/paper")
+BASE = (_ROOT / "paper")
 main = (BASE / "PanPath_正文.md").read_text(encoding="utf-8")
 supp = (BASE / "PanPath_附件.md").read_text(encoding="utf-8")
 

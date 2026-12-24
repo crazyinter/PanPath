@@ -1,16 +1,23 @@
 #!/usr/bin/env python3
 """真实数据混合：真实群落背景 ERR10298189 + 目标株 562.100023 真实测序 reads。
 背景固定 101 万 reads，掺入不同数量目标 reads，构造真实误差+真实背景的丰度梯度。"""
+# --- portable work root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable work root ---
+
 import gzip
 import json
 from pathlib import Path
 
 import numpy as np
 
-WORK = Path("/root/real_mix")
+WORK = (_WORK / "real_mix")
 WORK.mkdir(parents=True, exist_ok=True)
-BG = Path("/root/real_stool/ERR10298189_1.fastq.gz")
-ECO = Path("/root/panpath_anchor/real_reads/562.100023.fastq.gz")
+BG = (_WORK / "real_stool/ERR10298189_1.fastq.gz")
+ECO = (_WORK / "panpath_anchor/real_reads/562.100023.fastq.gz")
 rng = np.random.default_rng(20261218)
 
 

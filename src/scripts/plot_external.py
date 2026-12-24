@@ -1,10 +1,16 @@
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-BASE = "/mnt/g/DoubaoData/chats/2026-12-17/PanPath"
+BASE = str(_ROOT)
 df = pd.read_csv(f"{BASE}/data/05_results/wp10_extension/external_validation.csv")
 
 ABBR = {

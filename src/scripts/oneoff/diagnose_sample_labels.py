@@ -1,5 +1,11 @@
 """诊断：从缓存加载 genome→node，逐基因组统计每列 ==1 节点数，定位样本级全阳性原因。"""
 from __future__ import annotations
+# --- portable work root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[3])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable work root ---
 
 import json
 import pickle
@@ -9,7 +15,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[3]
 FEAT = ROOT / "data/03_processed/features_308"
-CACHE = Path("/root/panpath_anchor/pathB_cache")
+CACHE = (_WORK / "panpath_anchor/pathB_cache")
 
 lab = np.load(FEAT / "functional_labels.npy")
 names = json.load(open(FEAT / "functional_label_names.json"))

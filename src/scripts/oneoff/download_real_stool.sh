@@ -1,7 +1,12 @@
 #!/bin/bash
+# --- portable work root (auto-inserted) ---
+ROOT="${PANPATH_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
+WORK="${PANPATH_WORK:-$ROOT/.work}"
+# --- end portable work root ---
+
 set -e
-mkdir -p /root/real_stool
-cd /root/real_stool
+mkdir -p $WORK/real_stool
+cd $WORK/real_stool
 URL="https://ftp.sra.ebi.ac.uk/vol1/fastq/DRR658/DRR658798/DRR658798_1.fastq.gz"
 curl -L --retry 5 --retry-all-errors -C - -o DRR658798_1.fastq.gz "$URL"
 ls -la DRR658798_1.fastq.gz

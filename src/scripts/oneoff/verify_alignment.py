@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
 """Verify pangenome_pyg_308 node order matches anchor_mapping node ids."""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[3])
+# --- end portable project root ---
+
 import csv
 import gzip
 from collections import defaultdict
@@ -7,7 +13,7 @@ from pathlib import Path
 
 import torch
 
-BASE = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+BASE = _ROOT
 g = torch.load(BASE / "data/03_processed/pangenome_pyg_308.pt",
                map_location="cpu", weights_only=False)
 

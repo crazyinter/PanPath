@@ -1,13 +1,19 @@
 #!/usr/bin/env python3
 """评估mock各丰度下图/线性锚定的真节点召回与假阳性（无过滤基线）。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import json
 from pathlib import Path
 
 import numpy as np
 
-EV = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/04_external/mock_evidence")
-TRUTH = json.load(open("/mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/04_external/mock_truth.json"))
-OUT = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/05_results/wp6_mock")
+EV = (_ROOT / "data/04_external/mock_evidence")
+TRUTH = json.load(open(str(_ROOT / "data/04_external/mock_truth.json")))
+OUT = (_ROOT / "data/05_results/wp6_mock")
 OUT.mkdir(parents=True, exist_ok=True)
 order = sorted(TRUTH, key=lambda t: -TRUTH[t]["ecoli_fraction"])
 

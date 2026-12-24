@@ -4,9 +4,20 @@
 # sequences and minimap2 index) is built from the 320 training genomes only.
 # All 400 isolates are then anchored to that fold's index, so test-fold genes
 # absent from the training reference produce no coordinates. Resumable.
-source /root/miniforge3/etc/profile.d/conda.sh
+CONDA_SH="${CONDA_SH:-/root/miniforge3/etc/profile.d/conda.sh}"
+# shellcheck disable=SC1090
+source "$CONDA_SH"
 conda activate panpath-graph
-ROOT=/mnt/g/DoubaoData/chats/2026-12-17/PanPath
+
+# Repository root: PANPATH_ROOT if set, otherwise two levels above this script
+# (src/scripts/run_sa_inductive_build.sh).
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+DEFAULT_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
+ROOT="${PANPATH_ROOT:-$DEFAULT_ROOT}"
+# Scratch space for per-fold minimap2 indexes and wgsim working files; kept
+# inside the repository by default and overridable via PANPATH_WORK.
+WORKROOT="${PANPATH_WORK:-$ROOT/.work}"
+
 SA=$ROOT/data/08_saureus
 FOLDROOT=$SA/inductive_folds
 SCRIPTS=$ROOT/src/scripts
@@ -86,15 +97,15 @@ PY
   NNODE=$(python -c "import json;print(len(json.load(open('$FD/anchor/family_to_node.json'))))")
   echo "fold $f nodes: $NNODE"
 
-  # 4. minimap2 index (WSL-internal location)
-  MMI=/root/sa_ind_fold$f
+  # 4. minimap2 index
+  MMI=$WORKROOT/sa_ind_fold$f
   mkdir -p "$MMI"
   if [ ! -f "$MMI/node_rep.mmi" ]; then
     minimap2 -d "$MMI/node_rep.mmi" "$FD/anchor/node_rep.fasta"
   fi
 
   # 5. anchor all 400 isolates to this fold's coordinates
-  WORK=/root/sa_ind_work$f
+  WORK=$WORKROOT/sa_ind_work$f
   mkdir -p "$WORK"
   export -f gen_evidence
   tr -d '\r' < "$SA/sa_cohort.csv" | tail -n +2 | cut -d, -f1 | tr '\n' '\0' \

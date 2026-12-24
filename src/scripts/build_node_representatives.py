@@ -1,13 +1,20 @@
 #!/usr/bin/env python3
 """为每个节点选一个代表 locus，输出 node->locus 映射与 locus 列表。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable project root ---
+
 import csv
 import gzip
 import json
 from collections import OrderedDict
 from pathlib import Path
 
-ANCHOR = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/03_processed/anchor_308")
-OUTDIR = Path("/root/panpath_anchor")
+ANCHOR = (_ROOT / "data/03_processed/anchor_308")
+OUTDIR = (_WORK / "panpath_anchor")
 
 node_to_loci = OrderedDict()
 node_partition = {}

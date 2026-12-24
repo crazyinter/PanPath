@@ -1,5 +1,11 @@
 """分析图锚定假阳性节点的 reads 支持与分区特征，判断能否用证据阈值提升 precision。"""
 from __future__ import annotations
+# --- portable work root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[3])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable work root ---
 
 import json
 import pickle
@@ -9,7 +15,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[3]
 CLEAN = ROOT / "data/03_processed/clean_labels_308"
-CACHE = Path("/root/panpath_anchor/pathB_cache")
+CACHE = (_WORK / "panpath_anchor/pathB_cache")
 
 HOLDOUTS = ["GCF_051521945.1", "GCF_055393375.1", "GCF_055661385.1",
             "GCF_059719305.1", "GCF_060345225.1", "GCF_988230075.1",

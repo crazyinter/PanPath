@@ -1,12 +1,18 @@
 #!/usr/bin/env python3
 """AST 图模型可解释性：top 系数节点的已知 AMR 家族富集与机制匹配。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import json
 from pathlib import Path
 
 import numpy as np
 from sklearn.linear_model import LogisticRegression
 
-G = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+G = _ROOT
 OUT = G / "data/05_results/wp3_ast"
 
 d = np.load(G / "data/04_external/bvbrc/ast_features.npz", allow_pickle=True)

@@ -9,6 +9,12 @@
   2) 逐元素验证 flat 特征与 graph 特征完全相等；
   3) 输出三参考坐标（线性 MG1655 / 扁平多参考 / 图）的对照。
 """
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import csv
 import json
 from pathlib import Path
@@ -18,7 +24,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score, f1_score, roc_auc_score
 from sklearn.model_selection import StratifiedGroupKFold
 
-BASE = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+BASE = _ROOT
 OUT = BASE / "data/05_results/wp13_flat"
 OUT.mkdir(parents=True, exist_ok=True)
 N_NODES = 22319

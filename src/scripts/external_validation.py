@@ -5,6 +5,12 @@
 外部集：Liverpool 762 临床株，disk diffusion S/I/R，剔除 I 后 R=1/S=0。
 Liverpool 完全不参与训练或调参，阈值固定 0.5。
 """
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import csv
 import json
 from pathlib import Path
@@ -20,7 +26,7 @@ from sklearn.metrics import (
     roc_auc_score,
 )
 
-BASE = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+BASE = _ROOT
 OUT = BASE / "data/05_results/wp10_extension"
 N_NODES = 22319
 

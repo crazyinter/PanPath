@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
-DIR=/mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/04_external/full_evidence
+# --- portable project root (auto-inserted) ---
+ROOT="${PANPATH_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)}"
+# --- end portable project root ---
+
+DIR=$ROOT/data/04_external/full_evidence
 a=$(ls "$DIR"/*.npz | wc -l)
 sleep 45
 b=$(ls "$DIR"/*.npz | wc -l)

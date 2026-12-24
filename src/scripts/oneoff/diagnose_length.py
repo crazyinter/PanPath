@@ -1,13 +1,19 @@
 #!/usr/bin/env python3
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[3])
+# --- end portable project root ---
+
 import sys
 from pathlib import Path
 from collections import Counter
-sys.path.insert(0, "/mnt/g/DoubaoData/chats/2026-12-17/PanPath/src/scripts")
+sys.path.insert(0, str(_ROOT / "src/scripts"))
 from extract_mutations import read_fasta, extract_gene, REF_LEN, SITES, MUT
 
 refprot = {g: list(read_fasta(MUT / f"{g}_protein_sequence.fasta").values())[0]
            for g in REF_LEN}
-files = sorted(Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/04_external/pilot_fasta").glob("*.fasta"))
+files = sorted((_ROOT / "data/04_external/pilot_fasta").glob("*.fasta"))
 diff = Counter(); frame_ok = Counter(); frame_bad = Counter()
 for f in files[:120]:
     genes = extract_gene(read_fasta(f), f)

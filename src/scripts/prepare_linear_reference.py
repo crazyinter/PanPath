@@ -7,6 +7,12 @@
 用法（WSL panpath-ml）：python src/scripts/prepare_linear_reference.py
 """
 from __future__ import annotations
+# --- portable work root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable work root ---
 
 import json
 import re
@@ -19,10 +25,10 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 PROC = PROJECT_ROOT / "data/03_processed"
 ANCHOR = PROC / "anchor_308"
 MG = PROJECT_ROOT / "data/01_raw/reference_MG1655"
-LOCAL = Path("/root/panpath_anchor/linear")
+LOCAL = (_WORK / "panpath_anchor/linear")
 LOCAL.mkdir(parents=True, exist_ok=True)
 MMSEQS = "/root/miniforge3/envs/panpath-graph/bin/mmseqs"
-CDS_DB = "/root/panpath_anchor/mmseqs_db/cds_db"
+CDS_DB = str(_WORK / "panpath_anchor/mmseqs_db/cds_db")
 
 locus_to_node = json.load(open(ANCHOR / "locus_to_node.json"))
 

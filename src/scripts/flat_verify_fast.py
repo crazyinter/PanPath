@@ -8,13 +8,19 @@ LR 也不使用边，故 graph presence 与 flat presence 定义相同。本脚�
    避免重复 330 次高维拟合；
 3) 输出线性 / 扁平 / 图三参考坐标对照。
 """
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import csv
 import json
 from pathlib import Path
 
 import numpy as np
 
-BASE = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+BASE = _ROOT
 OUT = BASE / "data/05_results/wp13_flat"
 OUT.mkdir(parents=True, exist_ok=True)
 N_NODES = 22319

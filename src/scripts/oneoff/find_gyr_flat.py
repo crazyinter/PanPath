@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[3])
+# --- end portable project root ---
+
 import json
 from collections import Counter
 from pathlib import Path
 
-card = json.load(open("/mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/04_external/card/card.json"))
+card = json.load(open(str(_ROOT / "data/04_external/card/card.json")))
 
 names = []
 for aro_id, entry in card.items():

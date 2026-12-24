@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
+# --- portable project root (auto-inserted) ---
+ROOT="${PANPATH_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
+# --- end portable project root ---
+
 # WP15 批量下载 Liverpool 真实 Illumina reads（aria2c 多连接，支持断点续传）。
 set -u
-BASE=/mnt/g/DoubaoData/chats/2026-12-17/PanPath
+BASE=$ROOT
 MAP=$BASE/data/06_external/liverpool/real_reads/ena_run_map.csv
 OUT=$BASE/data/06_external/liverpool/real_reads/fastq
 mkdir -p "$OUT"

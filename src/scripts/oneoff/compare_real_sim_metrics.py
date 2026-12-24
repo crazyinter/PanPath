@@ -1,11 +1,18 @@
 #!/usr/bin/env python3
 """同一株真实 vs 模拟 reads 的 minimap2 全指标对照。"""
+# --- portable work root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[3])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable work root ---
+
 import subprocess
 from pathlib import Path
 
 import numpy as np
 
-ROOT = Path("/root/panpath_anchor")
+ROOT = (_WORK / "panpath_anchor")
 MM = "/root/miniforge3/envs/panpath-graph/bin/minimap2"
 MMI = str(ROOT / "node_rep.mmi")
 gid = "562.100023"

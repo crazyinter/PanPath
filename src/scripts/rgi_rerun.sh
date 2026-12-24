@@ -1,8 +1,13 @@
 #!/usr/bin/env bash
+# --- portable project root (auto-inserted) ---
+ROOT="${PANPATH_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
+WORK="${PANPATH_WORK:-$ROOT/.work}"
+# --- end portable project root ---
+
 # 用正确的线程参数 --num_threads 对各梯度组装 contig 重跑 RGI
 set -u
-WORK=/root/assembly_compare
-OUT=/mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/05_results/wp18_assembly
+WORK=$WORK/assembly_compare
+OUT=$ROOT/data/05_results/wp18_assembly
 source /root/miniforge3/etc/profile.d/conda.sh
 conda activate assembly
 

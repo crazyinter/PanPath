@@ -3,12 +3,14 @@
 import json, subprocess, sys, time
 from pathlib import Path
 
+from _paths import ROOT
+
 BASE = "https://www.bv-brc.org/api/genome_amr/"
 FIELDS = ["genome_id", "genome_name", "antibiotic", "resistant_phenotype",
           "evidence", "testing_standard", "laboratory_typing_method",
           "measurement_value", "measurement_unit"]
 PAGE = 5000
-OUT = Path(r"G:\DoubaoData\chats\2026-12-17\PanPath\data\08_saureus\bvbrc\saureus_ast_raw.jsonl")
+OUT = ROOT / "data" / "08_saureus" / "bvbrc" / "saureus_ast_raw.jsonl"
 
 
 def fetch(offset, retries=4):

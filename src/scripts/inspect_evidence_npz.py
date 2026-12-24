@@ -1,6 +1,12 @@
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import numpy as np
 
-p = "/mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/04_external/full_evidence/562.100000.npz"
+p = str(_ROOT / "data/04_external/full_evidence/562.100000.npz")
 d = np.load(p)
 print("keys:", list(d.keys()))
 for k in d.keys():

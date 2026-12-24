@@ -1,14 +1,21 @@
 #!/usr/bin/env python3
 """为 pilot 460 株批量生成标准化 R1 reads（wgsim），工作目录在 WSL 本地。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable project root ---
+
 import csv
 import subprocess
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-DIR = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/04_external/bvbrc")
-FASTADIR = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/04_external/pilot_fasta")
-WORK = Path("/root/panpath_anchor/pilot")
+DIR = (_ROOT / "data/04_external/bvbrc")
+FASTADIR = (_ROOT / "data/04_external/pilot_fasta")
+WORK = (_WORK / "panpath_anchor/pilot")
 N_PAIRS = 300000
 WORKERS = 8
 

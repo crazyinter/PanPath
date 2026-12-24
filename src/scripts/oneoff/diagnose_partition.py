@@ -1,12 +1,19 @@
 #!/usr/bin/env python3
 """对比真实/模拟命中节点的分区构成、reads 集中度与 identity。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[3])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable project root ---
+
 import gzip
 from pathlib import Path
 
 import numpy as np
 
-G = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
-ROOT = Path("/root/panpath_anchor")
+G = _ROOT
+ROOT = (_WORK / "panpath_anchor")
 
 # node -> partition
 node_part = {}

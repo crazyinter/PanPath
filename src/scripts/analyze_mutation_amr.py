@@ -1,13 +1,20 @@
 #!/usr/bin/env python3
 """WP5: gyrA/parC/parE 点突变与环丙沙星表型的关联及预测力。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable project root ---
+
 import csv
 from pathlib import Path
 import numpy as np
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score, average_precision_score, confusion_matrix
 
-G = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
-MUTCSV = Path("/root/panpath_anchor/mutation/pilot_mutations.csv")
+G = _ROOT
+MUTCSV = (_WORK / "panpath_anchor/mutation/pilot_mutations.csv")
 
 WILD = {"gyrA_83": "S", "gyrA_87": "D", "parC_80": "S",
         "parC_84": "E", "parE_476": "D"}
@@ -66,6 +73,6 @@ for fold in range(5):
 print(f"\nmutation logreg random5fold: AUROC={np.mean(aucs):.3f} AUPRC={np.mean(aps):.3f}")
 
 # 保存突变特征供融合
-np.savez("/root/panpath_anchor/mutation/pilot_mut_features.npz",
+np.savez(str(_WORK / "panpath_anchor/mutation/pilot_mut_features.npz"),
          gids=np.array(gids), X=X, y=y, cols=np.array(MUTCOLS))
 print("\nsaved mutation features")

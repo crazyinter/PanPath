@@ -3,6 +3,13 @@
 
 复刻 anchor_full.py 的特征管线，保证外部样本与 BV-BRC 训练样本同分布。
 """
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable project root ---
+
 import json
 import shutil
 import subprocess
@@ -12,19 +19,19 @@ from pathlib import Path
 
 import numpy as np
 
-BASE = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+BASE = _ROOT
 FNADIR = BASE / "data/06_external/liverpool/genomes"
 EVID = BASE / "data/06_external/liverpool/evidence"
-WORK = Path("/root/liverpool_work")
+WORK = (_WORK / "liverpool_work")
 WGSIM = "/usr/bin/wgsim"
 MM = "/root/miniforge3/envs/panpath-graph/bin/minimap2"
-G_MMI = "/root/panpath_anchor/node_rep.mmi"
-L_MMI = "/root/panpath_anchor/mg1655.mmi"
+G_MMI = str(_WORK / "panpath_anchor/node_rep.mmi")
+L_MMI = str(_WORK / "panpath_anchor/mg1655.mmi")
 N_NODES = 22319
 N_PAIRS = 300000
 WORKERS = 22
 
-mg_to_node = json.load(open("/root/panpath_anchor/linear/mg_mapping.json"))["mg_to_node"]
+mg_to_node = json.load(open(str(_WORK / "panpath_anchor/linear/mg_mapping.json")))["mg_to_node"]
 
 EVID.mkdir(parents=True, exist_ok=True)
 WORK.mkdir(parents=True, exist_ok=True)

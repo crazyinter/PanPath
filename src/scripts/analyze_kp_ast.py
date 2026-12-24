@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
 """分析已拉取的肺炎克雷伯菌 AST：覆盖菌株数、抗生素数与标签分布。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import collections
 import json
 
-PATH = "/mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/07_kpneumoniae/kp_ast_raw.jsonl"
+PATH = str(_ROOT / "data/07_kpneumoniae/kp_ast_raw.jsonl")
 
 gids = set()
 ab_counter = collections.Counter()

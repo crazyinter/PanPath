@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
 """WP9 实验3：加密丰度梯度下检测限与表型正确率拐点的精细标定。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable project root ---
+
 import csv
 import json
 import subprocess
@@ -8,12 +15,12 @@ from pathlib import Path
 import numpy as np
 from sklearn.linear_model import LogisticRegression
 
-G = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+G = _ROOT
 MS = G/"data/04_external/mock_species"
 OUT = G/"data/05_results/wp9_robust"
-WORK = Path("/root/wp9_det")
+WORK = (_WORK / "wp9_det")
 WORK.mkdir(parents=True, exist_ok=True)
-ROOT = Path("/root/panpath_anchor")
+ROOT = (_WORK / "panpath_anchor")
 WGSIM, MM = "/usr/bin/wgsim", "/root/miniforge3/envs/panpath-graph/bin/minimap2"
 ECOLI_FA = G/"data/04_external/full_fasta/562.100023.fasta"
 N_TOTAL, N_NODES, T = 1_000_000, 22319, 16

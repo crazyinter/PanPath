@@ -83,3 +83,6 @@ results/*
 # 临时与备份文件
 *.bak
 *.tmp
+
+# Portable scratch space (PANPATH_WORK); never commit
+.work/

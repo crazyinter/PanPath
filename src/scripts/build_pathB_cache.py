@@ -1,10 +1,16 @@
 """一次性缓存：anchor_mapping 解析为 WSL 本地 pickle，供路径 B 快速加载。
 
-输出 /root/panpath_anchor/pathB_cache/
+输出至 PANPATH_WORK 下 panpath_anchor/pathB_cache/
   genome_nodes.pkl  {genome: sorted[node,...]}
   locus_genome.pkl  {locus: genome}
 """
 from __future__ import annotations
+# --- portable work root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable work root ---
 
 import csv
 import gzip
@@ -13,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 ANCHOR = ROOT / "data/03_processed/anchor_308"
-OUT = Path("/root/panpath_anchor/pathB_cache")
+OUT = (_WORK / "panpath_anchor/pathB_cache")
 OUT.mkdir(parents=True, exist_ok=True)
 
 genome_nodes: dict[str, set] = {}

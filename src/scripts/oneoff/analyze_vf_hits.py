@@ -1,5 +1,11 @@
 """分析 VF 命中：identity/coverage 分布、类别构成、按具体毒力因子的基因组频率分层。"""
 from __future__ import annotations
+# --- portable work root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[3])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable work root ---
 
 import pickle
 from collections import defaultdict
@@ -11,7 +17,7 @@ import torch
 ROOT = Path(__file__).resolve().parents[3]
 M8 = ROOT / "data/03_processed/functional_label_m8_308/vfdb_hits.m8"
 VFINFO = ROOT / "data/04_external/VF_info_file"
-CACHE = Path("/root/panpath_anchor/pathB_cache")
+CACHE = (_WORK / "panpath_anchor/pathB_cache")
 
 # VFid -> (name, category)
 vf_meta = {}

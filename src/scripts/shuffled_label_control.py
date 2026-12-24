@@ -6,6 +6,12 @@
 重复 3 次。预期 shuffled AUROC 接近 0.5、AUPRC 接近阳性率。特征用 CSR，
 LR 用 liblinear。
 """
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import csv
 from pathlib import Path
 
@@ -15,7 +21,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score, roc_auc_score
 from sklearn.model_selection import StratifiedGroupKFold
 
-BASE = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+BASE = _ROOT
 OUT = BASE / "data/05_results/wp17_controls"
 OUT.mkdir(parents=True, exist_ok=True)
 N_NODES = 22319

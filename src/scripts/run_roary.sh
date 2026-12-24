@@ -1,7 +1,10 @@
 #!/bin/bash
+# --- portable project root (auto-inserted) ---
+ROOT="${PANPATH_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
+# --- end portable project root ---
+
 source /root/miniforge3/etc/profile.d/conda.sh
 conda activate roary
-ROOT=/mnt/g/DoubaoData/chats/2026-12-17/PanPath
 OUT=$ROOT/data/05_results/wp12_baseline/roary_out
 mkdir -p "$OUT"
 cd "$ROOT"

@@ -4,6 +4,13 @@
 扫描已完整下载（无 .aria2 残留）的 isolate，把 R1+R2 一起锚定，
 聚合节点 reads 数与一致性，存真实证据 npz。
 """
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable project root ---
+
 import json
 import subprocess
 import time
@@ -11,16 +18,16 @@ from pathlib import Path
 
 import numpy as np
 
-BASE = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+BASE = _ROOT
 FASTQ = BASE / "data/06_external/liverpool/real_reads/fastq"
 OUT = BASE / "data/06_external/liverpool/real_evidence"
 OUT.mkdir(parents=True, exist_ok=True)
 MM = "/root/miniforge3/envs/panpath-graph/bin/minimap2"
-G_MMI = "/root/panpath_anchor/node_rep.mmi"
-L_MMI = "/root/panpath_anchor/mg1655.mmi"
+G_MMI = str(_WORK / "panpath_anchor/node_rep.mmi")
+L_MMI = str(_WORK / "panpath_anchor/mg1655.mmi")
 N_NODES = 22319
 
-mg_to_node = json.load(open("/root/panpath_anchor/linear/mg_mapping.json"))["mg_to_node"]
+mg_to_node = json.load(open(str(_WORK / "panpath_anchor/linear/mg_mapping.json")))["mg_to_node"]
 
 
 def parse_paf(stdout, linear=False):

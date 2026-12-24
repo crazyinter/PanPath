@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
 """诊断目标株庆大耐药节点的锚定与归属。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import json
 from pathlib import Path
 import numpy as np
 
-P = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+P = _ROOT
 CL = P / "data/03_processed/clean_labels_308"
 families = json.load(open(CL / "acquired_amr_families.json"))
 node_lab = np.load(CL / "acquired_amr_node_labels.npy")

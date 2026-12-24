@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
 """分析高深度额外节点 vs 共有节点的证据特征，寻找干净的证据归一化门槛。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 from pathlib import Path
 import numpy as np
 
-P = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+P = _ROOT
 prev = np.load(P / "data/03_processed/anchor_308/node_prevalence.npz")
 mock = np.load(P / "data/04_external/mock_evidence/ecoli_1.npz")
 real = np.load(P / "data/04_external/full_evidence/562.100023.npz")

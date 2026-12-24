@@ -1,6 +1,6 @@
 # PanPath R7 修改说明：参考文献核对、去防御性写作、代码与数据公开归档
 
-本轮完成投稿前五项收尾工作：①联网核对参考文献与编号交叉引用；②清除正文与附件的防御性写作，非核心声明并入《补充声明.txt》；③建立真实 GitHub 仓库并公开；④用 Seedream 5.5 重绘英文图摘要与整体框图；⑤建立真实 Zenodo 存档并取得可解析 DOI。以下逐条说明实施内容、定量结果与位置。
+本轮完成投稿前收尾工作：①联网核对参考文献与编号交叉引用；②清除正文与附件的防御性写作，非核心声明并入《补充声明.txt》；③建立真实 GitHub 仓库并公开；④用 Seedream 5.5 重绘英文图摘要与整体框图；⑤建立真实 Zenodo 存档并取得可解析 DOI。在此基础上，又完成投稿前六项硬问题修订（见第七部分）：摘要压至 150 词、修正 S33–S35 口径、清理发布包、修复全部硬编码路径、独立 Source Data 包、科学表述范围限定。以下逐条说明实施内容、定量结果与位置。
 
 ## 一、参考文献与编号交叉引用核对
 
@@ -44,3 +44,36 @@
 1. 在 Zenodo 记录页 Edit 补全元数据：作者真实姓名与单位、规范英文标题、描述、关键词与学科（当前作者显示为账号名 crazyinter）。
 2. 替换正文 Author A.B./C.D. 署名占位符，确定作者列表与排序。
 3. 后续若发布新版本，按 GitHub release 触发 Zenodo 自动归档，DOI 保持不变、版本号递增。
+
+## 七、投稿前六项硬问题修订
+
+### 1. 摘要压缩至 Nature Communications 上限
+
+- 原英文摘要约 337 词，超出 NC checklist 的 150 词硬上限。经多轮精简定稿为 **150 词**（逐词计数），中文摘要同步。
+- 保留全部核心信息：参考坐标系限定学习范围；9,412 株大肠杆菌、33 个耐药任务、ST 分组交叉验证；物种级坐标把平均精度 0.575→0.791；25 点缩放显示 shell 贡献约 95%、cloud 很小、三分之一到一半节点饱和；facility-location 的 40/308 基因组保留 99.8% 性能；金葡逐折归纳复现 shell 主导；以范围限定句收束。
+
+### 2. 表 S33–S35 两处口径修正
+
+- 回读 `data/08_saureus/sa_mlst.tsv` 统计确认：金葡 400 株中 **370 株有分型、30 株未分型（"-"），共 81 个不同已知 ST，谱系组为 81+30=111**。原中英文正文误写 "82 known sequence types" 已全部改为 **81**。
+- 图 5c 回读两个肺炎克雷伯菌结果 JSON，确认 KP 只有 full/persistent 两档、无纯 shell（P+S）值，无法用数据统一口径。改在图上明确标注：`plot_s1_s5_s6.py` 面板标题改为 "Accessory gain over persistent baseline"，KP 柱加斜纹、数值星号（+0.213*）与脚注；中英文 Figure 5 图注同步说明两口径差异。
+
+### 3. 发布包旧稿与占位符清理
+
+- 16 个历史文件（旧正文 4、英文回复 4、中文回复 4、修改说明 3、消融表 1）用 `git mv` 移入新建 **`paper/history/`**，目录内建 README 说明其为历史归档、含历史占位符，不删除。
+- 根 README Citation 段更新为真实 GitHub 与 Zenodo 链接。全包确认 `<org>`、`<zenodo-doi>` 仅存在于 history 目录。正文 Author contributions 的 A.B./C.D. 占位保留，待真实姓名提供后替换，不编造。
+
+### 4. 硬编码路径全面修复，统一支持 PANPATH_ROOT
+
+- 新建共享 helper `src/scripts/_paths.py`：`project_root()` 优先读取 `PANPATH_ROOT` 环境变量，否则按脚本位置上溯推断仓库根，零硬编码。
+- 分三层清除全部写死路径：① 21 个 `G:\` 反斜杠文件手动改可移植写法；② 196 个含 `/mnt/g`（WSL 正斜杠）文件（143 py + 53 sh）经迁移脚本注入 `_ROOT`/`ROOT` 块并替换字面量；③ 非 conda 的 `/root` scratch 路径重定向到 `_WORK`/`WORK`（环境变量 `PANPATH_WORK`，默认 `<root>/.work`，已 git-ignore），conda 工具路径 `/root/miniforge3` 保留不动。
+- 最终验证：非 conda `/root`、`/mnt/g`、`G:\` 三类硬编码残留均为 **0**；**272 个 Python 全通过 py_compile、89 个 shell 全通过 `bash -n` 且全部为 LF 行尾**；位置推断与环境变量覆盖两种方式均正确解析。新增 `.gitattributes` 固化 `*.sh eol=lf` 等行尾规则。README 重写复现段，文档化 PANPATH_ROOT 与 PANPATH_WORK。
+
+### 5. 独立 Source Data 压缩包
+
+- 新建 **PanPath_SourceData_R7.zip**（2.82 MB，57 个条目），按 Figure 1–7、Table 1–6、Table S28–S35 共 21 个目录组织，每个目录含 `CONTENTS.txt` 标注每个文件对应的面板或列；顶层 README 含版本号 v0.4.0、完整图表映射表、文件格式说明、两处口径提示与复现指引。
+
+### 6. 科学表述范围限定与保证区分
+
+- **1−1/e 与预测收益分开**：英文 Results 与 Methods、中文对应两处均明确"贪心次序针对节点覆盖目标带有 1−1/e 近似保证，该保证不延伸到预测性能；AUPRC 收益由经验评估确立"。
+- **拓扑结论加范围限定**：英文引言加 "in the models tested here"，中文同步加"在所检验的模型中"；Discussion 本就含完整限定（固定滤波、presence-based 设计；可学习图架构属另一问题）。
+- 新建 **`paper/cover_letter.md`** 投稿信草稿，写入上述两处区分表述与真实 GitHub/Zenodo 链接；作者姓名、单位、日期、标题用方括号占位待填，不编造。

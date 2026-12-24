@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
 """把 pilot R1 reads 锚定到 308 图，输出节点证据。受控并行、断点续跑。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable project root ---
+
 import csv
 import json
 import subprocess
@@ -10,10 +17,10 @@ from pathlib import Path
 
 import numpy as np
 
-PROJECT = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+PROJECT = _ROOT
 ANCHOR = PROJECT / "data/03_processed/anchor_308"
-PILOT_WORK = Path("/root/panpath_anchor/pilot")
-CDS_DB = Path("/root/panpath_anchor/mmseqs_db/cds_db")
+PILOT_WORK = _WORK / "panpath_anchor" / "pilot"
+CDS_DB = _WORK / "panpath_anchor" / "mmseqs_db" / "cds_db"
 MMSEQS = "/root/miniforge3/envs/panpath-graph/bin/mmseqs"
 SEQKIT = "/root/miniforge3/envs/panpath-graph/bin/seqkit"
 THREADS = "8"

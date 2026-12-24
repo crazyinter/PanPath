@@ -1,13 +1,17 @@
 import json
+import os
+from pathlib import Path
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-base = r"G:\DoubaoData\chats\2026-12-17\PanPath"
-with open(f"{base}\\data\\04_external\\bvbrc\\selected_antibiotics.json") as f:
+# Resolve the repository root: PANPATH_ROOT if set, otherwise three levels up
+# from data/05_results/figures.
+base = Path(os.environ.get("PANPATH_ROOT") or Path(__file__).resolve().parents[3])
+with open(base / "data" / "04_external" / "bvbrc" / "selected_antibiotics.json") as f:
     cols = json.load(f)
-with open(f"{base}\\data\\05_results\\wp16_stats\\fixed_threshold_confusion.json") as f:
+with open(base / "data" / "05_results" / "wp16_stats" / "fixed_threshold_confusion.json") as f:
     cm = json.load(f)
 
 rows = [(c, cm[c]["sensitivity"], cm[c]["specificity"], cm[c]["balanced_accuracy"]) for c in cols]

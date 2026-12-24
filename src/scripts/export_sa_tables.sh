@@ -1,7 +1,10 @@
 #!/bin/bash
+# --- portable project root (auto-inserted) ---
+ROOT="${PANPATH_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
+# --- end portable project root ---
+
 source /root/miniforge3/etc/profile.d/conda.sh
 conda activate panpath-graph
-ROOT=/mnt/g/DoubaoData/chats/2026-12-17/PanPath
 H5=$ROOT/data/08_saureus/ppanggolin_out/pangenome.h5
 OUT=$ROOT/data/08_saureus/ppanggolin_out
 ppanggolin write_genomes -p "$H5" -o "$OUT" --table -c 4 -f

@@ -1,13 +1,19 @@
 #!/usr/bin/env python3
 """并行下载 pilot 队列的 contig fasta（BV-BRC genome_sequence）。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import csv
 import subprocess
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-DIR = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/04_external/bvbrc")
-OUTDIR = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/04_external/pilot_fasta")
+DIR = (_ROOT / "data/04_external/bvbrc")
+OUTDIR = (_ROOT / "data/04_external/pilot_fasta")
 WORKERS = 6
 URL_TMPL = ("https://www.bv-brc.org/api/genome_sequence/?eq(genome_id,{gid})"
             "&limit(10000)")

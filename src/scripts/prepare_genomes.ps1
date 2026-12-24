@@ -1,8 +1,12 @@
 # T1.2 基因组解压与质控脚本
 # 功能：解压 data/01_raw/genomes 下全部 gz，用 seqkit 统计并生成质控表
 param(
-  [string]$Root = "G:\DoubaoData\chats\2026-12-17\PanPath"
+  [string]$Root
 )
+if (-not $Root) {
+  if ($env:PANPATH_ROOT) { $Root = $env:PANPATH_ROOT }
+  else { $Root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path }
+}
 $raw = Join-Path $Root "data\01_raw\genomes"
 $interim = Join-Path $Root "data\02_interim"
 $qc = @()

@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
 """WP5.2: 机制优先的低维/门控融合，避免高维 presence 淹没突变信号。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable project root ---
+
 import csv
 from pathlib import Path
 import numpy as np
@@ -7,11 +14,11 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import GroupKFold
 from sklearn.metrics import roc_auc_score, average_precision_score
 
-G = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
-PILOT = Path("/root/panpath_anchor/pilot")
+G = _ROOT
+PILOT = (_WORK / "panpath_anchor/pilot")
 RES = G / "data/05_results/wp5_mutation"
 
-mf = np.load("/root/panpath_anchor/mutation/pilot_mut_features.npz",
+mf = np.load(str(_WORK / "panpath_anchor/mutation/pilot_mut_features.npz"),
              allow_pickle=True)
 gids = list(mf["gids"]); Xmut = mf["X"]; y = mf["y"]
 n, nnodes = len(gids), 22319

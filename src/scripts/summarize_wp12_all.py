@@ -3,13 +3,19 @@
 输出 wp12_unified_summary.json，作为论文正文/附件三链路对比表的数据源。
 所有数值来自本地统一数据/划分/指标下的实测，文献数值不在此文件（单独标注）。
 """
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import csv
 import json
 from pathlib import Path
 
 import numpy as np
 
-BASE = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+BASE = _ROOT
 WP = BASE / "data/05_results/wp12_baseline"
 out = WP / "wp12_unified_summary.json"
 

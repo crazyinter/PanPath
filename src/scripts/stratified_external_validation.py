@@ -8,6 +8,12 @@
 - non_ecoli：其他肠杆菌目物种。
 对 8 个 disk 抗生素、图/线性两视图分别报告 n、R 数与性能。
 """
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import csv
 import json
 from collections import defaultdict
@@ -23,7 +29,7 @@ from sklearn.metrics import (
     roc_auc_score,
 )
 
-BASE = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+BASE = _ROOT
 OUT = BASE / "data/05_results/wp14_st"
 N_NODES = 22319
 TARGET_ABS = [

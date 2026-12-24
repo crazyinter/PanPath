@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
 """WP3.5 可视化：分组CV性能、覆盖优势、可解释性富集。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import csv
 from pathlib import Path
 
@@ -8,7 +14,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-G = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+G = _ROOT
 FIG = G / "data/05_results/figures"
 FIG.mkdir(parents=True, exist_ok=True)
 C_G, C_L = "#2c7fb8", "#bdbdbd"

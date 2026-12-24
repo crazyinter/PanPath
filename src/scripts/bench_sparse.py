@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
 """稀疏 LR 单次 fit 速度基准。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import csv
 import time
 from pathlib import Path
@@ -8,7 +14,7 @@ import numpy as np
 from scipy.sparse import csr_matrix
 from sklearn.linear_model import LogisticRegression
 
-BASE = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+BASE = _ROOT
 with open(BASE / "data/04_external/bvbrc/full_cohort.csv") as fh:
     gids = [r["genome_id"] for r in csv.DictReader(fh)]
 N_NODES = 22319

@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
 """批量用 minimap2 把 pilot reads 锚定到节点代表序列，输出节点证据。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable project root ---
+
 import csv
 import json
 import subprocess
@@ -9,13 +16,13 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path("/root/panpath_anchor")
+ROOT = (_WORK / "panpath_anchor")
 MMI = ROOT / "node_rep.mmi"
 MM = "/root/miniforge3/envs/panpath-graph/bin/minimap2"
 N_NODES = 22319
 WORKERS = 8
 
-with open("/mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/04_external/bvbrc/pilot_cohort.csv") as fh:
+with open(str(_ROOT / "data/04_external/bvbrc/pilot_cohort.csv")) as fh:
     gids = [row["genome_id"] for row in csv.DictReader(fh)]
 
 

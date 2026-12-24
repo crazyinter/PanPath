@@ -1,7 +1,7 @@
 import json
 import os
 
-base = r"G:\DoubaoData\chats\2026-12-17\PanPath"
+from _paths import ROOT as base
 with open(os.path.join(base, "data", "05_results", "wp16_stats",
                        "fixed_threshold_confusion.json")) as f:
     cm = json.load(f)

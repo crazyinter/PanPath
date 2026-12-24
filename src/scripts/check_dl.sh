@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
-DIR="/mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/06_external/liverpool"
+# --- portable project root (auto-inserted) ---
+ROOT="${PANPATH_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
+# --- end portable project root ---
+
+DIR="$ROOT/data/06_external/liverpool"
 F="$DIR/genomes.zip"
 TOTAL=1198522368
 

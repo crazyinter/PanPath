@@ -4,13 +4,19 @@
 对同时具备真实 evidence 与 contig(wgsim) evidence 的 isolate，
 比较图/线性节点覆盖、reads 命中、平均一致性与节点集合重合。
 """
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import csv
 import json
 from pathlib import Path
 
 import numpy as np
 
-BASE = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+BASE = _ROOT
 REAL = BASE / "data/06_external/liverpool/real_evidence"
 WGSM = BASE / "data/06_external/liverpool/evidence"
 OUT = BASE / "data/05_results/wp15_real_reads"

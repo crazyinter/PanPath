@@ -1,12 +1,18 @@
 #!/usr/bin/env python3
 """构建 pilot 外部 AST 队列：6 个核心抗生素，R/S 均衡，确保可下载。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import csv
 import json
 import random
 from collections import defaultdict
 from pathlib import Path
 
-DIR = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/04_external/bvbrc")
+DIR = (_ROOT / "data/04_external/bvbrc")
 SEED = 20261218
 PER_CLASS = 40
 ANTIBIOTICS = [

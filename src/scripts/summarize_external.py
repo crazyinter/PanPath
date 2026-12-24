@@ -1,8 +1,14 @@
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import json
 
 import numpy as np
 
-ROOT = "/mnt/g/DoubaoData/chats/2026-12-17/PanPath"
+ROOT = str(_ROOT)
 
 with open(f"{ROOT}/data/05_results/wp10_extension/external_validation.json") as fh:
     disk = json.load(fh)

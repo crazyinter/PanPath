@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
 """用 Range 分页拉取 E. coli 实验室 AST 记录(evidence=Laboratory Method)，写 JSONL。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import json
 import subprocess
 import sys
@@ -15,7 +21,7 @@ FIELDS = [
 ]
 PAGE = 5000
 TOTAL = 266659
-OUT = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/04_external/bvbrc/ecoli_ast_lab.jsonl")
+OUT = (_ROOT / "data/04_external/bvbrc/ecoli_ast_lab.jsonl")
 
 
 def fetch(start, retries=5):

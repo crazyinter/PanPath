@@ -5,6 +5,12 @@ then evaluate on Liverpool isolates whose agar-dilution MICs were converted to
 R/S with EUCAST v15.0 breakpoints. Liverpool never participates in training;
 the decision threshold is fixed at 0.5.
 """
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import csv
 import json
 from pathlib import Path
@@ -20,7 +26,7 @@ from sklearn.metrics import (
     roc_auc_score,
 )
 
-BASE = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+BASE = _ROOT
 OUT = BASE / "data/05_results/wp10_extension"
 N_NODES = 22319
 

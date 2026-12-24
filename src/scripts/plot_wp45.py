@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
 """WP4/WP5 全量可视化：33抗生素图vs线性、机制优先融合优势。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import csv
 from pathlib import Path
 import matplotlib
@@ -7,7 +13,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-G = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+G = _ROOT
 FIG = G / "data/05_results/figures"
 C_G, C_L, C_M, C_F = "#2c7fb8", "#bdbdbd", "#d95f0e", "#238b45"
 

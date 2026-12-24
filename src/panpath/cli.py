@@ -10,6 +10,12 @@
   python -m panpath.cli infer --evidence evidence.tsv --out phenotype.json
 """
 from __future__ import annotations
+# --- portable work root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable work root ---
 
 import argparse
 import json
@@ -21,12 +27,11 @@ import numpy as np
 from panpath.wp3_clinical.pipeline import anchor_reads, aggregate_phenotype
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_DB = Path("/root/panpath_anchor/mmseqs_db/cds_db")
+DEFAULT_DB = (_WORK / "panpath_anchor/mmseqs_db/cds_db")
 DEFAULT_MMSEQS = "/root/miniforge3/envs/panpath-graph/bin/mmseqs"
 ANCHOR = ROOT / "data/03_processed/anchor_308"
 CLEAN = ROOT / "data/03_processed/clean_labels_308"
-CACHE = Path("/root/panpath_anchor/pathB_cache")
-
+CACHE = (_WORK / "panpath_anchor/pathB_cache")
 
 def cmd_anchor(args) -> None:
     locus_to_node = json.load(open(ANCHOR / "locus_to_node.json"))
@@ -41,7 +46,6 @@ def cmd_anchor(args) -> None:
         for n, r in sorted(node_reads.items()):
             fh.write(f"{n}\t{r}\n")
     print(f"锚定节点 {len(node_reads)}，证据写入 {args.out}")
-
 
 def cmd_infer(args) -> None:
     node_reads = {}
@@ -60,7 +64,6 @@ def cmd_infer(args) -> None:
     print(f"阳性表型 {len(pos)} 个，写入 {args.out}")
     for k in pos:
         print(f"  {k}")
-
 
 def main() -> None:
     parser = argparse.ArgumentParser(prog="panpath")
@@ -85,7 +88,6 @@ def main() -> None:
 
     args = parser.parse_args()
     args.func(args)
-
 
 if __name__ == "__main__":
     main()

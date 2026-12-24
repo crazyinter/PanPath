@@ -27,8 +27,7 @@ from sklearn.metrics import average_precision_score
 import warnings
 warnings.filterwarnings("ignore")
 
-BASE = Path(os.environ.get("PANPATH_ROOT",
-                          r"G:\DoubaoData\chats\2026-12-17\PanPath"))
+from _paths import ROOT as BASE
 SA = BASE / "data" / "08_saureus"
 FOLD_ROOT = SA / "inductive_folds"
 OUT = BASE / "data" / "05_results" / "wp24b_inductive"

@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
 """把 BV-BRC genome_sequence 返回的 JSON 数组转成标准 FASTA。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import json
 from pathlib import Path
 
-MS = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/04_external/mock_species")
+MS = (_ROOT / "data/04_external/mock_species")
 WIDTH = 70
 
 for jf in MS.glob("*.fasta"):

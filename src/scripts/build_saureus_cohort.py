@@ -11,7 +11,7 @@ import random
 from collections import defaultdict
 from pathlib import Path
 
-BASE = Path(r"G:\DoubaoData\chats\2026-12-17\PanPath")
+from _paths import ROOT as BASE
 OUT = BASE / "data/08_saureus"
 RAW = OUT / "bvbrc/saureus_ast_raw.jsonl"
 

@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
 """对7个混合mock样本分别做图/线性锚定，输出节点证据npz。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable project root ---
+
 import json
 import subprocess
 import time
@@ -7,9 +14,9 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path("/root/panpath_anchor")
-WORK = Path("/root/mock_work")
-OUT = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/04_external/mock_evidence")
+ROOT = (_WORK / "panpath_anchor")
+WORK = (_WORK / "mock_work")
+OUT = (_ROOT / "data/04_external/mock_evidence")
 OUT.mkdir(parents=True, exist_ok=True)
 MM = "/root/miniforge3/envs/panpath-graph/bin/minimap2"
 N_NODES = 22319

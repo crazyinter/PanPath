@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
 """对真实宏基因组 R1 做图/线性双锚定，输出节点证据 npz（与 mock 同参数）。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable project root ---
+
 import json
 import subprocess
 import time
@@ -7,9 +14,9 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path("/root/panpath_anchor")
-WORK = Path("/root/real_stool")
-OUT = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/04_external/real_evidence")
+ROOT = (_WORK / "panpath_anchor")
+WORK = (_WORK / "real_stool")
+OUT = (_ROOT / "data/04_external/real_evidence")
 OUT.mkdir(parents=True, exist_ok=True)
 MM = "/root/miniforge3/envs/panpath-graph/bin/minimap2"
 N_NODES = 22319

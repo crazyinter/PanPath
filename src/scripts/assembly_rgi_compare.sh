@@ -1,13 +1,18 @@
 #!/usr/bin/env bash
+# --- portable project root (auto-inserted) ---
+ROOT="${PANPATH_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
+WORK="${PANPATH_WORK:-$ROOT/.work}"
+# --- end portable project root ---
+
 # WP18 组装-注释-RGI 路线 vs PanPath 直接锚定，按 mock 丰度梯度，记录时间/内存。
 set -u
-BASE=/mnt/g/DoubaoData/chats/2026-12-17/PanPath
-READS_DIR=/root/mock_work
-WORK=/root/assembly_compare
+BASE=$ROOT
+READS_DIR=$WORK/mock_work
+WORK=$WORK/assembly_compare
 OUT=$BASE/data/05_results/wp18_assembly
 mkdir -p "$WORK" "$OUT"
 MM=/root/miniforge3/envs/panpath-graph/bin/minimap2
-G_MMI=/root/panpath_anchor/node_rep.mmi
+G_MMI=$WORK/panpath_anchor/node_rep.mmi
 GRADIENTS="1 0.5 0.1 0.05 0.01 0.001"
 
 source /root/miniforge3/etc/profile.d/conda.sh

@@ -5,6 +5,7 @@ uses the strict per-fold inductive S6b results. DejaVu Sans, muted palette,
 white background, top/right spines removed, 200 dpi.
 """
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -12,7 +13,9 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-BASE = Path(r"G:\DoubaoData\chats\2026-12-17\PanPath")
+# Resolve the repository root: PANPATH_ROOT if set, otherwise three levels up
+# from data/05_results/figures.
+BASE = Path(os.environ.get("PANPATH_ROOT") or Path(__file__).resolve().parents[3])
 FIG = BASE / "data" / "05_results" / "figures"
 
 C_P, C_S, C_C = "#264653", "#2A9D8F", "#E9C46A"

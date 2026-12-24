@@ -1,9 +1,16 @@
 #!/usr/bin/env python3
 """解析组装对比各 .time，输出 runtime、MaxRSS、组装路线总时间与加速比。"""
+# --- portable work root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+_WORK = _Path(_os.environ.get("PANPATH_WORK") or (_ROOT / ".work"))
+# --- end portable work root ---
+
 import re
 from pathlib import Path
 
-WORK = Path("/root/assembly_compare")
+WORK = (_WORK / "assembly_compare")
 GRADS = ["1", "0.5", "0.1", "0.05", "0.01", "0.001"]
 
 

@@ -19,7 +19,7 @@ from sklearn.metrics import average_precision_score
 import warnings
 warnings.filterwarnings("ignore")
 
-BASE = Path(r"G:\DoubaoData\chats\2026-12-17\PanPath")
+from _paths import ROOT as BASE
 SA = BASE / "data" / "08_saureus"
 OUT = BASE / "data" / "05_results" / "wp24_saureus"
 NNODE = 7933

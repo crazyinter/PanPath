@@ -1,12 +1,18 @@
 #!/usr/bin/env python3
 """验证共享节点上 identity margin 对 TP/FP 的区分能力。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 from pathlib import Path
 import json
 import numpy as np
 
-EV = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/04_external/mock_evidence")
-W6 = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/05_results/wp6_mock")
-TRUTH = json.load(open("/mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/04_external/mock_truth.json"))
+EV = (_ROOT / "data/04_external/mock_evidence")
+W6 = (_ROOT / "data/05_results/wp6_mock")
+TRUTH = json.load(open(str(_ROOT / "data/04_external/mock_truth.json")))
 bidx = np.load(W6 / "background_node_index.npz")
 shared = set(np.where(bidx["bg_species"] > 0)[0])
 bg_ident = bidx["bg_ident"]

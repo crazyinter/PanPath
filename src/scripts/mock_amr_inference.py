@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
 """双层临床决策：Layer A 群落耐药表型预测，Layer B f_est决定能否归因于大肠杆菌。"""
+# --- portable project root (auto-inserted) ---
+import os as _os
+from pathlib import Path as _Path
+_ROOT = _Path(_os.environ.get('PANPATH_ROOT') or _Path(__file__).resolve().parents[2])
+# --- end portable project root ---
+
 import csv
 import json
 from pathlib import Path
@@ -7,7 +13,7 @@ from pathlib import Path
 import numpy as np
 from sklearn.linear_model import LogisticRegression
 
-P = Path("/mnt/g/DoubaoData/chats/2026-12-17/PanPath")
+P = _ROOT
 W6 = P / "data/05_results/wp6_mock"
 N = 22319
 ABS = ["ciprofloxacin", "ceftazidime", "gentamicin", "ampicillin",

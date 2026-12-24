@@ -1,9 +1,13 @@
 #!/bin/bash
+# --- portable project root (auto-inserted) ---
+ROOT="${PANPATH_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
+WORK="${PANPATH_WORK:-$ROOT/.work}"
+# --- end portable project root ---
+
 source /root/miniforge3/etc/profile.d/conda.sh
 conda activate panpath-graph
-ROOT=/mnt/g/DoubaoData/chats/2026-12-17/PanPath
 FASTA=$ROOT/data/08_saureus/fasta
-MMI=/root/sa_anchor/node_rep.mmi
+MMI=$WORK/sa_anchor/node_rep.mmi
 GD=/tmp/sa_dbg
 mkdir -p "$GD"
 gid=1280.10029

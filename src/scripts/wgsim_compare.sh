@@ -1,6 +1,10 @@
 #!/bin/bash
+# --- portable project root (auto-inserted) ---
+ROOT="${PANPATH_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
+# --- end portable project root ---
+
 set -e
-REF=/mnt/g/DoubaoData/chats/2026-12-17/PanPath/data/08_saureus/fasta/1280.10029.fasta
+REF=$ROOT/data/08_saureus/fasta/1280.10029.fasta
 mkdir -p /tmp/wc
 echo "== case A: R2=/dev/null, no stdout redirect =="
 wgsim -e 0.01 -d 350 -1 150 -2 150 -N 10000 "$REF" /tmp/wc/A_R1.fastq /dev/null 2>/tmp/wc/A.err
