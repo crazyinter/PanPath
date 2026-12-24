@@ -1,54 +1,96 @@
-# PanPath：路径感知的图泛基因组智能注释与临床 reads 推理
+# PanPath
 
-PanPath 是一个**统一的大研究项目**，围绕一个核心命题展开：在同一张图泛基因组上，融合蛋白序列语义与群体基因组上下文，贯通"基因智能注释 → 临床宏基因组 reads 功能与疾病推理"。
+**Reference coordinates for genomic antimicrobial-resistance prediction: completeness, saturation and principled selection across bacterial species.**
 
-## 核心科学问题
+PanPath turns reference construction from a convention into a measurable and optimisable problem. It provides a unified gene-family coordinate system and a topology-free control, a 25-point scaling analysis, a submodular facility-location algorithm for choosing reference genomes under a budget, and strict per-fold inductive evaluation across three bacterial species.
 
-如何在统一的图泛基因组表示上，融合蛋白序列语义与群体基因组上下文，实现从图上基因的智能功能注释到临床宏基因组 reads 的功能与疾病推理的贯通？
+## Central proposition
 
-## 三个工作包
+The performance a reference delivers is governed by the **completeness and traceable organisation of its coordinates**, not by graph adjacency topology. Across *Escherichia coli*, *Staphylococcus aureus* and *Klebsiella pneumoniae*:
 
-| 工作包 | 名称 | 角色 |
-|---|---|---|
-| **WP1** | 图泛基因组构建 | 结构基座：基因级异质图 + 碱基级序列图，双尺度对齐 |
-| **WP2** | PanPath 路径感知智能注释 | 核心引擎：R-PGAT + 单倍型超图 Transformer + 自监督 + 多标签微调 |
-| **WP3** | 临床宏基因组 reads 推理 | 价值出口：graph-VEP + 临床任务对齐 + 疾病预测验证 |
+- a species-wide family library raises mean out-of-fold average precision from 0.575 (single strain) to 0.791 in *E. coli* (paired difference +0.216);
+- roughly 95% of the gain resides in the intermediate **shell** partition; the rarest **cloud** nodes add little and are statistically neutral at small sample size;
+- performance saturates at one third to one half of the node space, far earlier than node coverage;
+- a submodular selection with a \(1-1/e\) guarantee reaches 99.8% of full performance with 40 of 308 construction genomes (covering only 73% of nodes);
+- fixed one-/two-hop graph propagation gives no increment over a presence-only linear probe.
 
-## 目录导航
+## Repository layout
 
 ```
 PanPath/
-├── docs/            # 研究方案、WBS、数据清单、环境指南
-├── configs/         # 配置与数据注册表
-├── data/            # 01_raw / 02_interim / 03_processed / 04_external
-├── graphs/          # 构建出的图（GFA 等）
-├── src/panpath/     # 源码：wp1_graph / wp2_annotation / wp3_clinical / features / utils
-├── tests/           # 测试
-├── notebooks/       # 探索与分析
-├── results/         # 实验结果与图表
-└── environment/     # 环境定义
+├── src/
+│   ├── panpath/          # core package
+│   │   ├── data/         # pangenome loaders
+│   │   ├── features/     # CDS I/O, k-mer, ESM embedding, functional labels, fusion
+│   │   ├── wp1_graph/    # dual-scale pangenome construction
+│   │   ├── wp2_annotation/  # R-PGAT, hypergraph, evidence-set encoder, SSL, multilabel
+│   │   └── wp3_clinical/    # clinical read-inference pipeline
+│   └── scripts/          # 190+ workflow, analysis, download and audit scripts
+├── data/05_results/      # frozen result JSONs and rendered figures (small files only)
+├── docs/                 # study plan, WBS, data manifest, environment guide, stage reports
+├── environment/          # environment.yml and requirements.txt
+├── tests/                # smoke test
+├── paper/                # manuscripts (EN/CN), supplementary information and change notes
+├── pyproject.toml
+└── LICENSE               # MIT
 ```
 
-## 文档索引
+Large raw inputs (genomes, reads, alignments, indices, model weights) are **not** stored in the repository; see [Data](#data) below.
 
-- 研究总方案：`docs/00_研究总方案.md`
-- 分段任务工作分解（执行蓝图）：`docs/01_WBS分段任务.md`
-- 数据资源清单：`docs/02_数据资源清单.md`
-- 环境搭建指南：`docs/03_环境搭建指南.md`
+## Installation
 
-## 快速开始
+```bash
+# 1. Create the environment
+conda env create -f environment/environment.yml
+conda activate panpath
+# or: python -m pip install -r environment/requirements.txt
 
-```powershell
-# 1. 创建环境（见 docs/03_环境搭建指南.md）
-# 2. 安装包
-pip install -e .
-# 3. 运行测试
+# 2. Install the package (editable)
+python -m pip install -e .
+
+# 3. Run the smoke test
 pytest
 ```
 
-## 研究状态
+## Reproducing the results
 
-- [x] WP0 项目骨架与蓝图
-- [ ] WP1 图泛基因组构建
-- [ ] WP2 PanPath 智能注释
-- [ ] WP3 临床 reads 推理
+All analysis scripts resolve paths against the `PANPATH_ROOT` environment variable, which defaults to the original authoring machine path. Set it to this repository root before running on another machine:
+
+```bash
+# Linux / macOS
+export PANPATH_ROOT=/path/to/PanPath
+# Windows PowerShell
+$env:PANPATH_ROOT = "C:\path\to\PanPath"
+```
+
+Key entry points and the display items they reproduce:
+
+| Analysis | Entry script | Output directory | Display item |
+|---|---|---|---|
+| S1 scaling + bootstrap uncertainty | `src/scripts/s1_uncertainty.py` | `data/05_results/wp19_scaling/` | Fig. 3; Table S34 |
+| S5 principled selection + 20 random subsets per budget | `src/scripts/s5_fast.py` | `data/05_results/wp23_selection/` | Fig. 4; Table 3; Table S35 |
+| S6b strict per-fold inductive *S. aureus* | `src/scripts/s6b_sa_inductive_cv.py` | `data/05_results/wp24b_inductive/` | Fig. 5; Table 4; Table S33 |
+| Per-fold reference rebuild for S6b | `src/scripts/run_sa_inductive_build.sh`, `build_sa_anchor_perfold.py` | `data/08_saureus/inductive_folds/` | prerequisite for S6b |
+| S6 fixed-pangenome control (transductive) | `src/scripts/s6_saureus_cv.py` | `data/05_results/wp24_saureus/` | comparison against S6b |
+
+Frozen JSONs and rendered figures for every workflow are committed under `data/05_results/`, so the reported numbers can be inspected without rerunning the full pipeline.
+
+## Data
+
+The repository ships frozen results, cohort manifests and phenotype matrices but not the large source files. Source data and the scripts that retrieve them:
+
+- **BV-BRC** — genomes, contigs and susceptibility records (`download_genomes.sh`)
+- **ENA** — real sequencing reads (`download_real_reads.sh`, `download_ebi_ecoli.sh`)
+- **University of Liverpool DataCat** — the 762-isolate external cohort (`download_liverpool.sh`)
+- **EUCAST** — v15.0 breakpoint tables (`download_eucast.sh`)
+- **CARD / UniProt / VFDB** — functional and resistance label databases
+
+External bioinformatics tools used by the workflows include minigraph, PPanGGOLiN, minimap2, MMseqs2, Roary, Panaroo, ggCaller and PanTA; versions are pinned in `environment/` and the supplementary resource list.
+
+## License
+
+Released under the [MIT License](LICENSE).
+
+## Citation
+
+A citation entry and the versioned Zenodo archive DOI will be provided with the published manuscript.
