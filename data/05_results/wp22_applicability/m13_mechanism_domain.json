@@ -1,0 +1,28 @@
+{
+  "mechanism_comparison": {
+    "n_acquired": 30,
+    "n_mutation": 3,
+    "acquired_mean_delta": 0.2255053109224577,
+    "mutation_mean_delta": 0.11655808313980316,
+    "mean_difference": 0.10894722778265455,
+    "bootstrap_ci95": [
+      0.040729087265397326,
+      0.18731905729618173
+    ],
+    "label_permutation_p": 0.133,
+    "status": "exploratory; small, imbalanced groups, CI includes small effects"
+  },
+  "gain_predictor": {
+    "loocv_r2_full": 0.359919639386295,
+    "loocv_r2_single_feature_linear_ap": 0.3124491236802084,
+    "loocv_r2_constant_baseline": 0.0,
+    "improvement_over_constant": 0.359919639386295,
+    "improvement_over_single_feature": 0.047470515706086625,
+    "bootstrap_ci95_r2": [
+      -1.5425271854706752,
+      0.7201484478285989
+    ],
+    "stored_loocv_r2": 0.37577701552466936,
+    "status": "partly predictable; modest gain over a single feature"
+  }
+}

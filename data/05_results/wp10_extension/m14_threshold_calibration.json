@@ -1,0 +1,203 @@
+{
+  "ap_definition": "stepwise sklearn average_precision_score (not trapezoidal)",
+  "class_weight_note": "balanced weights set effective training prior to 0.5, shifting the probability scale relative to a fixed 0.5 deployment threshold",
+  "threshold_analysis": {
+    "amoxicillin/clavulanic acid": {
+      "n": 724,
+      "external_prevalence": 0.6781767955801105,
+      "fixed_0.5": {
+        "sensitivity": 0.6761710794297352,
+        "specificity": 0.7167381974248928
+      },
+      "threshold_for_90pct_specificity": {
+        "threshold": 0.983717314694116,
+        "sensitivity": 0.43584521384928715,
+        "specificity": 0.9098712446351931
+      },
+      "prior_shift_corrected_0.5": {
+        "sensitivity": 0.7067209775967414,
+        "specificity": 0.6437768240343348
+      }
+    },
+    "ampicillin": {
+      "n": 719,
+      "external_prevalence": 0.9026425591098748,
+      "fixed_0.5": {
+        "sensitivity": 0.8751926040061633,
+        "specificity": 0.7857142857142857
+      },
+      "threshold_for_90pct_specificity": {
+        "threshold": 0.9868432816176801,
+        "sensitivity": 0.6810477657935285,
+        "specificity": 0.9
+      },
+      "prior_shift_corrected_0.5": {
+        "sensitivity": 0.9399075500770416,
+        "specificity": 0.6285714285714286
+      }
+    },
+    "cefoxitin": {
+      "n": 718,
+      "external_prevalence": 0.16295264623955433,
+      "fixed_0.5": {
+        "sensitivity": 0.37606837606837606,
+        "specificity": 0.8801996672212978
+      },
+      "threshold_for_90pct_specificity": {
+        "threshold": 0.7195594827483933,
+        "sensitivity": 0.3247863247863248,
+        "specificity": 0.913477537437604
+      },
+      "prior_shift_corrected_0.5": {
+        "sensitivity": 0.28205128205128205,
+        "specificity": 0.9384359400998337
+      }
+    },
+    "ciprofloxacin": {
+      "n": 721,
+      "external_prevalence": 0.3814147018030513,
+      "fixed_0.5": {
+        "sensitivity": 0.8472727272727273,
+        "specificity": 0.899103139013453
+      },
+      "threshold_for_90pct_specificity": {
+        "threshold": 0.6493786758760678,
+        "sensitivity": 0.8436363636363636,
+        "specificity": 0.9125560538116592
+      },
+      "prior_shift_corrected_0.5": {
+        "sensitivity": 0.8436363636363636,
+        "specificity": 0.9103139013452914
+      }
+    },
+    "ertapenem": {
+      "n": 697,
+      "external_prevalence": 0.23385939741750358,
+      "fixed_0.5": {
+        "sensitivity": 0.754601226993865,
+        "specificity": 0.9756554307116105
+      },
+      "threshold_for_90pct_specificity": {
+        "threshold": 0.06422441243814515,
+        "sensitivity": 0.8711656441717791,
+        "specificity": 0.9063670411985019
+      },
+      "prior_shift_corrected_0.5": {
+        "sensitivity": 0.6625766871165644,
+        "specificity": 0.9868913857677902
+      }
+    },
+    "gentamicin": {
+      "n": 731,
+      "external_prevalence": 0.24897400820793433,
+      "fixed_0.5": {
+        "sensitivity": 0.8296703296703297,
+        "specificity": 0.9471766848816029
+      },
+      "threshold_for_90pct_specificity": {
+        "threshold": 0.07290145146597898,
+        "sensitivity": 0.9065934065934066,
+        "specificity": 0.9016393442622951
+      },
+      "prior_shift_corrected_0.5": {
+        "sensitivity": 0.8076923076923077,
+        "specificity": 0.9672131147540983
+      }
+    },
+    "meropenem": {
+      "n": 667,
+      "external_prevalence": 0.17991004497751126,
+      "fixed_0.5": {
+        "sensitivity": 0.08333333333333333,
+        "specificity": 0.9835466179159049
+      },
+      "threshold_for_90pct_specificity": {
+        "threshold": 0.004293821715678346,
+        "sensitivity": 0.2833333333333333,
+        "specificity": 0.9085923217550275
+      },
+      "prior_shift_corrected_0.5": {
+        "sensitivity": 0.06666666666666667,
+        "specificity": 0.9926873857404022
+      }
+    },
+    "piperacillin/tazobactam": {
+      "n": 634,
+      "external_prevalence": 0.30126182965299686,
+      "fixed_0.5": {
+        "sensitivity": 0.7120418848167539,
+        "specificity": 0.9322799097065463
+      },
+      "threshold_for_90pct_specificity": {
+        "threshold": 0.4031339621490461,
+        "sensitivity": 0.7225130890052356,
+        "specificity": 0.9164785553047404
+      },
+      "prior_shift_corrected_0.5": {
+        "sensitivity": 0.6858638743455497,
+        "specificity": 0.9571106094808126
+      }
+    }
+  },
+  "measured_noise_mapping": {
+    "AMC": {
+      "measured_discordance": 0.277,
+      "interpolated_ap_from_random_flip_curve": 0.4332904331870246,
+      "ap_drop": 0.2829998426610775,
+      "note": "random-flip curve is a lower-fidelity reference; measured discordance is structured rather than uniformly random"
+    },
+    "MEM": {
+      "measured_discordance": 0.159,
+      "interpolated_ap_from_random_flip_curve": 0.5152426343173517,
+      "ap_drop": 0.2010476415307504,
+      "note": "random-flip curve is a lower-fidelity reference; measured discordance is structured rather than uniformly random"
+    }
+  },
+  "calibration_auprc_by_drug": {
+    "ampicillin": {
+      "raw": 0.9295744327763729,
+      "platt": 0.9311329323204712,
+      "isotonic": 0.9293748573161734
+    },
+    "ciprofloxacin": {
+      "raw": 0.8595602602135756,
+      "platt": 0.8644785925626904,
+      "isotonic": 0.8594133283216654
+    },
+    "gentamicin": {
+      "raw": 0.7371988418467369,
+      "platt": 0.7510622006956063,
+      "isotonic": 0.7410477455182418
+    },
+    "ceftazidime": {
+      "raw": 0.654755637323237,
+      "platt": 0.6498712332543276,
+      "isotonic": 0.6397037450392782
+    },
+    "tetracycline": {
+      "raw": 0.9547529775230666,
+      "platt": 0.9550750148080642,
+      "isotonic": 0.9494316797459842
+    },
+    "trimethoprim": {
+      "raw": 0.7476537906779812,
+      "platt": 0.7371300317478113,
+      "isotonic": 0.7319184760703955
+    },
+    "imipenem": {
+      "raw": 0.6775909810143566,
+      "platt": 0.6794274981061229,
+      "isotonic": 0.6518461427448039
+    },
+    "meropenem": {
+      "raw": 0.16943167877295826,
+      "platt": 0.13962161868865178,
+      "isotonic": 0.09205375217037506
+    }
+  },
+  "meropenem_calibration": {
+    "raw": 0.16943167877295826,
+    "platt": 0.13962161868865178,
+    "isotonic": 0.09205375217037506
+  }
+}

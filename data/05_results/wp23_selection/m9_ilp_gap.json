@@ -1,0 +1,53 @@
+{
+  "membership_genomes": 308,
+  "nodes": 22319,
+  "budgets": {
+    "5": {
+      "greedy_coverage": 8319,
+      "lp_relaxation_upper_bound": 8486,
+      "greedy_over_lp_bound": 0.9803205279283526,
+      "one_minus_1_over_e": 0.6321205588285577,
+      "lp_solve_seconds": 12.24034309387207,
+      "ilp_optimal_coverage": 8339,
+      "greedy_over_optimal": 0.9976016308909941,
+      "greedy_gap_nodes": 20,
+      "ilp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "ilp_solve_seconds": 409.6850230693817
+    },
+    "10": {
+      "greedy_coverage": 10600,
+      "lp_relaxation_upper_bound": 10764,
+      "greedy_over_lp_bound": 0.9847640282422891,
+      "one_minus_1_over_e": 0.6321205588285577,
+      "lp_solve_seconds": 18.78835391998291
+    },
+    "20": {
+      "greedy_coverage": 13351,
+      "lp_relaxation_upper_bound": 13481,
+      "greedy_over_lp_bound": 0.9903567984570878,
+      "one_minus_1_over_e": 0.6321205588285577,
+      "lp_solve_seconds": 17.418950080871582
+    },
+    "40": {
+      "greedy_coverage": 16301,
+      "lp_relaxation_upper_bound": 16352,
+      "greedy_over_lp_bound": 0.9968811154598826,
+      "one_minus_1_over_e": 0.6321205588285577,
+      "lp_solve_seconds": 8.33464527130127
+    },
+    "80": {
+      "greedy_coverage": 19232,
+      "lp_relaxation_upper_bound": 19248,
+      "greedy_over_lp_bound": 0.999168744804655,
+      "one_minus_1_over_e": 0.6321205588285577,
+      "lp_solve_seconds": 2.450472593307495
+    },
+    "150": {
+      "greedy_coverage": 21565,
+      "lp_relaxation_upper_bound": 21576,
+      "greedy_over_lp_bound": 0.9994901742677048,
+      "one_minus_1_over_e": 0.6321205588285577,
+      "lp_solve_seconds": 1.15437650680542
+    }
+  }
+}

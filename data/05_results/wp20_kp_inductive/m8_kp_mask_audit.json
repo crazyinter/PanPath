@@ -1,0 +1,58 @@
+{
+  "drug_used_for_control": "ciprofloxacin",
+  "fold_seed": 20261218,
+  "n_nodes": 33687,
+  "fold_audit": [
+    {
+      "fold": 0,
+      "n_test_isolates": 50,
+      "n_test_private_nodes": 739,
+      "private_node_fraction_of_all_nodes": 0.02193724582183038,
+      "private_reads_fraction": 0.003475788684285637
+    },
+    {
+      "fold": 1,
+      "n_test_isolates": 46,
+      "n_test_private_nodes": 949,
+      "private_node_fraction_of_all_nodes": 0.028171104580401934,
+      "private_reads_fraction": 0.0057531088498705175
+    },
+    {
+      "fold": 2,
+      "n_test_isolates": 58,
+      "n_test_private_nodes": 1360,
+      "private_node_fraction_of_all_nodes": 0.04037165672217769,
+      "private_reads_fraction": 0.002745606142556193
+    },
+    {
+      "fold": 3,
+      "n_test_isolates": 44,
+      "n_test_private_nodes": 1718,
+      "private_node_fraction_of_all_nodes": 0.05099890165345682,
+      "private_reads_fraction": 0.010866002477181037
+    },
+    {
+      "fold": 4,
+      "n_test_isolates": 57,
+      "n_test_private_nodes": 9387,
+      "private_node_fraction_of_all_nodes": 0.27865348650814853,
+      "private_reads_fraction": 0.03347529917250839
+    }
+  ],
+  "mean_private_nodes": 2830.6,
+  "mean_private_reads_fraction": 0.011263161065280355,
+  "distinct_private_nodes_across_folds": 14153,
+  "positive_control": {
+    "matrix_level_mask_check": {
+      "private_column_positive_before_mask": 1.0,
+      "all_other_columns_unchanged": true,
+      "private_column_zero_after_mask": true
+    },
+    "learnable_signal_injection": {
+      "ap_unmasked": 0.9992063492063492,
+      "ap_masked": 0.9977443609022557,
+      "masking_changes_prediction": true
+    },
+    "interpretation": "the mask deterministically zeroes test-private columns and removes an injected learnable signal. True private nodes have no training signal, so the model cannot use them; the near-identical KP rerun therefore reflects genuinely few usable private nodes rather than inactive masking"
+  }
+}

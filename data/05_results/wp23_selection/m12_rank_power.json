@@ -1,0 +1,53 @@
+{
+  "test": "one-sided empirical rank test, greedy facility-location order versus independent random genome subsets",
+  "continuity_correction": "+1 on both numerator and denominator",
+  "multiplicity": "Bonferroni across budgets k=10, k=40, k=150",
+  "source": "s5_random_uncertainty.json (SI Table S35)",
+  "per_budget": {
+    "k10": {
+      "n_repeat": 20,
+      "greedy_macro_ap": 0.7755862664734199,
+      "random_min": 0.7537966585485645,
+      "random_max": 0.7826213973590509,
+      "random_mean": 0.770184817509679,
+      "random_sd": 0.008782101156625702,
+      "random_p2.5": 0.754431409125792,
+      "random_p97.5": 0.7813057099576277,
+      "greedy_minus_random": 0.00540144896374084,
+      "random_repeats_at_or_above_greedy": 6,
+      "one_sided_empirical_p": 0.3333333333333333,
+      "n_for_80pct_power": 20.748589285356275,
+      "bonferroni_corrected_p": 1.0
+    },
+    "k40": {
+      "n_repeat": 20,
+      "greedy_macro_ap": 0.7891373868093953,
+      "random_min": 0.7733143389094237,
+      "random_max": 0.7866032268297356,
+      "random_mean": 0.7801817923052632,
+      "random_sd": 0.004432258988394116,
+      "random_p2.5": 0.7735619628412054,
+      "random_p97.5": 0.7864863000532762,
+      "greedy_minus_random": 0.00895559450413208,
+      "random_repeats_at_or_above_greedy": 0,
+      "one_sided_empirical_p": 0.047619047619047616,
+      "n_for_80pct_power": 1.9225324283661762,
+      "bonferroni_corrected_p": 0.14285714285714285
+    },
+    "k150": {
+      "n_repeat": 20,
+      "greedy_macro_ap": 0.789107631195871,
+      "random_min": 0.7844104479712147,
+      "random_max": 0.7921261058818891,
+      "random_mean": 0.7890132605538838,
+      "random_sd": 0.0022961693579832522,
+      "random_p2.5": 0.7845999774270713,
+      "random_p97.5": 0.7920477979434138,
+      "greedy_minus_random": 9.437064198725142e-05,
+      "random_repeats_at_or_above_greedy": 10,
+      "one_sided_empirical_p": 0.5238095238095238,
+      "n_for_80pct_power": 4646.717527023807,
+      "bonferroni_corrected_p": 1.0
+    }
+  }
+}

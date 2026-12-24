@@ -1,6 +1,6 @@
 # PanPath — Supplementary Information
 
-> This supplement contains the supplementary figures, supplementary tables and additional method details beyond the main text. Supplementary Figures are numbered S1–S11. Supplementary Tables run S1–S35, with Table S6b inserted after Table S6, Table S21b before Table S21 and Table S25b after Table S25, matching the citations in the main text. Tables S28–S35 and Figures S9–S11 hold the complete per-task and per-drug data behind the reference-coordinate scaling, mechanism, applicability-domain, principled-selection and cross-species analyses summarised in the main text; Table S34 reports bootstrap uncertainty for the key scaling sets and Table S35 lists every random-subset score used in the selection comparison.
+> This supplement contains the supplementary figures, supplementary tables and additional method details beyond the main text. Supplementary Figures are numbered S1–S11. Supplementary Tables comprise 35 numbered tables (S1–S35) plus four inserted tables (S6b, S21b, S25b and S25c), for 39 tables in total; S6b follows S6, S21b precedes S21, S25b and S25c follow S25, matching the citations in the main text. Tables S28–S35 and Figures S9–S11 hold the complete per-task and per-drug data behind the reference-coordinate scaling, mechanism, partly-predictable-domain, principled-selection and cross-species analyses summarised in the main text; Table S34 reports bootstrap uncertainty for the key scaling sets and Table S35 lists every random-subset score used in the selection comparison. "Display file" paths are relative to the repository root; the embedded figure paths in the main manuscript are relative to its `paper/` directory, so each resolves correctly within its own context.
 
 ---
 
@@ -316,6 +316,8 @@ The same full PanPathEncoder, fixed split and hyperparameters are used; only the
 | 0.10 | 0.742 | 0.186 |
 | 0.50 | 0.963 | 0.015 |
 
+**Why ESM-only can exceed the full model in panel A.** Panel A scores node-level functional annotation on the 308-isolate graph, not cohort phenotype prediction. For this task the ESM sequence embedding is the most direct signal, because a node's own protein sequence largely determines its functional label. Adding graph fusion and co-occurrence in the full model regularises and partly dilutes that direct sequence signal, so the ESM-only configuration scores higher on this annotation metric. This is a property of the node-annotation encoder and does not contradict the phenotype results, which use a family-presence logistic regression under a different task and evaluation.
+
 The ablations indicate a clear division of labour: protein sequence carries node annotation, gated PMA carries set aggregation, graph fusion and focal loss improve rare labels, and depth normalisation restores low-abundance recall.
 
 ### Table S13 Robustness to label noise
@@ -508,7 +510,7 @@ The graph wins AUPRC 10/10, with a mean gain of +0.212; the KP cohort contains 1
 
 ### Table S21b Per-task paired differences for fixed neighbourhood features (average precision)
 
-The decomposition file stores task-level summaries but no per-isolate predictions for the hop branches, so the eight related tasks are not independent replicates and no per-isolate paired interval can be constructed; the values are descriptive and use the same fixed filter as main-text Table 2.
+The decomposition file stores task-level summaries but no per-isolate predictions for the hop branches, so the eight related tasks are not independent replicates and no per-isolate paired interval can be constructed; the values are descriptive and use the same fixed filter as main-text Table 5.
 
 | Task | Direct AP | One-hop paired difference | One- and two-hop paired difference |
 |---|---|---|---|
@@ -595,6 +597,8 @@ After shuffling, AUROC falls everywhere to 0.415–0.562 (chance level 0.5), and
 
 Real reads were retrieved as paired Illumina runs through ENA, with R1+R2 anchored directly without assembly or simulation. Graph node Jaccard compares the hit node sets of real and wgsim on the same isolate. Full per-isolate data are in data/05_results/wp15_real_reads/real_vs_wgsim_per_isolate.csv, and run mappings in real_reads/ena_run_map.csv.
 
+**How real and simulated reads differ.** The wgsim reads used for the main results are uniform 150-bp reads at a fixed 1% substitution error and a controlled ~8.7-fold depth, with no GC bias, adapter contamination or instrument-specific quality profile. Real Illumina runs vary in depth and quality, carry GC and adapter effects and include complex background, reflected in the higher read-hit counts and identity differences above. The node Jaccard (0.969 graph, 0.998 linear) shows the two inputs recover nearly the same coordinate set on these isolates, supporting the simulated-read results as a controlled comparison, but the main internal and external analyses remain simulated-read studies. The broader real-read evaluation on the 94-sample Liverpool set is reported separately and is not pooled with the simulated results.
+
 ### Table S24 Same-endpoint comparison with prior *E. coli* resistance-prediction studies
 
 Both studies predict the same binary endpoint (resistant vs susceptible) from whole-genome data but use their own cohorts, labels and protocols. Their reported numbers are operating-point metrics (accuracy, precision, recall, F1); they are not curve areas and are not re-scaled into the harmonised measurements.
@@ -630,6 +634,19 @@ The 9,412 CV isolates split into three matching states against the accession rec
 | Total | 9,412 |
 
 The zero-overlap conclusion applies to the 4,261 isolates with a non-empty BioSample; the 5,151 isolates without a resolvable BioSample (4,322 + 829) cannot be tested for overlap by that route.
+
+### Table S25c Mean AP difference across nested evaluation strata
+
+Moved from the main text to keep the manuscript's display items focused on the primary findings; the underlying comparison is the same fixed grouped-CV pipeline under different evaluation strata.
+
+| Evaluation stratum | Tasks | Mean AP difference | 95% interval |
+|---|---|---|---|
+| Full cohort, all tasks | 33 | +0.216 | [+0.196, +0.239] |
+| Full cohort, common tasks | 32 | +0.220 | [+0.200, +0.243] |
+| BioSample-auditable subset | 32 | +0.173 | [+0.153, +0.195] |
+| Known-ST isolates only | 33 | +0.217 | point estimate |
+
+The advantage shrinks on the independently auditable subset but keeps the same sign and ordering on every stratum. AP, average precision.
 
 ### Table S26 Complete fixed-threshold confusion counts for the expanded workflow (internal grouped CV)
 
@@ -1166,6 +1183,110 @@ Macro AP for each of the twenty independent random genome subsets per budget, wi
 | k150 | 18 | 0.78927 |
 | k150 | 19 | 0.79077 |
 | k150 | greedy | 0.78911 |
+
+**Rank test and power analysis on the twenty repeats (M12).** The twenty random subsets above support a one-sided empirical rank test of the greedy order, with the +1 continuity correction and Bonferroni correction across the three budgets. At k = 40 the greedy macro AP is 0.7891 against a random mean of 0.7802 (SD 0.0044) and zero of twenty random subsets reach it, giving p = 1/21 = 0.048 (Bonferroni-corrected 0.143); the a-priori power calculation gives n ≈ 2 for 80% power, so twenty repeats are more than sufficient and a 200-count run is unnecessary. The effect is budget-dependent: at k = 10 the rank p is 0.33 and at k = 150 it is 0.52, matching the main-text statement that the greedy edge is small at the smallest budget and vanishes once a random set already covers the informative coordinates. Full statistics are in `m12_rank_power.json`.
+
+### Table S36 Partition-order robustness: all coalition probes, Shapley allocation and permuted negative control (macro AP across 33 tasks, frozen grouped CV)
+
+Coalition macro AP (P, persistent; S, shell; C, cloud):
+
+| Coalition | Macro AP | Coalition | Macro AP |
+|---|---|---|---|
+| P | 0.506 | PS | 0.777 |
+| S | 0.777 | CP | 0.759 |
+| C | 0.761 | CS | 0.794 |
+| CPS | 0.794 | | |
+
+Shapley mean marginal contribution and permuted-column negative control:
+
+| Partition | Shapley value | Permuted control AP |
+|---|---|---|
+| Persistent | 0.024 | 0.432 |
+| Shell | 0.177 | 0.435 |
+| Cloud | 0.160 | 0.429 |
+
+The negative control independently permutes each partition's columns while preserving marginal frequency, breaking cross-partition association; every combination then falls to about 0.43.
+
+### Table S37 Information-ranking comparison: macro AP by ranking rule and feature budget (33 tasks, frozen grouped CV)
+
+| Ranking rule | 50 | 100 | 200 | 500 | 1,000 |
+|---|---|---|---|---|---|
+| High prevalence | 0.428 | 0.428 | 0.429 | 0.431 | 0.433 |
+| Low prevalence | 0.433 | 0.433 | 0.433 | 0.435 | 0.429 |
+| Random seed 1 | 0.588 | 0.620 | 0.654 | 0.677 | 0.711 |
+| Random seed 2 | 0.576 | 0.591 | 0.656 | 0.679 | 0.740 |
+| Random seed 3 | 0.492 | 0.565 | 0.656 | 0.663 | 0.744 |
+| Univariate association | 0.824 | 0.839 | 0.837 | 0.827 | 0.820 |
+| Known AMR annotation | 0.838 | 0.855 | 0.851 | 0.834 | 0.824 |
+
+Univariate and known-AMR rules reach 0.82–0.85 at the smallest budgets; prevalence-only rules remain near 0.43.
+
+### Table S38 Exact integer-programme audit of the greedy coverage gap (308 genomes, 22,319 nodes)
+
+| Budget \(k\) | Greedy coverage | LP bound | Greedy / LP | ILP optimum | Greedy / ILP |
+|---|---|---|---|---|---|
+| 5 | 8,319 | 8,486 | 0.980 | 8,339 | 0.998 |
+| 10 | 10,600 | 10,764 | 0.985 | — | — |
+| 20 | 13,351 | 13,481 | 0.990 | — | — |
+| 40 | 16,301 | 16,352 | 0.997 | — | — |
+| 80 | 19,232 | 19,248 | 0.999 | — | — |
+| 150 | 21,565 | 21,576 | 0.999 | — | — |
+
+The exact ILP was solved at \(k=5\) (HiGHS, optimal); remaining budgets report the LP relaxation. All ratios exceed the \(1-1/e=0.632\) floor.
+
+### Table S39 External threshold recalibration, prior-shift and calibration (eight drugs; AP is stepwise average precision)
+
+| Drug | \(n\) | Fixed 0.5 sens/spec | 90%-spec threshold (sens) | Prior-shift sens |
+|---|---|---|---|---|
+| Amoxicillin/clavulanate | 724 | 0.676 / 0.717 | 0.984 (0.436) | 0.707 |
+| Ampicillin | 719 | 0.875 / 0.786 | 0.987 (0.681) | 0.940 |
+| Cefoxitin | 718 | 0.376 / 0.880 | 0.720 (0.325) | 0.282 |
+| Ciprofloxacin | 721 | 0.847 / 0.899 | 0.649 (0.844) | 0.844 |
+| Ertapenem | 697 | 0.755 / 0.976 | 0.064 (0.871) | 0.663 |
+| Gentamicin | 731 | 0.830 / 0.947 | 0.073 (0.907) | 0.808 |
+| Meropenem | 667 | 0.083 / 0.984 | 0.004 (0.283) | 0.067 |
+| Piperacillin/tazobactam | 634 | 0.712 / 0.932 | 0.403 (0.723) | 0.686 |
+
+Measured disk/MIC discordance mapped onto the random-label-flip curve, and meropenem calibration:
+
+| Quantity | Value |
+|---|---|
+| AMC discordance 0.277 → interpolated AP (drop) | 0.433 (−0.283) |
+| MEM discordance 0.159 → interpolated AP (drop) | 0.515 (−0.201) |
+| Meropenem AP: raw / Platt / isotonic | 0.169 / 0.140 / 0.092 |
+
+The random-flip curve is a lower-fidelity reference because measured discordance is structured rather than uniformly random.
+
+### Table S40 K. pneumoniae mask audit on ciprofloxacin (33,687 nodes, seed 20261218)
+
+| Fold | Test isolates | Private nodes | Node fraction | Private-read fraction |
+|---|---|---|---|---|
+| 0 | 50 | 739 | 0.022 | 0.0035 |
+| 1 | 46 | 949 | 0.028 | 0.0058 |
+| 2 | 58 | 1,360 | 0.040 | 0.0027 |
+| 3 | 44 | 1,718 | 0.051 | 0.0109 |
+| 4 | 57 | 9,387 | 0.279 | 0.0335 |
+
+Mean private nodes 2,830.6; mean private-read fraction 0.0113; distinct private nodes across folds 14,153. Matrix-level checks all pass (private columns 1 before, 0 after; other columns unchanged). Learnable signal injection: AP 0.9992 unmasked versus 0.9977 masked.
+
+### Table S41 Lineage-leakage audit: nearest-neighbour distance and lineage-controlled baselines
+
+Construction-to-cohort nearest-neighbour presence-Jaccard distance (308 construction genomes versus 9,412 isolates):
+
+| Mean | Median | Min | Max | p05 | p95 | All-pair median | Within 0.05 / 0.10 |
+|---|---|---|---|---|---|---|---|
+| 0.957 | 0.957 | 0.948 | 0.963 | 0.953 | 0.961 | 0.986 | 0 / 0 |
+
+Macro AP under the same frozen folds:
+
+| Input | Macro AP |
+|---|---|
+| Sequence-type one-hot | 0.448 |
+| Core-genome PCA | 0.468 |
+| Shell presence only | 0.775 |
+| ST + shell | 0.775 |
+| All nodes | 0.791 |
+| Shell increment after ST | 0.327 |
 
 ---
 
