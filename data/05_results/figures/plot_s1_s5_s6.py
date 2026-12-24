@@ -207,14 +207,23 @@ sa_g = R["persistent_shell"]["macro_ap"] - R["persistent"]["macro_ap"]
 gains = [ec_g, kp_g, sa_g]
 bars = ax.bar(np.arange(3), gains, 0.6, color=[C_S, C_GREEN, C_ACCENT],
               edgecolor="white", linewidth=0.5)
-for b, v in zip(bars, gains):
-    ax.text(b.get_x() + b.get_width() / 2, v + 0.01, f"+{v:.3f}",
+# K. pneumoniae uses a different contrast (full minus persistent); flag it.
+bars[1].set_hatch("////")
+bars[1].set_edgecolor("#555555")
+for i, (b, v) in enumerate(zip(bars, gains)):
+    star = "*" if i == 1 else ""
+    ax.text(b.get_x() + b.get_width() / 2, v + 0.01, f"+{v:.3f}{star}",
             ha="center", fontsize=8.2)
 ax.set_xticks(np.arange(3))
 ax.set_xticklabels(["E. coli", "K. pneumoniae", "S. aureus"], fontsize=8)
 ax.set_ylim(0, 0.45); ax.set_ylabel("Gain over persistent baseline")
-ax.set_title("c  Shell gain across species", fontsize=9.5, loc="left",
-             fontweight="bold")
+ax.set_title("c  Accessory gain over persistent baseline", fontsize=9.5,
+             loc="left", fontweight="bold")
+ax.text(0.0, -0.32,
+        "* K. pneumoniae: full minus persistent (shell + cloud);\n"
+        "E. coli and S. aureus: persistent + shell minus persistent (shell only)",
+        transform=ax.transAxes, fontsize=6.6, ha="left", va="top",
+        color="#555555")
 clean(ax)
 
 fig.tight_layout()

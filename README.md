@@ -93,4 +93,7 @@ Released under the [MIT License](LICENSE).
 
 ## Citation
 
-A citation entry and the versioned Zenodo archive DOI will be provided with the published manuscript.
+*Reference coordinates for genomic antimicrobial-resistance prediction: completeness, saturation and principled selection across bacterial species.*
+
+- Code repository: https://github.com/crazyinter/PanPath
+- Versioned archive (Zenodo): https://doi.org/10.5281/zenodo.25590180
