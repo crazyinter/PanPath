@@ -34,7 +34,7 @@ The evidence leads to a coherent set of conclusions. The expanded coordinate sys
 
 PanPath comprises three connected modules sharing one set of node identifiers (Fig. 1): construction of a dual-scale pangenome representation, node encoding and functional annotation, and read anchoring with a two-layer evidence framework that outputs target detection, abundance and resistance phenotypes. The phenotype classifier is a logistic regression over family-presence indicators that uses no edge or path information. To verify the form of the input, we wrote a flat representation holding the same 22,319 sequences with every edge and path removed and checked it against the matrix the classifier reads: the two are the same family-presence matrix. The flat and graph libraries therefore differ only in the presence or absence of edges, which isolates the question of topology from that of completeness.
 
-![Figure 1 Overall PanPath framework: three connected modules sharing unified node coordinates](../data/05_results/figures/panpath_framework.png)
+![Figure 1 Overall PanPath reference-coordinate framework: four stages sharing unified node coordinates](../data/05_results/figures/fig_framework.png)
 
 Table 1 compares the two reference schemes under one fixed protocol. The node counts are different kinds of quantities: 4,340 is the number of MG1655 coding sequences that map into the family coordinate space, whereas 22,319 is the number of species-wide gene families in the expanded library. The difference between the rows is the overall difference between the two reference workflows.
 
