@@ -2,7 +2,7 @@
 
 > 目标物种：大肠杆菌（主要）、金黄色葡萄球菌与肺炎克雷伯菌（普适性）
 > 文章类型：方法学研究论文（正文）
-> 正文展示项：图 1–7、表 1–6；补充材料见《PanPath 补充信息》（图 S1–S11、表 S1–S33，含拆分表 S6b、S21b、S25b）。参考文献编号 [1]–[48]。
+> 正文展示项：图 1–7、表 1–6；补充材料见《PanPath 补充信息》（图 S1–S11、表 S1–S35，含拆分表 S6b、S21b、S25b）。参考文献编号 [1]–[48]。
 
 ---
 
@@ -65,7 +65,7 @@ PanPath 由共享同一套节点标识的三个相连模块构成（图 1）：�
 
 连续学习曲线显示价值在何处饱和（图 3）。在流行率排序选择下，宏 AP 从 5% 节点时的 0.451 升至 10% 时的 0.495、20% 时的 0.695、30% 时的 0.773，随后仅小幅变化，从 40% 时的 0.777 到 90% 时的 0.788。曲线因此在 30%–40% 流行率之间转折，此后增加坐标只带来递减的增量。随机节点子集讲了一个互补且更尖锐的故事：在相同的 10% 节点预算下，随机子集达到 0.723–0.767（均值 0.746），远高于流行率排序选择的 0.495。流行率选择把早期预算花在高频率、多为持久的节点上，而随机抽样触及承载判别信号的壳与云坐标。坐标的选择比其原始数量更重要。
 
-为给这些点值附上不确定性，我们保留六个代表性坐标集的袋外概率，并实施配对菌株级 bootstrap（1,000 个对齐重采样）。宏 AP 区间很窄且保持全部次序：持久 0.506（95% 区间 0.502–0.515）、持久加壳 0.775（0.769–0.784）、全量 0.791（0.784–0.799）；转折附近的两个流行率集为 30% 时 0.773（0.767–0.781）、40% 时 0.777（0.771–0.785），随机 10% 子集为 0.747（0.740–0.755）。壳集与全量集的区间重叠，而持久区间明显分离，从而量化了壳主导增益与云平台，而非仅凭点估计断言。全部 33 个表型的逐任务区间在补充材料中以表格给出（表 S34）。
+为给这些点值附上不确定性，我们保留六个代表性坐标集的袋外概率，并实施配对菌株级 bootstrap（1,000 个对齐重采样）。宏 AP 区间很窄且保持全部次序：持久 0.506（95% 区间 0.502–0.515）、持久加壳 0.775（0.769–0.784）、全量 0.791（0.784–0.799）；转折附近的两个流行率集为 30% 时 0.773（0.767–0.781）、40% 时 0.777（0.771–0.785），随机 10% 子集为 0.747（0.740–0.755）。壳集与全量集的区间重叠，而持久区间明显分离，直接量化了壳主导增益与云平台。全部 33 个表型的逐任务区间在补充材料中以表格给出（表 S34）。
 
 ![图 3 缩放与学习曲线：离散分区、流行率排序曲线与随机节点子集](../data/05_results/figures/fig_s1_scaling.png)
 
@@ -131,7 +131,7 @@ PanPath 由共享同一套节点标识的三个相连模块构成（图 1）：�
 | 存在加一跳特征 | 44,638 | 0.708 | −0.009 |
 | 存在加一跳和两跳特征 | 66,957 | 0.701 | −0.016 |
 
-两种追加邻域特征的方式都降低平均精度，分别为 0.009 与 0.016，一跳逐任务差从 −0.023 到 −0.003，两跳从 −0.043 到 −0.005（表 S21b）。结合扁平库输入检查，这把参考的贡献定位于其坐标而非其邻接。该结果针对所测的固定滤波器与存在性设计，不排除可学习的图架构，但在本研究每个基于存在性的比较中都成立。图保留两个真实角色：提供更完备的物种级坐标空间与稳定、可追溯的检索结构，并且在区域层面其拓扑编码了功能相关基因的邻域与共现。
+两种追加邻域特征的方式都降低平均精度（表 5），分别为 0.009 与 0.016，一跳逐任务差从 −0.023 到 −0.003，两跳从 −0.043 到 −0.005（表 S21b）。结合扁平库输入检查，这把参考的贡献定位于其坐标而非其邻接。在本研究每个基于存在性的比较中，固定传播都没有带来增量。图保留两个真实角色：提供更完备的物种级坐标空间与稳定、可追溯的检索结构，并且在区域层面其拓扑编码了功能相关基因的邻域与共现。
 
 ### 操作特性、建模稳健性与统计推断
 
@@ -170,11 +170,11 @@ PanPath 由共享同一套节点标识的三个相连模块构成（图 1）：�
 
 出发点是：参考是一个坐标系统，其构建应是一个可测量、可优化的问题，而非惯例。结果在三个物种上为该问题给出连贯解答。参考完备性驱动预测：在大肠杆菌中，从单菌株扩展到物种级家族库使平均精度–召回面积提升 0.216。增益遵循一致的缩放关系——约 95% 驻留于壳分区，性能在节点空间的三分之一到一半处饱和，稀有云分区贡献很小、在小样本下统计上中性。它可由基线强度与壳信号预测，界定出适用域，并可由一小部分经原则性选择的基因组恢复：308 个构建基因组中的 40 个带来全量性能的 99.8%，而只覆盖 73% 的节点。同一种关系在革兰氏阳性金葡仅用训练菌株重建参考的严格逐折归纳设计中成立，并在肺炎克雷伯菌的重跑中成立。
 
-两项独立分析收敛到拓扑的角色。扁平库检查表明，无论边是否存在，分类器读取的是同一个存在矩阵；固定的一跳与两跳传播反而降低平均精度。因此参考是通过其坐标的完备性与可追溯组织、而非邻接发挥作用。这是一条关于参考价值驻留何处的正面原理，而不仅是关于图的否定结果。图保留两个扁平列表无法同样干净提供的功能：它是家族得以衍生、索引并保持可追溯的结构，其区域级拓扑为检索与解读编码功能相关基因的邻域与共现。该原理的适用范围限于所测的固定滤波器与存在性设计；带可训练传播的可学习图架构回答的是不同问题，并未被排除。
+两项独立分析收敛到拓扑的角色。扁平库检查表明，无论边是否存在，分类器读取的是同一个存在矩阵；固定的一跳与两跳传播反而降低平均精度。因此参考是通过其坐标的完备性与可追溯组织、而非邻接发挥作用。图保留两个扁平列表无法同样干净提供的功能：它是家族得以衍生、索引并保持可追溯的结构，其区域级拓扑为检索与解读编码功能相关基因的邻域与共现。该结论针对固定滤波器与存在性设计；带可训练传播的可学习图架构回答的是另一个问题。
 
-机制分析强化了这一解读，同时尊重数据所能支持的程度。获得性、可移动元件决定因子相对染色体点突变表型从扩展参考中获益更多，信号集中于壳坐标，但机制对照的置换检验不显著（\(p=0.133\)，而点突变通道本身就是喹诺酮的强预测器）。我们因此把机制次序呈现为一致的方向，而非既定效应。同样的克制适用于更广泛的主张。外部队列按表型富集、由熟悉谱系主导，支持分布改变下的相对性能，而非人群级泛化；混合样本实验确立可行性而无临床验证；队列级区间反映固定预测下的组间采样，而非重新划分的全部不确定性。
+获得性、可移动元件决定因子相对染色体点突变表型从扩展参考中获益更多，信号集中于壳坐标。该机制对照的置换检验未达显著（\(p=0.133\)）；点突变通道本身就是喹诺酮的强预测器。机制次序因此是一致的方向，而非既定效应。由设计可直接得到另外三个范围条件。外部队列按表型富集、由熟悉谱系主导，测量的是分布改变下的相对性能，而非人群级泛化。混合样本实验确立可行性，而非临床验证。队列级区间刻画固定预测下的组间采样，不含重新划分才会带来的额外不确定性。
 
-本文最好被理解为一项回顾性、协调的方法比较，它为每个基于测序的预测器都必须完成的任务——构建参考——奠定定量基础。其实践贡献是一条经测量的缩放关系、一个带近似保证的子模选择算法，以及一条可复现的流程，明确说明每个方法能观测哪些输入。三个局限界定其范围。未注释节点的生物学验证尚不完整，反向互补与重组关系被保留而未充分使用；两个图尺度通过固定坐标与线性探针耦合，而非单一可学习架构；验证覆盖三个物种、以短读段数据为主，含一次长读段收敛实验。把坐标规律推广到更远的分类单元、常规长读段工作流与宏基因组混合，需要更多队列；选择目标也可在覆盖之外扩展，纳入多样性、表型平衡与成本。人类泛基因组工作以新增碱基与降低误差测量了自身收益；细菌侧的对应测量——在测序下一个基因组之前就知道其边际价值——在本文中得到推进。
+本研究为每个基于测序的预测器都必须完成的任务——构建参考——奠定定量基础。其实践贡献是一条经测量的缩放关系、一个带近似保证的子模选择算法，以及一条可复现的流程，明确说明每个方法能观测哪些输入。三个局限界定其范围。未注释节点的生物学验证尚不完整，反向互补与重组关系被保留而未充分使用；两个图尺度通过固定坐标与线性探针耦合，而非单一可学习架构；验证覆盖三个物种、以短读段数据为主，含一次长读段收敛实验。把坐标规律推广到更远的分类单元、常规长读段工作流与宏基因组混合，需要更多队列；选择目标也可在覆盖之外扩展，纳入多样性、表型平衡与成本。人类泛基因组工作以新增碱基与降低误差测量了自身收益；细菌侧的对应测量——在测序下一个基因组之前就知道其边际价值——在本文中得到推进。
 
 ---
 
@@ -250,14 +250,14 @@ A.B. 设计研究、构建流程并执行分析。C.D. 监督工作、解读结�
 [4] Lin Z. et al. Evolutionary-scale prediction of atomic-level protein structure with a language model. *Science* 379, 1123–1130 (2023).
 [5] Li H. Minimap2: pairwise alignment for nucleotide sequences. *Bioinformatics* 34, 3094–3100 (2018).
 [6] Li H. et al. wgsim: simulated sequencing reads from a reference genome. GitHub repository.
-[7] Alcock B. F. et al. CARD 2023: expanded curation, support for machine learning, and resistome prediction. *Nucleic Acids Res.* 51, D690–D699 (2023).
+[7] Alcock B. P. et al. CARD 2023: expanded curation, support for machine learning, and resistome prediction. *Nucleic Acids Res.* 51, D690–D699 (2023).
 [8] The UniProt Consortium. UniProt: the Universal Protein Knowledgebase in 2023. *Nucleic Acids Res.* 51, D523–D531 (2023).
 [9] Chen L. et al. VFDB: a reference database for bacterial virulence factors. *Nucleic Acids Res.* 33, D325–D328 (2005).
 [10] Jia B. et al. CARD 2017: expansion and model-centric curation. *Nucleic Acids Res.* 45, D566–D573 (2017).
 [11] Garrison E. et al. Variation graph toolkit improves read mapping by representing genetic variation in the graph. *Nat. Biotechnol.* 36, 875–879 (2018).
 [12] Sirén J. et al. Pangenomics enables genotyping of known structural variants in 5202 diverse genomes. *Science* 374, abg8871 (2021).
 [13] Eizenga J. M. et al. Pangenome graphs. *Annu. Rev. Genomics Hum. Genet.* 21, 139–162 (2020).
-[14] Armstrong J. et al. Progressive Cactus: aligning multiple genomes. *Nature* 582, 181–186 (2020).
+[14] Armstrong J. et al. Progressive Cactus is a multiple-genome aligner for the thousand-genome era. *Nature* 587, 246–251 (2020).
 [15] Pedregosa F. et al. Scikit-learn: machine learning in Python. *J. Mach. Learn. Res.* 12, 2825–2830 (2011).
 [16] Paszke A. et al. PyTorch: an imperative style, high-performance deep learning library. *NeurIPS* (2019).
 [17] Fey M. & Lenssen J. E. Fast graph representation learning with PyTorch Geometric. *ICLR Workshop* (2019).
@@ -279,7 +279,7 @@ A.B. 设计研究、构建流程并执行分析。C.D. 监督工作、解读结�
 [33] Bu C. et al. PGAP2: a comprehensive toolkit for prokaryotic pan-genome analysis based on fine-grained feature networks. *Nat. Commun.* 16, 9865 (2025).
 [34] Jang Y. J. et al. Accurate prediction of protein function using statistics-informed graph networks (PhiGnet). *Nat. Commun.* 15, 6601 (2024).
 [35] Lai B. & Xu J. Accurate protein function prediction via graph attention networks with predicted structure information (GAT-GO). *Brief. Bioinform.* 23, bbab502 (2022).
-[36] Zhang G., Wang H. et al. Highly accurate classification and discovery of microbial protein-coding gene functions using FunGeneTyper. *Brief. Bioinform.* 25, bbae319 (2024).
+[36] Zhang G., Wang H. et al. Highly accurate classification and discovery of microbial protein-coding gene functions using FunGeneTyper: an extensible deep learning framework. *Brief. Bioinform.* 25, bbae319 (2024).
 [37] Li Y., Xu Z., Han W. et al. HMD-ARG: hierarchical multi-task learning for annotating antibiotic resistance genes. *Microbiome* 9, 40 (2021).
 [38] Arango-Argoty G. et al. DeepARG: a deep learning approach for predicting antibiotic resistance genes from metagenomic data. *Microbiome* 6, 23 (2018).
 [39] Davies T. J. et al. Discordance between different bioinformatic methods for identifying resistance genes from short-read genomic data, with a focus on Escherichia coli. *Microb. Genom.* 9, mgen001151 (2023).

@@ -1,6 +1,6 @@
 # PanPath — Supplementary Information
 
-> This supplement contains the supplementary figures, supplementary tables and additional method details beyond the main text. Supplementary Figures are numbered S1–S11. Supplementary Tables run S1–S35, with Table S6b inserted after Table S6 and Table S25b after Table S25, matching the citations in the main text. Tables S28–S35 and Figures S9–S11 hold the complete per-task and per-drug data behind the reference-coordinate scaling, mechanism, applicability-domain, principled-selection and cross-species analyses summarised in the main text; Table S34 reports bootstrap uncertainty for the key scaling sets and Table S35 lists every random-subset score used in the selection comparison.
+> This supplement contains the supplementary figures, supplementary tables and additional method details beyond the main text. Supplementary Figures are numbered S1–S11. Supplementary Tables run S1–S35, with Table S6b inserted after Table S6, Table S21b before Table S21 and Table S25b after Table S25, matching the citations in the main text. Tables S28–S35 and Figures S9–S11 hold the complete per-task and per-drug data behind the reference-coordinate scaling, mechanism, applicability-domain, principled-selection and cross-species analyses summarised in the main text; Table S34 reports bootstrap uncertainty for the key scaling sets and Table S35 lists every random-subset score used in the selection comparison.
 
 ---
 
@@ -221,7 +221,7 @@ Methods are grouped by pipeline, with numbers corresponding to the main-text ref
 
 ### Table S8 Probability calibration results (pooled, eight antibiotics)
 
-These are pooled results on a 2,000-isolate sampling frame across eight antibiotics. The outer loop groups isolates by sequence type and the inner loop uses ordinary five-fold splits to fit the calibrator, so the inner folds are not sequence-type isolated; the calibrator is fitted only on training folds and never touches the samples it calibrates. Calibration changes the probability scale and does not by itself establish a clinical-report use.
+These are pooled results on a 2,000-isolate sampling frame across eight antibiotics. The outer loop groups isolates by sequence type and the inner loop uses ordinary five-fold splits to fit the calibrator, so the inner folds are not sequence-type isolated; the calibrator is fitted only on training folds and never touches the samples it calibrates.
 
 | View | Method | ECE | Brier |
 |---|---|---|---|
@@ -232,11 +232,11 @@ These are pooled results on a 2,000-isolate sampling frame across eight antibiot
 | Linear | Platt | 0.0369 | 0.1339 |
 | Linear | Isotonic | 0.0552 | 0.1374 |
 
-Platt scaling reduces the pooled graph ECE from 0.0667 to 0.0123 and Brier from 0.0895 to 0.0802. Calibration does not improve every task: for meropenem the graph average precision moves from 0.1694 uncalibrated to 0.1396 after Platt and 0.0921 after isotonic calibration, showing that correcting the probability scale can lower a ranking metric on a rare endpoint. These values therefore describe calibration error and Brier change rather than readiness for a clinical report.
+Platt scaling reduces the pooled graph ECE from 0.0667 to 0.0123 and Brier from 0.0895 to 0.0802. Calibration does not improve every task: for meropenem the graph average precision moves from 0.1694 uncalibrated to 0.1396 after Platt and 0.0921 after isotonic calibration, showing that correcting the probability scale can lower a ranking metric on a rare endpoint.
 
 ### Table S9 Detection limit and phenotype accuracy on dense abundance gradients
 
-At one million total reads under ideal simulated conditions, most gradients from 0.8% abundance give 6/6 phenotypes, with 5/6 arising from single-point random-downsampling fluctuation. These ideal-simulation values are not comparable to the real-read results in Table S5, where sequencing error, GC bias and a complex background raise the proportion at which all six calls are correct; neither set defines a clinical threshold.
+At one million total reads under ideal simulated conditions, most gradients from 0.8% abundance give 6/6 phenotypes, with 5/6 arising from single-point random-downsampling fluctuation. These ideal-simulation values are not comparable to the real-read results in Table S5, where sequencing error, GC bias and a complex background raise the proportion at which all six calls are correct.
 
 | True abundance | Estimated abundance | Detected | Node precision | Phenotypes correct |
 |---|---|---|---|---|
@@ -578,7 +578,7 @@ Thirty-two of the 33 percentile intervals exclude zero; the interval for amoxyci
 | tetracycline | 0.724 | 0.827 | 0.922 | 0.535 | 0.764 |
 | amoxicillin/clavulanic acid | 0.310 | 0.680 | 0.464 | 0.486 | 0.310 |
 
-After shuffling, AUROC falls everywhere to 0.415–0.562 (chance level 0.5), and shuffled AUPRC converges to the positive rate (e.g. ampicillin 0.637 ≈ 0.619, tetracycline 0.764 ≈ 0.724). Three shuffles per antibiotic are averaged; subset seed 77, LR uses liblinear with sparse CSR. The linear view likewise returns to chance (e.g. shuffled ciprofloxacin AUROC 0.461). This control tests whether the model fits accidental label–feature combinations; it does not rule out genuine associations carried by lineage, submitting laboratory, sampling year or the composition of the antibiotic panel, all of which are preserved under permutation. Sequence-type grouping addresses clonal leakage but cannot remove every such confounder.
+After shuffling, AUROC falls everywhere to 0.415–0.562 (chance level 0.5), and shuffled AUPRC converges to the positive rate (e.g. ampicillin 0.637 ≈ 0.619, tetracycline 0.764 ≈ 0.724). Three shuffles per antibiotic are averaged; subset seed 77, LR uses liblinear with sparse CSR. The linear view likewise returns to chance (e.g. shuffled ciprofloxacin AUROC 0.461). This control tests whether the model fits accidental label–feature combinations. Because lineage, submitting laboratory, sampling year and antibiotic-panel composition are preserved under permutation, associations carried by these structures lie outside its scope, as do the residual confounders that ST grouping cannot fully remove.
 
 ### Table S23 Complete anchoring statistics for real raw reads from the external cohort (76 isolates, mean ± s.d.)
 
