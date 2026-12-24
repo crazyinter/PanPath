@@ -222,7 +222,7 @@ S5 中，从锚定映射构建 308×22,319 的二元基因组–节点隶属矩�
 
 ## 代码可得性
 
-PanPath 库、工作流脚本、环境规格与审计及复现脚本以 MIT 许可发布。真实代码仓库位于 https://github.com/crazyinter/PanPath。版本化 Zenodo 归档及其 DOI 将于投稿前补入。仓库 README 把每个工作流映射到它所复现的图与表，冻结结果 JSON 与渲染图随仓库一并提供。
+PanPath 库、工作流脚本、环境规格与审计及复现脚本以 MIT 许可发布。真实代码仓库位于 https://github.com/crazyinter/PanPath，版本化归档已存于 Zenodo：https://doi.org/10.5281/zenodo.25590180。仓库 README 把每个工作流映射到它所复现的图与表，冻结结果 JSON 与渲染图随仓库一并提供。
 
 ## 致谢
 
