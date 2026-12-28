@@ -1,0 +1,16 @@
+[
+  {
+    "family": "APH(3')",
+    "nodes": 1,
+    "specific_nodes": 1,
+    "shared_nodes": 0,
+    "reads": 1
+  },
+  {
+    "family": "TEM beta-lactamase",
+    "nodes": 1,
+    "specific_nodes": 0,
+    "shared_nodes": 1,
+    "reads": 1
+  }
+]

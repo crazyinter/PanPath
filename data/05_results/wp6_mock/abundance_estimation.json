@@ -1,0 +1,51 @@
+[
+  {
+    "sample": "ecoli_1",
+    "true_fraction": 1.0,
+    "estimated": 0.75021,
+    "abs_error": 0.24979,
+    "log10_error": -0.125
+  },
+  {
+    "sample": "ecoli_0.5",
+    "true_fraction": 0.5,
+    "estimated": 0.37734,
+    "abs_error": 0.12266,
+    "log10_error": -0.122
+  },
+  {
+    "sample": "ecoli_0.1",
+    "true_fraction": 0.1,
+    "estimated": 0.0787,
+    "abs_error": 0.0213,
+    "log10_error": -0.104
+  },
+  {
+    "sample": "ecoli_0.05",
+    "true_fraction": 0.05,
+    "estimated": 0.04135,
+    "abs_error": 0.00865,
+    "log10_error": -0.083
+  },
+  {
+    "sample": "ecoli_0.01",
+    "true_fraction": 0.01,
+    "estimated": 0.01156,
+    "abs_error": 0.00156,
+    "log10_error": 0.063
+  },
+  {
+    "sample": "ecoli_0.001",
+    "true_fraction": 0.001,
+    "estimated": 0.005,
+    "abs_error": 0.004,
+    "log10_error": 0.699
+  },
+  {
+    "sample": "ecoli_0",
+    "true_fraction": 0.0,
+    "estimated": 0.00093,
+    "abs_error": 0.00093,
+    "log10_error": null
+  }
+]

@@ -1,0 +1,93 @@
+[
+  {
+    "sample": "ecoli_1",
+    "shared_nodes": 2512,
+    "raw_target_reads": 3181578.2,
+    "feasible_lower": 0.0,
+    "feasible_upper": 2547971.0,
+    "clipping": "upper",
+    "allocated_reads": 2547971.0,
+    "residual_reads": 633607.2,
+    "residual_fraction_of_raw": 0.1991,
+    "shared_nodes_zero_to_target": 0,
+    "shared_reads_zero_to_target": 0.0
+  },
+  {
+    "sample": "ecoli_0.5",
+    "shared_nodes": 3051,
+    "raw_target_reads": 1592967.3,
+    "feasible_lower": 0.0,
+    "feasible_upper": 1331226.0,
+    "clipping": "upper",
+    "allocated_reads": 1331226.0,
+    "residual_reads": 261741.3,
+    "residual_fraction_of_raw": 0.1643,
+    "shared_nodes_zero_to_target": 0,
+    "shared_reads_zero_to_target": 0.0
+  },
+  {
+    "sample": "ecoli_0.1",
+    "shared_nodes": 3063,
+    "raw_target_reads": 319869.8,
+    "feasible_lower": 0.0,
+    "feasible_upper": 359923.0,
+    "clipping": "none",
+    "allocated_reads": 319869.8,
+    "residual_reads": 0.0,
+    "residual_fraction_of_raw": 0.0,
+    "shared_nodes_zero_to_target": 0,
+    "shared_reads_zero_to_target": 0.0
+  },
+  {
+    "sample": "ecoli_0.05",
+    "shared_nodes": 3067,
+    "raw_target_reads": 161098.8,
+    "feasible_lower": 0.0,
+    "feasible_upper": 238028.0,
+    "clipping": "none",
+    "allocated_reads": 161098.8,
+    "residual_reads": -0.0,
+    "residual_fraction_of_raw": -0.0,
+    "shared_nodes_zero_to_target": 0,
+    "shared_reads_zero_to_target": 0.0
+  },
+  {
+    "sample": "ecoli_0.01",
+    "shared_nodes": 3067,
+    "raw_target_reads": 33369.0,
+    "feasible_lower": 0.0,
+    "feasible_upper": 141222.0,
+    "clipping": "none",
+    "allocated_reads": 33369.0,
+    "residual_reads": -0.0,
+    "residual_fraction_of_raw": -0.0,
+    "shared_nodes_zero_to_target": 0,
+    "shared_reads_zero_to_target": 0.0
+  },
+  {
+    "sample": "ecoli_0.001",
+    "shared_nodes": 2758,
+    "raw_target_reads": 4739.7,
+    "feasible_lower": 0.0,
+    "feasible_upper": 118992.0,
+    "clipping": "none",
+    "allocated_reads": 4739.7,
+    "residual_reads": -0.0,
+    "residual_fraction_of_raw": -0.0,
+    "shared_nodes_zero_to_target": 0,
+    "shared_reads_zero_to_target": 0.0
+  },
+  {
+    "sample": "ecoli_0",
+    "shared_nodes": 2355,
+    "raw_target_reads": 1491.2,
+    "feasible_lower": 0.0,
+    "feasible_upper": 116362.0,
+    "clipping": "none",
+    "allocated_reads": 1491.2,
+    "residual_reads": 0.0,
+    "residual_fraction_of_raw": 0.0,
+    "shared_nodes_zero_to_target": 2154,
+    "shared_reads_zero_to_target": 113140.0
+  }
+]

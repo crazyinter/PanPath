@@ -1,0 +1,48 @@
+# 数据注册表：记录每个数据集的来源、版本、本地路径与校验
+datasets:
+  uhgg:
+    version: v1
+    source: https://www.ebi.ac.uk/metagenomics/
+    local: data/04_external/uhgg
+    downloaded: null
+  uhgg2:
+    version: v2.0
+    source: http://ftp.ebi.ac.uk/pub/databases/metagenomics/mgnify_genomes/human-gut/v2.0/
+    local: data/04_external/uhgg2
+    downloaded: null
+  refseq:
+    source: https://ftp.ncbi.nlm.nih.gov/genomes/
+    local: data/01_raw/genomes
+    downloaded: null
+  gtdb:
+    source: https://data.ace.uq.edu.au/public/gtdb/
+    local: data/04_external/gtdb
+    downloaded: null
+  dbcan3:
+    source: https://bcb.unl.edu/dbCAN2/
+    local: data/04_external/dbcan3
+    downloaded: null
+  card:
+    source: https://card.mcmaster.ca/
+    local: data/04_external/card
+    downloaded: null
+  vfdb:
+    source: http://www.mgc.ac.cn/VFs/
+    local: data/04_external/vfdb
+    downloaded: null
+  phibase:
+    source: https://www.phi-base.org/
+    local: data/04_external/phibase
+    downloaded: null
+  hgtree_v2:
+    source: http://hgtree2.snu.ac.kr/
+    local: data/04_external/hgtree_v2
+    downloaded: null
+  go:
+    source: http://geneontology.org/
+    local: data/04_external/go
+    downloaded: null
+  crc_reads:
+    source: NCBI SRA
+    local: data/01_raw/reads
+    downloaded: null

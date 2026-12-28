@@ -1,0 +1,83 @@
+[
+  {
+    "error_rate": 0.005,
+    "read_length": 100,
+    "nodes_hit": 5399,
+    "true_coverage": 0.9738,
+    "fp_nodes": 9,
+    "mean_identity": 0.9024,
+    "specific_read_fraction": 0.3298
+  },
+  {
+    "error_rate": 0.005,
+    "read_length": 150,
+    "nodes_hit": 5375,
+    "true_coverage": 0.9711,
+    "fp_nodes": 0,
+    "mean_identity": 0.8607,
+    "specific_read_fraction": 0.368
+  },
+  {
+    "error_rate": 0.005,
+    "read_length": 250,
+    "nodes_hit": 5303,
+    "true_coverage": 0.9577,
+    "fp_nodes": 2,
+    "mean_identity": 0.831,
+    "specific_read_fraction": 0.3957
+  },
+  {
+    "error_rate": 0.01,
+    "read_length": 100,
+    "nodes_hit": 5393,
+    "true_coverage": 0.9731,
+    "fp_nodes": 7,
+    "mean_identity": 0.8862,
+    "specific_read_fraction": 0.3195
+  },
+  {
+    "error_rate": 0.01,
+    "read_length": 150,
+    "nodes_hit": 5383,
+    "true_coverage": 0.972,
+    "fp_nodes": 3,
+    "mean_identity": 0.8361,
+    "specific_read_fraction": 0.3642
+  },
+  {
+    "error_rate": 0.01,
+    "read_length": 250,
+    "nodes_hit": 5321,
+    "true_coverage": 0.9608,
+    "fp_nodes": 3,
+    "mean_identity": 0.8008,
+    "specific_read_fraction": 0.3927
+  },
+  {
+    "error_rate": 0.02,
+    "read_length": 100,
+    "nodes_hit": 5377,
+    "true_coverage": 0.9696,
+    "fp_nodes": 10,
+    "mean_identity": 0.8577,
+    "specific_read_fraction": 0.2965
+  },
+  {
+    "error_rate": 0.02,
+    "read_length": 150,
+    "nodes_hit": 5387,
+    "true_coverage": 0.9718,
+    "fp_nodes": 8,
+    "mean_identity": 0.7914,
+    "specific_read_fraction": 0.3524
+  },
+  {
+    "error_rate": 0.02,
+    "read_length": 250,
+    "nodes_hit": 5337,
+    "true_coverage": 0.9633,
+    "fp_nodes": 5,
+    "mean_identity": 0.7428,
+    "specific_read_fraction": 0.3882
+  }
+]

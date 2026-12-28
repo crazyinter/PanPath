@@ -1,0 +1,254 @@
+[
+  {
+    "sample": "mix_1000000",
+    "f_true": 0.49688,
+    "f_est": 0.49075,
+    "detected": true,
+    "graph_nodes": 5698,
+    "specific_nodes": 3132,
+    "linear_nodes": 3713,
+    "factor": 0.3037,
+    "antibiotics": {
+      "ciprofloxacin": {
+        "p": 1.0,
+        "true": "1",
+        "correct": 1
+      },
+      "ceftazidime": {
+        "p": 1.0,
+        "true": "1",
+        "correct": 1
+      },
+      "gentamicin": {
+        "p": 0.99,
+        "true": "1",
+        "correct": 1
+      },
+      "ampicillin": {
+        "p": 1.0,
+        "true": "1",
+        "correct": 1
+      },
+      "trimethoprim/sulfamethoxazole": {
+        "p": 0.925,
+        "true": "1",
+        "correct": 1
+      },
+      "meropenem": {
+        "p": 0.012,
+        "true": "0",
+        "correct": 1
+      }
+    }
+  },
+  {
+    "sample": "mix_200000",
+    "f_true": 0.16494,
+    "f_est": 0.16363,
+    "detected": true,
+    "graph_nodes": 5603,
+    "specific_nodes": 3053,
+    "linear_nodes": 3704,
+    "factor": 1.0,
+    "antibiotics": {
+      "ciprofloxacin": {
+        "p": 1.0,
+        "true": "1",
+        "correct": 1
+      },
+      "ceftazidime": {
+        "p": 0.999,
+        "true": "1",
+        "correct": 1
+      },
+      "gentamicin": {
+        "p": 0.997,
+        "true": "1",
+        "correct": 1
+      },
+      "ampicillin": {
+        "p": 1.0,
+        "true": "1",
+        "correct": 1
+      },
+      "trimethoprim/sulfamethoxazole": {
+        "p": 0.982,
+        "true": "1",
+        "correct": 1
+      },
+      "meropenem": {
+        "p": 0.001,
+        "true": "0",
+        "correct": 1
+      }
+    }
+  },
+  {
+    "sample": "mix_50000",
+    "f_true": 0.04706,
+    "f_est": 0.04802,
+    "detected": true,
+    "graph_nodes": 5310,
+    "specific_nodes": 2792,
+    "linear_nodes": 3626,
+    "factor": 1.0,
+    "antibiotics": {
+      "ciprofloxacin": {
+        "p": 0.989,
+        "true": "1",
+        "correct": 1
+      },
+      "ceftazidime": {
+        "p": 0.591,
+        "true": "1",
+        "correct": 1
+      },
+      "gentamicin": {
+        "p": 0.983,
+        "true": "1",
+        "correct": 1
+      },
+      "ampicillin": {
+        "p": 1.0,
+        "true": "1",
+        "correct": 1
+      },
+      "trimethoprim/sulfamethoxazole": {
+        "p": 0.61,
+        "true": "1",
+        "correct": 1
+      },
+      "meropenem": {
+        "p": 0.001,
+        "true": "0",
+        "correct": 1
+      }
+    }
+  },
+  {
+    "sample": "mix_10000",
+    "f_true": 0.00978,
+    "f_est": 0.01134,
+    "detected": true,
+    "graph_nodes": 4064,
+    "specific_nodes": 1937,
+    "linear_nodes": 2890,
+    "factor": 1.0,
+    "antibiotics": {
+      "ciprofloxacin": {
+        "p": 0.997,
+        "true": "1",
+        "correct": 1
+      },
+      "ceftazidime": {
+        "p": 0.106,
+        "true": "1",
+        "correct": 0
+      },
+      "gentamicin": {
+        "p": 0.367,
+        "true": "1",
+        "correct": 0
+      },
+      "ampicillin": {
+        "p": 1.0,
+        "true": "1",
+        "correct": 1
+      },
+      "trimethoprim/sulfamethoxazole": {
+        "p": 0.242,
+        "true": "1",
+        "correct": 0
+      },
+      "meropenem": {
+        "p": 0.0,
+        "true": "0",
+        "correct": 1
+      }
+    }
+  },
+  {
+    "sample": "mix_3000",
+    "f_true": 0.00295,
+    "f_est": 0.00479,
+    "detected": true,
+    "graph_nodes": 2599,
+    "specific_nodes": 1186,
+    "linear_nodes": 1853,
+    "factor": 1.0,
+    "antibiotics": {
+      "ciprofloxacin": {
+        "p": 0.005,
+        "true": "1",
+        "correct": 0
+      },
+      "ceftazidime": {
+        "p": 0.017,
+        "true": "1",
+        "correct": 0
+      },
+      "gentamicin": {
+        "p": 0.435,
+        "true": "1",
+        "correct": 0
+      },
+      "ampicillin": {
+        "p": 0.999,
+        "true": "1",
+        "correct": 1
+      },
+      "trimethoprim/sulfamethoxazole": {
+        "p": 0.253,
+        "true": "1",
+        "correct": 0
+      },
+      "meropenem": {
+        "p": 0.0,
+        "true": "0",
+        "correct": 1
+      }
+    }
+  },
+  {
+    "sample": "mix_0",
+    "f_true": 0.0,
+    "f_est": 0.00184,
+    "detected": false,
+    "graph_nodes": 1254,
+    "specific_nodes": 558,
+    "linear_nodes": 880,
+    "factor": 1.0,
+    "antibiotics": {
+      "ciprofloxacin": {
+        "p": 0.108,
+        "true": "1",
+        "correct": null
+      },
+      "ceftazidime": {
+        "p": 0.005,
+        "true": "1",
+        "correct": null
+      },
+      "gentamicin": {
+        "p": 0.864,
+        "true": "1",
+        "correct": null
+      },
+      "ampicillin": {
+        "p": 0.998,
+        "true": "1",
+        "correct": null
+      },
+      "trimethoprim/sulfamethoxazole": {
+        "p": 0.608,
+        "true": "1",
+        "correct": null
+      },
+      "meropenem": {
+        "p": 0.003,
+        "true": "0",
+        "correct": null
+      }
+    }
+  }
+]

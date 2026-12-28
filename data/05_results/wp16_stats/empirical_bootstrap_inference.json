@@ -1,0 +1,596 @@
+{
+  "amoxicillin": {
+    "n_boot": 800,
+    "auprc_ci": [
+      0.1778830986319292,
+      0.2391496086013171
+    ],
+    "auroc_ci": [
+      0.24303469368732053,
+      0.30104330192512757
+    ],
+    "empirical_p_auprc": 0.0012484394506866417,
+    "empirical_p_auroc": 0.0012484394506866417,
+    "p_floor": 0.0012484394506866417,
+    "ap_stepwise_graph": 0.9275519020465844,
+    "ap_trapezoid_graph": 0.9273413655874942,
+    "ap_stepwise_linear": 0.7170246355291858,
+    "ap_trapezoid_linear": 0.7162070919130556
+  },
+  "amoxicillin/clavulanic acid": {
+    "n_boot": 800,
+    "auprc_ci": [
+      0.209254461256471,
+      0.26486773087383436
+    ],
+    "auroc_ci": [
+      0.1521412485868178,
+      0.19183575527607213
+    ],
+    "empirical_p_auprc": 0.0012484394506866417,
+    "empirical_p_auroc": 0.0012484394506866417,
+    "p_floor": 0.0012484394506866417,
+    "ap_stepwise_graph": 0.6711751742268182,
+    "ap_trapezoid_graph": 0.6709685403919191,
+    "ap_stepwise_linear": 0.43485513160157463,
+    "ap_trapezoid_linear": 0.4343074142166702
+  },
+  "amoxycillin_clavulanic_acid": {
+    "n_boot": 800,
+    "auprc_ci": [
+      -0.016808810082609343,
+      0.1110951207302332
+    ],
+    "auroc_ci": [
+      0.026986080484205137,
+      0.14633810230685232
+    ],
+    "empirical_p_auprc": 0.07740324594257178,
+    "empirical_p_auroc": 0.006242197253433208,
+    "p_floor": 0.0012484394506866417,
+    "ap_stepwise_graph": 0.5998655952200336,
+    "ap_trapezoid_graph": 0.5951723209975213,
+    "ap_stepwise_linear": 0.5535900877029977,
+    "ap_trapezoid_linear": 0.5508452127986021
+  },
+  "ampicillin": {
+    "n_boot": 800,
+    "auprc_ci": [
+      0.16178634735994224,
+      0.19051438572413182
+    ],
+    "auroc_ci": [
+      0.18927457956233848,
+      0.21263276773307102
+    ],
+    "empirical_p_auprc": 0.0012484394506866417,
+    "empirical_p_auroc": 0.0012484394506866417,
+    "p_floor": 0.0012484394506866417,
+    "ap_stepwise_graph": 0.9567064558127489,
+    "ap_trapezoid_graph": 0.9566995948480295,
+    "ap_stepwise_linear": 0.7803421362283731,
+    "ap_trapezoid_linear": 0.7801165347800929
+  },
+  "ampicillin/sulbactam": {
+    "n_boot": 800,
+    "auprc_ci": [
+      0.05932463754328131,
+      0.1365266664780569
+    ],
+    "auroc_ci": [
+      0.0933905846628434,
+      0.18158144143664298
+    ],
+    "empirical_p_auprc": 0.0012484394506866417,
+    "empirical_p_auroc": 0.0012484394506866417,
+    "p_floor": 0.0012484394506866417,
+    "ap_stepwise_graph": 0.8744232536281749,
+    "ap_trapezoid_graph": 0.8741246138125003,
+    "ap_stepwise_linear": 0.7765491391915764,
+    "ap_trapezoid_linear": 0.7757627625535254
+  },
+  "aztreonam": {
+    "n_boot": 800,
+    "auprc_ci": [
+      0.139509608920851,
+      0.21236894669239642
+    ],
+    "auroc_ci": [
+      0.09683523369692917,
+      0.13645867524895214
+    ],
+    "empirical_p_auprc": 0.0012484394506866417,
+    "empirical_p_auroc": 0.0012484394506866417,
+    "p_floor": 0.0012484394506866417,
+    "ap_stepwise_graph": 0.7766306733043308,
+    "ap_trapezoid_graph": 0.7761382112301756,
+    "ap_stepwise_linear": 0.6002687613575042,
+    "ap_trapezoid_linear": 0.5987061030996249
+  },
+  "cefazolin": {
+    "n_boot": 800,
+    "auprc_ci": [
+      0.056082515418572794,
+      0.11075816356033008
+    ],
+    "auroc_ci": [
+      0.14689095319319834,
+      0.24881444104086603
+    ],
+    "empirical_p_auprc": 0.0012484394506866417,
+    "empirical_p_auroc": 0.0012484394506866417,
+    "p_floor": 0.0012484394506866417,
+    "ap_stepwise_graph": 0.9513445072066434,
+    "ap_trapezoid_graph": 0.9512562272372138,
+    "ap_stepwise_linear": 0.8668117822138507,
+    "ap_trapezoid_linear": 0.8658527113261918
+  },
+  "cefepime": {
+    "n_boot": 800,
+    "auprc_ci": [
+      0.1636151445066952,
+      0.24840510158568807
+    ],
+    "auroc_ci": [
+      0.11680676620168201,
+      0.16222619223785237
+    ],
+    "empirical_p_auprc": 0.0012484394506866417,
+    "empirical_p_auroc": 0.0012484394506866417,
+    "p_floor": 0.0012484394506866417,
+    "ap_stepwise_graph": 0.6697772856481419,
+    "ap_trapezoid_graph": 0.6687334116785063,
+    "ap_stepwise_linear": 0.4637263554708776,
+    "ap_trapezoid_linear": 0.4617329904648945
+  },
+  "cefotaxime": {
+    "n_boot": 800,
+    "auprc_ci": [
+      0.35685015535725423,
+      0.40507466633003436
+    ],
+    "auroc_ci": [
+      0.17369379801602006,
+      0.1983830824312927
+    ],
+    "empirical_p_auprc": 0.0012484394506866417,
+    "empirical_p_auroc": 0.0012484394506866417,
+    "p_floor": 0.0012484394506866417,
+    "ap_stepwise_graph": 0.8784778633435447,
+    "ap_trapezoid_graph": 0.8783974803474293,
+    "ap_stepwise_linear": 0.4972785957280487,
+    "ap_trapezoid_linear": 0.496734762811975
+  },
+  "cefotaxime/clavulanic acid": {
+    "n_boot": 800,
+    "auprc_ci": [
+      0.0526613839956504,
+      0.14654221706620532
+    ],
+    "auroc_ci": [
+      0.06597926068919904,
+      0.17382522223793453
+    ],
+    "empirical_p_auprc": 0.0012484394506866417,
+    "empirical_p_auroc": 0.0012484394506866417,
+    "p_floor": 0.0012484394506866417,
+    "ap_stepwise_graph": 0.6138964643344439,
+    "ap_trapezoid_graph": 0.6123678819041936,
+    "ap_stepwise_linear": 0.5111191808262097,
+    "ap_trapezoid_linear": 0.5079254488665097
+  },
+  "cefoxitin": {
+    "n_boot": 800,
+    "auprc_ci": [
+      0.27067553515722703,
+      0.3516002903992897
+    ],
+    "auroc_ci": [
+      0.12189872920164517,
+      0.17440079552525067
+    ],
+    "empirical_p_auprc": 0.0012484394506866417,
+    "empirical_p_auroc": 0.0012484394506866417,
+    "p_floor": 0.0012484394506866417,
+    "ap_stepwise_graph": 0.7859061181282987,
+    "ap_trapezoid_graph": 0.7857150559556669,
+    "ap_stepwise_linear": 0.4716029906817427,
+    "ap_trapezoid_linear": 0.47051703137537926
+  },
+  "ceftazidime": {
+    "n_boot": 800,
+    "auprc_ci": [
+      0.3543370600380942,
+      0.40866625890768116
+    ],
+    "auroc_ci": [
+      0.1359325714191907,
+      0.16178327189790623
+    ],
+    "empirical_p_auprc": 0.0012484394506866417,
+    "empirical_p_auroc": 0.0012484394506866417,
+    "p_floor": 0.0012484394506866417,
+    "ap_stepwise_graph": 0.7691254561164825,
+    "ap_trapezoid_graph": 0.7689857897455896,
+    "ap_stepwise_linear": 0.38611878717271275,
+    "ap_trapezoid_linear": 0.3852222637146254
+  },
+  "ceftazidime/clavulanic acid": {
+    "n_boot": 800,
+    "auprc_ci": [
+      0.08090590761401018,
+      0.20775369160275806
+    ],
+    "auroc_ci": [
+      0.06607135291729761,
+      0.18922789517295566
+    ],
+    "empirical_p_auprc": 0.0012484394506866417,
+    "empirical_p_auroc": 0.0012484394506866417,
+    "p_floor": 0.0012484394506866417,
+    "ap_stepwise_graph": 0.4662990752843876,
+    "ap_trapezoid_graph": 0.46378796438390524,
+    "ap_stepwise_linear": 0.3187518797195811,
+    "ap_trapezoid_linear": 0.3128383360246581
+  },
+  "ceftriaxone": {
+    "n_boot": 800,
+    "auprc_ci": [
+      0.1311991532634959,
+      0.21002699078643947
+    ],
+    "auroc_ci": [
+      0.09603209554055195,
+      0.1381509960291228
+    ],
+    "empirical_p_auprc": 0.0012484394506866417,
+    "empirical_p_auroc": 0.0012484394506866417,
+    "p_floor": 0.0012484394506866417,
+    "ap_stepwise_graph": 0.9181321596437875,
+    "ap_trapezoid_graph": 0.9179986707700933,
+    "ap_stepwise_linear": 0.7443546433435908,
+    "ap_trapezoid_linear": 0.7435869084587683
+  },
+  "cefuroxime": {
+    "n_boot": 800,
+    "auprc_ci": [
+      0.27511188614047644,
+      0.34983600295099193
+    ],
+    "auroc_ci": [
+      0.0991955301117025,
+      0.14439075017939773
+    ],
+    "empirical_p_auprc": 0.0012484394506866417,
+    "empirical_p_auroc": 0.0012484394506866417,
+    "p_floor": 0.0012484394506866417,
+    "ap_stepwise_graph": 0.6319321025124779,
+    "ap_trapezoid_graph": 0.6316915653830264,
+    "ap_stepwise_linear": 0.3197873416395902,
+    "ap_trapezoid_linear": 0.3187138860106741
+  },
+  "cephalothin": {
+    "n_boot": 800,
+    "auprc_ci": [
+      0.04857938931850836,
+      0.09530027770130275
+    ],
+    "auroc_ci": [
+      0.10426249471162702,
+      0.17475609062695824
+    ],
+    "empirical_p_auprc": 0.0012484394506866417,
+    "empirical_p_auroc": 0.0012484394506866417,
+    "p_floor": 0.0012484394506866417,
+    "ap_stepwise_graph": 0.9643715410446638,
+    "ap_trapezoid_graph": 0.9643144040941449,
+    "ap_stepwise_linear": 0.8931013343526415,
+    "ap_trapezoid_linear": 0.8928180656242872
+  },
+  "chloramphenicol": {
+    "n_boot": 800,
+    "auprc_ci": [
+      0.19286959935811504,
+      0.25803541732950486
+    ],
+    "auroc_ci": [
+      0.1908133943041843,
+      0.2440959816372572
+    ],
+    "empirical_p_auprc": 0.0012484394506866417,
+    "empirical_p_auroc": 0.0012484394506866417,
+    "p_floor": 0.0012484394506866417,
+    "ap_stepwise_graph": 0.9203474480949604,
+    "ap_trapezoid_graph": 0.9202286308314036,
+    "ap_stepwise_linear": 0.6941755356753336,
+    "ap_trapezoid_linear": 0.6933528999109816
+  },
+  "ciprofloxacin": {
+    "n_boot": 800,
+    "auprc_ci": [
+      0.11681468247878056,
+      0.1528729286098711
+    ],
+    "auroc_ci": [
+      0.038658397747675016,
+      0.05199886605942902
+    ],
+    "empirical_p_auprc": 0.0012484394506866417,
+    "empirical_p_auroc": 0.0012484394506866417,
+    "p_floor": 0.0012484394506866417,
+    "ap_stepwise_graph": 0.8631051498826547,
+    "ap_trapezoid_graph": 0.8629655923285986,
+    "ap_stepwise_linear": 0.7270218278799535,
+    "ap_trapezoid_linear": 0.7266219651523036
+  },
+  "doxycycline": {
+    "n_boot": 800,
+    "auprc_ci": [
+      0.0834236799386216,
+      0.15755784963519445
+    ],
+    "auroc_ci": [
+      0.18784983113596462,
+      0.29860681063671674
+    ],
+    "empirical_p_auprc": 0.0012484394506866417,
+    "empirical_p_auroc": 0.0012484394506866417,
+    "p_floor": 0.0012484394506866417,
+    "ap_stepwise_graph": 0.9353457751037939,
+    "ap_trapezoid_graph": 0.9352140453914931,
+    "ap_stepwise_linear": 0.8154052095893648,
+    "ap_trapezoid_linear": 0.8142978643116301
+  },
+  "ertapenem": {
+    "n_boot": 800,
+    "auprc_ci": [
+      0.27288056071493044,
+      0.41263821542107043
+    ],
+    "auroc_ci": [
+      0.15359246136892635,
+      0.23100717263227397
+    ],
+    "empirical_p_auprc": 0.0012484394506866417,
+    "empirical_p_auroc": 0.0012484394506866417,
+    "p_floor": 0.0012484394506866417,
+    "ap_stepwise_graph": 0.7241878172890328,
+    "ap_trapezoid_graph": 0.7233829733018033,
+    "ap_stepwise_linear": 0.377860320328568,
+    "ap_trapezoid_linear": 0.37417135208531277
+  },
+  "gentamicin": {
+    "n_boot": 800,
+    "auprc_ci": [
+      0.48289984473199093,
+      0.5337092745180284
+    ],
+    "auroc_ci": [
+      0.18653898596626908,
+      0.2119820533096577
+    ],
+    "empirical_p_auprc": 0.0012484394506866417,
+    "empirical_p_auroc": 0.0012484394506866417,
+    "p_floor": 0.0012484394506866417,
+    "ap_stepwise_graph": 0.8401912741066745,
+    "ap_trapezoid_graph": 0.8396876161719107,
+    "ap_stepwise_linear": 0.33046863816509076,
+    "ap_trapezoid_linear": 0.32958544000175993
+  },
+  "imipenem": {
+    "n_boot": 800,
+    "auprc_ci": [
+      0.3575472242573297,
+      0.49892964143921714
+    ],
+    "auroc_ci": [
+      0.02616827550124015,
+      0.07281889175560806
+    ],
+    "empirical_p_auprc": 0.0012484394506866417,
+    "empirical_p_auroc": 0.0012484394506866417,
+    "p_floor": 0.0012484394506866417,
+    "ap_stepwise_graph": 0.7095062168718187,
+    "ap_trapezoid_graph": 0.7092148384418756,
+    "ap_stepwise_linear": 0.28164915713322075,
+    "ap_trapezoid_linear": 0.2795429962719348
+  },
+  "kanamycin": {
+    "n_boot": 800,
+    "auprc_ci": [
+      0.03718362425956567,
+      0.09954887514548963
+    ],
+    "auroc_ci": [
+      0.13549765807649997,
+      0.24750647861883823
+    ],
+    "empirical_p_auprc": 0.0012484394506866417,
+    "empirical_p_auroc": 0.0012484394506866417,
+    "p_floor": 0.0012484394506866417,
+    "ap_stepwise_graph": 0.9134444619056609,
+    "ap_trapezoid_graph": 0.9132425604880889,
+    "ap_stepwise_linear": 0.8457520866670781,
+    "ap_trapezoid_linear": 0.8452268323345549
+  },
+  "levofloxacin": {
+    "n_boot": 800,
+    "auprc_ci": [
+      0.020544770263429307,
+      0.0657595642187215
+    ],
+    "auroc_ci": [
+      0.016562755733947634,
+      0.09940710692569336
+    ],
+    "empirical_p_auprc": 0.0012484394506866417,
+    "empirical_p_auroc": 0.004993757802746567,
+    "p_floor": 0.0012484394506866417,
+    "ap_stepwise_graph": 0.9101549380622204,
+    "ap_trapezoid_graph": 0.9100450347270475,
+    "ap_stepwise_linear": 0.8665552786511074,
+    "ap_trapezoid_linear": 0.8661772249420698
+  },
+  "meropenem": {
+    "n_boot": 800,
+    "auprc_ci": [
+      0.09362583416637472,
+      0.2487238603943539
+    ],
+    "auroc_ci": [
+      0.03678533992109423,
+      0.15018862469895136
+    ],
+    "empirical_p_auprc": 0.0012484394506866417,
+    "empirical_p_auroc": 0.0024968789013732834,
+    "p_floor": 0.0012484394506866417,
+    "ap_stepwise_graph": 0.23141531170618715,
+    "ap_trapezoid_graph": 0.22896804357338793,
+    "ap_stepwise_linear": 0.05768797162506798,
+    "ap_trapezoid_linear": 0.0546741859009188
+  },
+  "nalidixic acid": {
+    "n_boot": 800,
+    "auprc_ci": [
+      0.1409984659863963,
+      0.20013792086167967
+    ],
+    "auroc_ci": [
+      0.09982406585172007,
+      0.13193923218919582
+    ],
+    "empirical_p_auprc": 0.0012484394506866417,
+    "empirical_p_auroc": 0.0012484394506866417,
+    "p_floor": 0.0012484394506866417,
+    "ap_stepwise_graph": 0.8958631722181452,
+    "ap_trapezoid_graph": 0.8957459000330985,
+    "ap_stepwise_linear": 0.7258719042125499,
+    "ap_trapezoid_linear": 0.7254210440006059
+  },
+  "piperacillin/tazobactam": {
+    "n_boot": 800,
+    "auprc_ci": [
+      0.2757118820872223,
+      0.3614140572187318
+    ],
+    "auroc_ci": [
+      0.1600824897844304,
+      0.21989260798885876
+    ],
+    "empirical_p_auprc": 0.0012484394506866417,
+    "empirical_p_auroc": 0.0012484394506866417,
+    "p_floor": 0.0012484394506866417,
+    "ap_stepwise_graph": 0.48406467495959593,
+    "ap_trapezoid_graph": 0.4836662425773515,
+    "ap_stepwise_linear": 0.16307478020676783,
+    "ap_trapezoid_linear": 0.16238371474397195
+  },
+  "streptomycin": {
+    "n_boot": 800,
+    "auprc_ci": [
+      0.09337575788325347,
+      0.14906013757074085
+    ],
+    "auroc_ci": [
+      0.22072058473651365,
+      0.309035703982381
+    ],
+    "empirical_p_auprc": 0.0012484394506866417,
+    "empirical_p_auroc": 0.0012484394506866417,
+    "p_floor": 0.0012484394506866417,
+    "ap_stepwise_graph": 0.9190280216600609,
+    "ap_trapezoid_graph": 0.9188426224176515,
+    "ap_stepwise_linear": 0.7962858427361619,
+    "ap_trapezoid_linear": 0.7951769629229006
+  },
+  "sulfamethoxazole": {
+    "n_boot": 800,
+    "auprc_ci": [
+      0.16743075722737724,
+      0.30038660155090074
+    ],
+    "auroc_ci": [
+      0.1956509125673038,
+      0.2919771093709442
+    ],
+    "empirical_p_auprc": 0.0012484394506866417,
+    "empirical_p_auroc": 0.0012484394506866417,
+    "p_floor": 0.0012484394506866417,
+    "ap_stepwise_graph": 0.8281277597184148,
+    "ap_trapezoid_graph": 0.8262012753431469,
+    "ap_stepwise_linear": 0.594834443646498,
+    "ap_trapezoid_linear": 0.5906985069157246
+  },
+  "tetracycline": {
+    "n_boot": 800,
+    "auprc_ci": [
+      0.11350142446130326,
+      0.1643464277627529
+    ],
+    "auroc_ci": [
+      0.19353264085122782,
+      0.24813273688008305
+    ],
+    "empirical_p_auprc": 0.0012484394506866417,
+    "empirical_p_auroc": 0.0012484394506866417,
+    "p_floor": 0.0012484394506866417,
+    "ap_stepwise_graph": 0.9524553338891579,
+    "ap_trapezoid_graph": 0.9524119475421634,
+    "ap_stepwise_linear": 0.8123247884846667,
+    "ap_trapezoid_linear": 0.8115106933360174
+  },
+  "tobramycin": {
+    "n_boot": 800,
+    "auprc_ci": [
+      0.31779590685753034,
+      0.4152976356821969
+    ],
+    "auroc_ci": [
+      0.1472849196793159,
+      0.20079482602022503
+    ],
+    "empirical_p_auprc": 0.0012484394506866417,
+    "empirical_p_auroc": 0.0012484394506866417,
+    "p_floor": 0.0012484394506866417,
+    "ap_stepwise_graph": 0.7595661229158815,
+    "ap_trapezoid_graph": 0.7588354981054494,
+    "ap_stepwise_linear": 0.39299157835817483,
+    "ap_trapezoid_linear": 0.3911360393173424
+  },
+  "trimethoprim": {
+    "n_boot": 800,
+    "auprc_ci": [
+      0.27417765454087545,
+      0.3623077648749116
+    ],
+    "auroc_ci": [
+      0.2400064478977895,
+      0.29989765993119577
+    ],
+    "empirical_p_auprc": 0.0012484394506866417,
+    "empirical_p_auroc": 0.0012484394506866417,
+    "p_floor": 0.0012484394506866417,
+    "ap_stepwise_graph": 0.856428602643252,
+    "ap_trapezoid_graph": 0.8561657199080437,
+    "ap_stepwise_linear": 0.5383317238602067,
+    "ap_trapezoid_linear": 0.5368995074910963
+  },
+  "trimethoprim/sulfamethoxazole": {
+    "n_boot": 800,
+    "auprc_ci": [
+      0.24837910225293158,
+      0.29486811072976865
+    ],
+    "auroc_ci": [
+      0.1909480400041191,
+      0.21905367756241595
+    ],
+    "empirical_p_auprc": 0.0012484394506866417,
+    "empirical_p_auroc": 0.0012484394506866417,
+    "p_floor": 0.0012484394506866417,
+    "ap_stepwise_graph": 0.8894214718879602,
+    "ap_trapezoid_graph": 0.8893411087067928,
+    "ap_stepwise_linear": 0.6178617333440248,
+    "ap_trapezoid_linear": 0.6175143944151495
+  }
+}

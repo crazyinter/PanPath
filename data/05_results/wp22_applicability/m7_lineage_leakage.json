@@ -1,0 +1,1314 @@
+{
+  "n_tasks": 33,
+  "distance_audit": {
+    "metric": "presence Jaccard distance (1 - intersection/union)",
+    "nearest_neighbour_distance": {
+      "mean": 0.9568686555301019,
+      "median": 0.9571181066727734,
+      "min": 0.9477272727272728,
+      "max": 0.9633550488599348,
+      "p05": 0.952518780590845,
+      "p95": 0.9605486075825767
+    },
+    "all_pair_distance_median": 0.9863584296573987,
+    "n_construction_within_0.05": 0,
+    "n_construction_within_0.10": 0
+  },
+  "macro_ap": {
+    "st_onehot": 0.4483416782506775,
+    "core_pca": 0.46760387559921646,
+    "shell_only": 0.7754415453818597,
+    "st_plus_shell": 0.7753921303197818,
+    "all_nodes": 0.7907880125445627,
+    "shell_increment_after_st": 0.3270504520691042
+  },
+  "per_task": [
+    {
+      "antibiotic": "amoxicillin",
+      "prevalence": 0.6180499597099114,
+      "ap": {
+        "st_onehot": 0.633304211115017,
+        "core_pca": 0.6831723109443263,
+        "shell_only": 0.9336661007991194,
+        "st_plus_shell": 0.9337539025322263,
+        "all_nodes": 0.9277549513369808,
+        "shell_increment_after_st": 0.30044969141720934
+      },
+      "fold_st_stats": [
+        {
+          "fold": 0,
+          "n_train_st": 164,
+          "n_singleton_st": 99
+        },
+        {
+          "fold": 1,
+          "n_train_st": 131,
+          "n_singleton_st": 79
+        },
+        {
+          "fold": 2,
+          "n_train_st": 159,
+          "n_singleton_st": 90
+        },
+        {
+          "fold": 3,
+          "n_train_st": 171,
+          "n_singleton_st": 96
+        },
+        {
+          "fold": 4,
+          "n_train_st": 147,
+          "n_singleton_st": 88
+        }
+      ]
+    },
+    {
+      "antibiotic": "amoxicillin/clavulanic acid",
+      "prevalence": 0.33613254652746255,
+      "ap": {
+        "st_onehot": 0.37376245708756306,
+        "core_pca": 0.30709664743899756,
+        "shell_only": 0.6872030315800682,
+        "st_plus_shell": 0.686607741279054,
+        "all_nodes": 0.6716021260108411,
+        "shell_increment_after_st": 0.31284528419149094
+      },
+      "fold_st_stats": [
+        {
+          "fold": 0,
+          "n_train_st": 365,
+          "n_singleton_st": 190
+        },
+        {
+          "fold": 1,
+          "n_train_st": 379,
+          "n_singleton_st": 200
+        },
+        {
+          "fold": 2,
+          "n_train_st": 369,
+          "n_singleton_st": 186
+        },
+        {
+          "fold": 3,
+          "n_train_st": 488,
+          "n_singleton_st": 263
+        },
+        {
+          "fold": 4,
+          "n_train_st": 388,
+          "n_singleton_st": 213
+        }
+      ]
+    },
+    {
+      "antibiotic": "amoxycillin_clavulanic_acid",
+      "prevalence": 0.5362318840579711,
+      "ap": {
+        "st_onehot": 0.5436036709163767,
+        "core_pca": 0.5238500225234112,
+        "shell_only": 0.6039576125010816,
+        "st_plus_shell": 0.6047238397400896,
+        "all_nodes": 0.5996994236289415,
+        "shell_increment_after_st": 0.06112016882371285
+      },
+      "fold_st_stats": [
+        {
+          "fold": 0,
+          "n_train_st": 77,
+          "n_singleton_st": 34
+        },
+        {
+          "fold": 1,
+          "n_train_st": 79,
+          "n_singleton_st": 39
+        },
+        {
+          "fold": 2,
+          "n_train_st": 78,
+          "n_singleton_st": 36
+        },
+        {
+          "fold": 3,
+          "n_train_st": 77,
+          "n_singleton_st": 34
+        },
+        {
+          "fold": 4,
+          "n_train_st": 78,
+          "n_singleton_st": 37
+        }
+      ]
+    },
+    {
+      "antibiotic": "ampicillin",
+      "prevalence": 0.594956109795179,
+      "ap": {
+        "st_onehot": 0.5998275673399055,
+        "core_pca": 0.6989455383504664,
+        "shell_only": 0.9440475479614339,
+        "st_plus_shell": 0.9442276206838384,
+        "all_nodes": 0.9567996613231455,
+        "shell_increment_after_st": 0.34440005334393287
+      },
+      "fold_st_stats": [
+        {
+          "fold": 0,
+          "n_train_st": 664,
+          "n_singleton_st": 370
+        },
+        {
+          "fold": 1,
+          "n_train_st": 661,
+          "n_singleton_st": 364
+        },
+        {
+          "fold": 2,
+          "n_train_st": 727,
+          "n_singleton_st": 441
+        },
+        {
+          "fold": 3,
+          "n_train_st": 639,
+          "n_singleton_st": 361
+        },
+        {
+          "fold": 4,
+          "n_train_st": 654,
+          "n_singleton_st": 364
+        }
+      ]
+    },
+    {
+      "antibiotic": "ampicillin/sulbactam",
+      "prevalence": 0.6993103448275862,
+      "ap": {
+        "st_onehot": 0.6909422527819901,
+        "core_pca": 0.7332243074292464,
+        "shell_only": 0.858955894811821,
+        "st_plus_shell": 0.8587629387418753,
+        "all_nodes": 0.8740032855918608,
+        "shell_increment_after_st": 0.1678206859598852
+      },
+      "fold_st_stats": [
+        {
+          "fold": 0,
+          "n_train_st": 145,
+          "n_singleton_st": 71
+        },
+        {
+          "fold": 1,
+          "n_train_st": 120,
+          "n_singleton_st": 64
+        },
+        {
+          "fold": 2,
+          "n_train_st": 126,
+          "n_singleton_st": 65
+        },
+        {
+          "fold": 3,
+          "n_train_st": 122,
+          "n_singleton_st": 68
+        },
+        {
+          "fold": 4,
+          "n_train_st": 128,
+          "n_singleton_st": 60
+        }
+      ]
+    },
+    {
+      "antibiotic": "aztreonam",
+      "prevalence": 0.35193621867881547,
+      "ap": {
+        "st_onehot": 0.3786592443992111,
+        "core_pca": 0.4514209127776684,
+        "shell_only": 0.775333186592045,
+        "st_plus_shell": 0.7741331931230802,
+        "all_nodes": 0.7772627691048868,
+        "shell_increment_after_st": 0.39547394872386904
+      },
+      "fold_st_stats": [
+        {
+          "fold": 0,
+          "n_train_st": 251,
+          "n_singleton_st": 140
+        },
+        {
+          "fold": 1,
+          "n_train_st": 278,
+          "n_singleton_st": 144
+        },
+        {
+          "fold": 2,
+          "n_train_st": 250,
+          "n_singleton_st": 138
+        },
+        {
+          "fold": 3,
+          "n_train_st": 238,
+          "n_singleton_st": 132
+        },
+        {
+          "fold": 4,
+          "n_train_st": 240,
+          "n_singleton_st": 134
+        }
+      ]
+    },
+    {
+      "antibiotic": "cefazolin",
+      "prevalence": 0.8378926038500507,
+      "ap": {
+        "st_onehot": 0.8546295295846285,
+        "core_pca": 0.8401448275530717,
+        "shell_only": 0.9456759974487716,
+        "st_plus_shell": 0.9456459091094904,
+        "all_nodes": 0.951039187994932,
+        "shell_increment_after_st": 0.09101637952486197
+      },
+      "fold_st_stats": [
+        {
+          "fold": 0,
+          "n_train_st": 149,
+          "n_singleton_st": 76
+        },
+        {
+          "fold": 1,
+          "n_train_st": 143,
+          "n_singleton_st": 69
+        },
+        {
+          "fold": 2,
+          "n_train_st": 155,
+          "n_singleton_st": 85
+        },
+        {
+          "fold": 3,
+          "n_train_st": 182,
+          "n_singleton_st": 97
+        },
+        {
+          "fold": 4,
+          "n_train_st": 152,
+          "n_singleton_st": 81
+        }
+      ]
+    },
+    {
+      "antibiotic": "cefepime",
+      "prevalence": 0.2818599311136625,
+      "ap": {
+        "st_onehot": 0.294072690406903,
+        "core_pca": 0.34603262527998857,
+        "shell_only": 0.6419598000882162,
+        "st_plus_shell": 0.6406012945496197,
+        "all_nodes": 0.669966016346663,
+        "shell_increment_after_st": 0.3465286041427167
+      },
+      "fold_st_stats": [
+        {
+          "fold": 0,
+          "n_train_st": 283,
+          "n_singleton_st": 154
+        },
+        {
+          "fold": 1,
+          "n_train_st": 280,
+          "n_singleton_st": 153
+        },
+        {
+          "fold": 2,
+          "n_train_st": 306,
+          "n_singleton_st": 160
+        },
+        {
+          "fold": 3,
+          "n_train_st": 274,
+          "n_singleton_st": 153
+        },
+        {
+          "fold": 4,
+          "n_train_st": 290,
+          "n_singleton_st": 168
+        }
+      ]
+    },
+    {
+      "antibiotic": "cefotaxime",
+      "prevalence": 0.24088595405145136,
+      "ap": {
+        "st_onehot": 0.26474427538471085,
+        "core_pca": 0.35985329369962604,
+        "shell_only": 0.8646931879191453,
+        "st_plus_shell": 0.8646865911897353,
+        "all_nodes": 0.878611200344163,
+        "shell_increment_after_st": 0.5999423158050246
+      },
+      "fold_st_stats": [
+        {
+          "fold": 0,
+          "n_train_st": 582,
+          "n_singleton_st": 335
+        },
+        {
+          "fold": 1,
+          "n_train_st": 671,
+          "n_singleton_st": 354
+        },
+        {
+          "fold": 2,
+          "n_train_st": 607,
+          "n_singleton_st": 338
+        },
+        {
+          "fold": 3,
+          "n_train_st": 633,
+          "n_singleton_st": 373
+        },
+        {
+          "fold": 4,
+          "n_train_st": 612,
+          "n_singleton_st": 344
+        }
+      ]
+    },
+    {
+      "antibiotic": "cefotaxime/clavulanic acid",
+      "prevalence": 0.5462962962962963,
+      "ap": {
+        "st_onehot": 0.5588784275410986,
+        "core_pca": 0.5681544426938413,
+        "shell_only": 0.5976824233753975,
+        "st_plus_shell": 0.5987486586452415,
+        "all_nodes": 0.6139213847078105,
+        "shell_increment_after_st": 0.039870231104142895
+      },
+      "fold_st_stats": [
+        {
+          "fold": 0,
+          "n_train_st": 98,
+          "n_singleton_st": 45
+        },
+        {
+          "fold": 1,
+          "n_train_st": 99,
+          "n_singleton_st": 45
+        },
+        {
+          "fold": 2,
+          "n_train_st": 113,
+          "n_singleton_st": 54
+        },
+        {
+          "fold": 3,
+          "n_train_st": 97,
+          "n_singleton_st": 46
+        },
+        {
+          "fold": 4,
+          "n_train_st": 98,
+          "n_singleton_st": 46
+        }
+      ]
+    },
+    {
+      "antibiotic": "cefoxitin",
+      "prevalence": 0.28255813953488373,
+      "ap": {
+        "st_onehot": 0.2819776411333116,
+        "core_pca": 0.2927899616402305,
+        "shell_only": 0.7529540404056791,
+        "st_plus_shell": 0.7527254401442849,
+        "all_nodes": 0.7856186985298698,
+        "shell_increment_after_st": 0.4707477990109733
+      },
+      "fold_st_stats": [
+        {
+          "fold": 0,
+          "n_train_st": 279,
+          "n_singleton_st": 144
+        },
+        {
+          "fold": 1,
+          "n_train_st": 296,
+          "n_singleton_st": 164
+        },
+        {
+          "fold": 2,
+          "n_train_st": 281,
+          "n_singleton_st": 156
+        },
+        {
+          "fold": 3,
+          "n_train_st": 308,
+          "n_singleton_st": 176
+        },
+        {
+          "fold": 4,
+          "n_train_st": 281,
+          "n_singleton_st": 152
+        }
+      ]
+    },
+    {
+      "antibiotic": "ceftazidime",
+      "prevalence": 0.15786715577099436,
+      "ap": {
+        "st_onehot": 0.1844202883253595,
+        "core_pca": 0.1945996166474452,
+        "shell_only": 0.737140159803042,
+        "st_plus_shell": 0.7378525102426289,
+        "all_nodes": 0.7683407604244209,
+        "shell_increment_after_st": 0.5534322219172694
+      },
+      "fold_st_stats": [
+        {
+          "fold": 0,
+          "n_train_st": 662,
+          "n_singleton_st": 368
+        },
+        {
+          "fold": 1,
+          "n_train_st": 656,
+          "n_singleton_st": 356
+        },
+        {
+          "fold": 2,
+          "n_train_st": 649,
+          "n_singleton_st": 361
+        },
+        {
+          "fold": 3,
+          "n_train_st": 658,
+          "n_singleton_st": 363
+        },
+        {
+          "fold": 4,
+          "n_train_st": 636,
+          "n_singleton_st": 356
+        }
+      ]
+    },
+    {
+      "antibiotic": "ceftazidime/clavulanic acid",
+      "prevalence": 0.2523191094619666,
+      "ap": {
+        "st_onehot": 0.25471660485450565,
+        "core_pca": 0.24494764804281322,
+        "shell_only": 0.438510181555948,
+        "st_plus_shell": 0.4388981114158146,
+        "all_nodes": 0.4685531932203092,
+        "shell_increment_after_st": 0.18418150656130894
+      },
+      "fold_st_stats": [
+        {
+          "fold": 0,
+          "n_train_st": 100,
+          "n_singleton_st": 49
+        },
+        {
+          "fold": 1,
+          "n_train_st": 97,
+          "n_singleton_st": 44
+        },
+        {
+          "fold": 2,
+          "n_train_st": 96,
+          "n_singleton_st": 42
+        },
+        {
+          "fold": 3,
+          "n_train_st": 106,
+          "n_singleton_st": 50
+        },
+        {
+          "fold": 4,
+          "n_train_st": 102,
+          "n_singleton_st": 47
+        }
+      ]
+    },
+    {
+      "antibiotic": "ceftriaxone",
+      "prevalence": 0.4747859181731684,
+      "ap": {
+        "st_onehot": 0.5891001191587335,
+        "core_pca": 0.4352810795339719,
+        "shell_only": 0.9149245733834874,
+        "st_plus_shell": 0.9147025891824366,
+        "all_nodes": 0.9184750877399467,
+        "shell_increment_after_st": 0.3256024700237031
+      },
+      "fold_st_stats": [
+        {
+          "fold": 0,
+          "n_train_st": 200,
+          "n_singleton_st": 110
+        },
+        {
+          "fold": 1,
+          "n_train_st": 187,
+          "n_singleton_st": 106
+        },
+        {
+          "fold": 2,
+          "n_train_st": 176,
+          "n_singleton_st": 95
+        },
+        {
+          "fold": 3,
+          "n_train_st": 195,
+          "n_singleton_st": 109
+        },
+        {
+          "fold": 4,
+          "n_train_st": 175,
+          "n_singleton_st": 96
+        }
+      ]
+    },
+    {
+      "antibiotic": "cefuroxime",
+      "prevalence": 0.15220179563916203,
+      "ap": {
+        "st_onehot": 0.19561234471424305,
+        "core_pca": 0.1828529680593446,
+        "shell_only": 0.6309197601970906,
+        "st_plus_shell": 0.6317911257132423,
+        "all_nodes": 0.6315767730555192,
+        "shell_increment_after_st": 0.4361787809989992
+      },
+      "fold_st_stats": [
+        {
+          "fold": 0,
+          "n_train_st": 436,
+          "n_singleton_st": 276
+        },
+        {
+          "fold": 1,
+          "n_train_st": 453,
+          "n_singleton_st": 293
+        },
+        {
+          "fold": 2,
+          "n_train_st": 443,
+          "n_singleton_st": 288
+        },
+        {
+          "fold": 3,
+          "n_train_st": 462,
+          "n_singleton_st": 298
+        },
+        {
+          "fold": 4,
+          "n_train_st": 451,
+          "n_singleton_st": 277
+        }
+      ]
+    },
+    {
+      "antibiotic": "cephalothin",
+      "prevalence": 0.6848072562358276,
+      "ap": {
+        "st_onehot": 0.6922248010168099,
+        "core_pca": 0.6874725722729776,
+        "shell_only": 0.9659757460375158,
+        "st_plus_shell": 0.9658419727237533,
+        "all_nodes": 0.9643715410446638,
+        "shell_increment_after_st": 0.27361717170694333
+      },
+      "fold_st_stats": [
+        {
+          "fold": 0,
+          "n_train_st": 150,
+          "n_singleton_st": 104
+        },
+        {
+          "fold": 1,
+          "n_train_st": 135,
+          "n_singleton_st": 90
+        },
+        {
+          "fold": 2,
+          "n_train_st": 144,
+          "n_singleton_st": 98
+        },
+        {
+          "fold": 3,
+          "n_train_st": 138,
+          "n_singleton_st": 97
+        },
+        {
+          "fold": 4,
+          "n_train_st": 138,
+          "n_singleton_st": 99
+        }
+      ]
+    },
+    {
+      "antibiotic": "chloramphenicol",
+      "prevalence": 0.5671191553544495,
+      "ap": {
+        "st_onehot": 0.552116735724689,
+        "core_pca": 0.5447853287602932,
+        "shell_only": 0.9188832881836966,
+        "st_plus_shell": 0.9190635478384319,
+        "all_nodes": 0.9202767157950398,
+        "shell_increment_after_st": 0.3669468121137429
+      },
+      "fold_st_stats": [
+        {
+          "fold": 0,
+          "n_train_st": 238,
+          "n_singleton_st": 114
+        },
+        {
+          "fold": 1,
+          "n_train_st": 232,
+          "n_singleton_st": 109
+        },
+        {
+          "fold": 2,
+          "n_train_st": 241,
+          "n_singleton_st": 119
+        },
+        {
+          "fold": 3,
+          "n_train_st": 237,
+          "n_singleton_st": 114
+        },
+        {
+          "fold": 4,
+          "n_train_st": 249,
+          "n_singleton_st": 124
+        }
+      ]
+    },
+    {
+      "antibiotic": "ciprofloxacin",
+      "prevalence": 0.30253577705247303,
+      "ap": {
+        "st_onehot": 0.3551071945180229,
+        "core_pca": 0.4048057175423902,
+        "shell_only": 0.8338919034517692,
+        "st_plus_shell": 0.834671727326652,
+        "all_nodes": 0.8629189686700889,
+        "shell_increment_after_st": 0.47956453280862904
+      },
+      "fold_st_stats": [
+        {
+          "fold": 0,
+          "n_train_st": 658,
+          "n_singleton_st": 354
+        },
+        {
+          "fold": 1,
+          "n_train_st": 664,
+          "n_singleton_st": 363
+        },
+        {
+          "fold": 2,
+          "n_train_st": 689,
+          "n_singleton_st": 377
+        },
+        {
+          "fold": 3,
+          "n_train_st": 644,
+          "n_singleton_st": 355
+        },
+        {
+          "fold": 4,
+          "n_train_st": 662,
+          "n_singleton_st": 367
+        }
+      ]
+    },
+    {
+      "antibiotic": "doxycycline",
+      "prevalence": 0.7913669064748201,
+      "ap": {
+        "st_onehot": 0.7989595132924603,
+        "core_pca": 0.7653495752978308,
+        "shell_only": 0.9375165407182294,
+        "st_plus_shell": 0.9376712240122533,
+        "all_nodes": 0.9352332623663191,
+        "shell_increment_after_st": 0.13871171071979305
+      },
+      "fold_st_stats": [
+        {
+          "fold": 0,
+          "n_train_st": 100,
+          "n_singleton_st": 43
+        },
+        {
+          "fold": 1,
+          "n_train_st": 105,
+          "n_singleton_st": 50
+        },
+        {
+          "fold": 2,
+          "n_train_st": 105,
+          "n_singleton_st": 47
+        },
+        {
+          "fold": 3,
+          "n_train_st": 108,
+          "n_singleton_st": 48
+        },
+        {
+          "fold": 4,
+          "n_train_st": 103,
+          "n_singleton_st": 48
+        }
+      ]
+    },
+    {
+      "antibiotic": "ertapenem",
+      "prevalence": 0.21311475409836064,
+      "ap": {
+        "st_onehot": 0.21999271301544696,
+        "core_pca": 0.23808636714727718,
+        "shell_only": 0.6081976741978846,
+        "st_plus_shell": 0.6081567007017781,
+        "all_nodes": 0.7228254490709716,
+        "shell_increment_after_st": 0.3881639876863311
+      },
+      "fold_st_stats": [
+        {
+          "fold": 0,
+          "n_train_st": 235,
+          "n_singleton_st": 150
+        },
+        {
+          "fold": 1,
+          "n_train_st": 183,
+          "n_singleton_st": 116
+        },
+        {
+          "fold": 2,
+          "n_train_st": 188,
+          "n_singleton_st": 125
+        },
+        {
+          "fold": 3,
+          "n_train_st": 171,
+          "n_singleton_st": 104
+        },
+        {
+          "fold": 4,
+          "n_train_st": 168,
+          "n_singleton_st": 105
+        }
+      ]
+    },
+    {
+      "antibiotic": "gentamicin",
+      "prevalence": 0.1536425510461306,
+      "ap": {
+        "st_onehot": 0.17591067275825983,
+        "core_pca": 0.21550718588644716,
+        "shell_only": 0.8316281410909622,
+        "st_plus_shell": 0.8318318982876755,
+        "all_nodes": 0.842208356855689,
+        "shell_increment_after_st": 0.6559212255294156
+      },
+      "fold_st_stats": [
+        {
+          "fold": 0,
+          "n_train_st": 671,
+          "n_singleton_st": 370
+        },
+        {
+          "fold": 1,
+          "n_train_st": 683,
+          "n_singleton_st": 374
+        },
+        {
+          "fold": 2,
+          "n_train_st": 684,
+          "n_singleton_st": 378
+        },
+        {
+          "fold": 3,
+          "n_train_st": 689,
+          "n_singleton_st": 383
+        },
+        {
+          "fold": 4,
+          "n_train_st": 666,
+          "n_singleton_st": 383
+        }
+      ]
+    },
+    {
+      "antibiotic": "imipenem",
+      "prevalence": 0.05981794538361508,
+      "ap": {
+        "st_onehot": 0.05990268530175623,
+        "core_pca": 0.12193111112392341,
+        "shell_only": 0.6862042545559943,
+        "st_plus_shell": 0.6857276329169077,
+        "all_nodes": 0.7089711972687065,
+        "shell_increment_after_st": 0.6258249476151515
+      },
+      "fold_st_stats": [
+        {
+          "fold": 0,
+          "n_train_st": 282,
+          "n_singleton_st": 138
+        },
+        {
+          "fold": 1,
+          "n_train_st": 273,
+          "n_singleton_st": 138
+        },
+        {
+          "fold": 2,
+          "n_train_st": 272,
+          "n_singleton_st": 141
+        },
+        {
+          "fold": 3,
+          "n_train_st": 273,
+          "n_singleton_st": 141
+        },
+        {
+          "fold": 4,
+          "n_train_st": 277,
+          "n_singleton_st": 146
+        }
+      ]
+    },
+    {
+      "antibiotic": "kanamycin",
+      "prevalence": 0.795,
+      "ap": {
+        "st_onehot": 0.7838429141975725,
+        "core_pca": 0.8213822263716263,
+        "shell_only": 0.9082229916212873,
+        "st_plus_shell": 0.9085223185714024,
+        "all_nodes": 0.9142698217528676,
+        "shell_increment_after_st": 0.12467940437382996
+      },
+      "fold_st_stats": [
+        {
+          "fold": 0,
+          "n_train_st": 105,
+          "n_singleton_st": 43
+        },
+        {
+          "fold": 1,
+          "n_train_st": 102,
+          "n_singleton_st": 43
+        },
+        {
+          "fold": 2,
+          "n_train_st": 114,
+          "n_singleton_st": 52
+        },
+        {
+          "fold": 3,
+          "n_train_st": 108,
+          "n_singleton_st": 48
+        },
+        {
+          "fold": 4,
+          "n_train_st": 104,
+          "n_singleton_st": 42
+        }
+      ]
+    },
+    {
+      "antibiotic": "levofloxacin",
+      "prevalence": 0.8008342022940563,
+      "ap": {
+        "st_onehot": 0.8095321159145693,
+        "core_pca": 0.8452729709877583,
+        "shell_only": 0.9066401884605093,
+        "st_plus_shell": 0.907096532030398,
+        "all_nodes": 0.9099829620078065,
+        "shell_increment_after_st": 0.09756441611582867
+      },
+      "fold_st_stats": [
+        {
+          "fold": 0,
+          "n_train_st": 146,
+          "n_singleton_st": 74
+        },
+        {
+          "fold": 1,
+          "n_train_st": 147,
+          "n_singleton_st": 74
+        },
+        {
+          "fold": 2,
+          "n_train_st": 174,
+          "n_singleton_st": 84
+        },
+        {
+          "fold": 3,
+          "n_train_st": 156,
+          "n_singleton_st": 82
+        },
+        {
+          "fold": 4,
+          "n_train_st": 154,
+          "n_singleton_st": 82
+        }
+      ]
+    },
+    {
+      "antibiotic": "meropenem",
+      "prevalence": 0.015453562046051614,
+      "ap": {
+        "st_onehot": 0.015510183763274161,
+        "core_pca": 0.031542779141315994,
+        "shell_only": 0.1901223804080292,
+        "st_plus_shell": 0.1879376273664445,
+        "all_nodes": 0.23590858177617416,
+        "shell_increment_after_st": 0.17242744360317036
+      },
+      "fold_st_stats": [
+        {
+          "fold": 0,
+          "n_train_st": 578,
+          "n_singleton_st": 316
+        },
+        {
+          "fold": 1,
+          "n_train_st": 575,
+          "n_singleton_st": 316
+        },
+        {
+          "fold": 2,
+          "n_train_st": 568,
+          "n_singleton_st": 312
+        },
+        {
+          "fold": 3,
+          "n_train_st": 580,
+          "n_singleton_st": 323
+        },
+        {
+          "fold": 4,
+          "n_train_st": 564,
+          "n_singleton_st": 309
+        }
+      ]
+    },
+    {
+      "antibiotic": "nalidixic acid",
+      "prevalence": 0.41492368569813454,
+      "ap": {
+        "st_onehot": 0.4345690615830263,
+        "core_pca": 0.5601269585229884,
+        "shell_only": 0.8735743280972283,
+        "st_plus_shell": 0.8733677779359402,
+        "all_nodes": 0.8951378404425747,
+        "shell_increment_after_st": 0.43879871635291395
+      },
+      "fold_st_stats": [
+        {
+          "fold": 0,
+          "n_train_st": 284,
+          "n_singleton_st": 141
+        },
+        {
+          "fold": 1,
+          "n_train_st": 303,
+          "n_singleton_st": 166
+        },
+        {
+          "fold": 2,
+          "n_train_st": 267,
+          "n_singleton_st": 143
+        },
+        {
+          "fold": 3,
+          "n_train_st": 274,
+          "n_singleton_st": 140
+        },
+        {
+          "fold": 4,
+          "n_train_st": 269,
+          "n_singleton_st": 142
+        }
+      ]
+    },
+    {
+      "antibiotic": "piperacillin/tazobactam",
+      "prevalence": 0.07867624102403996,
+      "ap": {
+        "st_onehot": 0.07894436286026416,
+        "core_pca": 0.10278627610224389,
+        "shell_only": 0.3956911805997851,
+        "st_plus_shell": 0.3959562967350533,
+        "all_nodes": 0.4846383327970405,
+        "shell_increment_after_st": 0.3170119338747891
+      },
+      "fold_st_stats": [
+        {
+          "fold": 0,
+          "n_train_st": 521,
+          "n_singleton_st": 305
+        },
+        {
+          "fold": 1,
+          "n_train_st": 524,
+          "n_singleton_st": 308
+        },
+        {
+          "fold": 2,
+          "n_train_st": 526,
+          "n_singleton_st": 315
+        },
+        {
+          "fold": 3,
+          "n_train_st": 511,
+          "n_singleton_st": 298
+        },
+        {
+          "fold": 4,
+          "n_train_st": 511,
+          "n_singleton_st": 294
+        }
+      ]
+    },
+    {
+      "antibiotic": "streptomycin",
+      "prevalence": 0.7564234326824255,
+      "ap": {
+        "st_onehot": 0.7557964991110135,
+        "core_pca": 0.7284046098586991,
+        "shell_only": 0.9191792469301687,
+        "st_plus_shell": 0.9187106628508122,
+        "all_nodes": 0.9191066286925782,
+        "shell_increment_after_st": 0.1629141637397986
+      },
+      "fold_st_stats": [
+        {
+          "fold": 0,
+          "n_train_st": 173,
+          "n_singleton_st": 80
+        },
+        {
+          "fold": 1,
+          "n_train_st": 175,
+          "n_singleton_st": 81
+        },
+        {
+          "fold": 2,
+          "n_train_st": 176,
+          "n_singleton_st": 72
+        },
+        {
+          "fold": 3,
+          "n_train_st": 167,
+          "n_singleton_st": 72
+        },
+        {
+          "fold": 4,
+          "n_train_st": 174,
+          "n_singleton_st": 79
+        }
+      ]
+    },
+    {
+      "antibiotic": "sulfamethoxazole",
+      "prevalence": 0.5128865979381443,
+      "ap": {
+        "st_onehot": 0.5237867738582678,
+        "core_pca": 0.5307511083808131,
+        "shell_only": 0.8341379858038219,
+        "st_plus_shell": 0.8323280449041286,
+        "all_nodes": 0.8281277597184148,
+        "shell_increment_after_st": 0.3085412710458608
+      },
+      "fold_st_stats": [
+        {
+          "fold": 0,
+          "n_train_st": 102,
+          "n_singleton_st": 56
+        },
+        {
+          "fold": 1,
+          "n_train_st": 107,
+          "n_singleton_st": 58
+        },
+        {
+          "fold": 2,
+          "n_train_st": 100,
+          "n_singleton_st": 55
+        },
+        {
+          "fold": 3,
+          "n_train_st": 107,
+          "n_singleton_st": 59
+        },
+        {
+          "fold": 4,
+          "n_train_st": 101,
+          "n_singleton_st": 60
+        }
+      ]
+    },
+    {
+      "antibiotic": "tetracycline",
+      "prevalence": 0.7129032258064516,
+      "ap": {
+        "st_onehot": 0.7117754663208161,
+        "core_pca": 0.7170016419996155,
+        "shell_only": 0.9513496862561471,
+        "st_plus_shell": 0.9517455592518596,
+        "all_nodes": 0.9524176430602854,
+        "shell_increment_after_st": 0.23997009293104343
+      },
+      "fold_st_stats": [
+        {
+          "fold": 0,
+          "n_train_st": 245,
+          "n_singleton_st": 119
+        },
+        {
+          "fold": 1,
+          "n_train_st": 254,
+          "n_singleton_st": 127
+        },
+        {
+          "fold": 2,
+          "n_train_st": 260,
+          "n_singleton_st": 129
+        },
+        {
+          "fold": 3,
+          "n_train_st": 267,
+          "n_singleton_st": 125
+        },
+        {
+          "fold": 4,
+          "n_train_st": 271,
+          "n_singleton_st": 144
+        }
+      ]
+    },
+    {
+      "antibiotic": "tobramycin",
+      "prevalence": 0.2298919567827131,
+      "ap": {
+        "st_onehot": 0.27097826774861133,
+        "core_pca": 0.26717367966118094,
+        "shell_only": 0.7784725190078685,
+        "st_plus_shell": 0.7790937654570069,
+        "all_nodes": 0.760810027908311,
+        "shell_increment_after_st": 0.5081154977083956
+      },
+      "fold_st_stats": [
+        {
+          "fold": 0,
+          "n_train_st": 302,
+          "n_singleton_st": 193
+        },
+        {
+          "fold": 1,
+          "n_train_st": 283,
+          "n_singleton_st": 180
+        },
+        {
+          "fold": 2,
+          "n_train_st": 286,
+          "n_singleton_st": 177
+        },
+        {
+          "fold": 3,
+          "n_train_st": 281,
+          "n_singleton_st": 178
+        },
+        {
+          "fold": 4,
+          "n_train_st": 313,
+          "n_singleton_st": 192
+        }
+      ]
+    },
+    {
+      "antibiotic": "trimethoprim",
+      "prevalence": 0.44081632653061226,
+      "ap": {
+        "st_onehot": 0.451575864352987,
+        "core_pca": 0.4518127736796665,
+        "shell_only": 0.8363044197250297,
+        "st_plus_shell": 0.8360563280476405,
+        "all_nodes": 0.8557994576238339,
+        "shell_increment_after_st": 0.3844804636946535
+      },
+      "fold_st_stats": [
+        {
+          "fold": 0,
+          "n_train_st": 269,
+          "n_singleton_st": 173
+        },
+        {
+          "fold": 1,
+          "n_train_st": 284,
+          "n_singleton_st": 181
+        },
+        {
+          "fold": 2,
+          "n_train_st": 279,
+          "n_singleton_st": 179
+        },
+        {
+          "fold": 3,
+          "n_train_st": 272,
+          "n_singleton_st": 170
+        },
+        {
+          "fold": 4,
+          "n_train_st": 265,
+          "n_singleton_st": 161
+        }
+      ]
+    },
+    {
+      "antibiotic": "trimethoprim/sulfamethoxazole",
+      "prevalence": 0.40075933347395065,
+      "ap": {
+        "st_onehot": 0.40649823219095504,
+        "core_pca": 0.5343688094226491,
+        "shell_only": 0.8859550240330946,
+        "st_plus_shell": 0.8862992173020036,
+        "all_nodes": 0.8897753477589119,
+        "shell_increment_after_st": 0.4798009851110485
+      },
+      "fold_st_stats": [
+        {
+          "fold": 0,
+          "n_train_st": 478,
+          "n_singleton_st": 268
+        },
+        {
+          "fold": 1,
+          "n_train_st": 478,
+          "n_singleton_st": 275
+        },
+        {
+          "fold": 2,
+          "n_train_st": 493,
+          "n_singleton_st": 293
+        },
+        {
+          "fold": 3,
+          "n_train_st": 474,
+          "n_singleton_st": 280
+        },
+        {
+          "fold": 4,
+          "n_train_st": 498,
+          "n_singleton_st": 280
+        }
+      ]
+    }
+  ]
+}

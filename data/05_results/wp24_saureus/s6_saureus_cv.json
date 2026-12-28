@@ -1,0 +1,164 @@
+{
+  "results": {
+    "all": {
+      "per_drug": {
+        "penicillin": {
+          "n": 316,
+          "n_resistant": 230,
+          "macro_ap": 0.9740129147574994
+        },
+        "methicillin": {
+          "n": 321,
+          "n_resistant": 182,
+          "macro_ap": 0.9897213278666833
+        },
+        "ciprofloxacin": {
+          "n": 335,
+          "n_resistant": 102,
+          "macro_ap": 0.6809980322209231
+        },
+        "erythromycin": {
+          "n": 318,
+          "n_resistant": 133,
+          "macro_ap": 0.803734195434011
+        },
+        "clindamycin": {
+          "n": 311,
+          "n_resistant": 87,
+          "macro_ap": 0.7435586229391661
+        },
+        "gentamicin": {
+          "n": 330,
+          "n_resistant": 57,
+          "macro_ap": 0.48945557080891655
+        },
+        "tetracycline": {
+          "n": 342,
+          "n_resistant": 54,
+          "macro_ap": 0.7974278181110179
+        },
+        "trimethoprim/sulfamethoxazole": {
+          "n": 313,
+          "n_resistant": 24,
+          "macro_ap": 0.6298573808880711
+        }
+      },
+      "macro_ap": 0.7635957328782861,
+      "n_nodes": 7933,
+      "delta_vs_persistent": 0.3599028465134434
+    },
+    "persistent_shell": {
+      "per_drug": {
+        "penicillin": {
+          "n": 316,
+          "n_resistant": 230,
+          "macro_ap": 0.981434118726778
+        },
+        "methicillin": {
+          "n": 321,
+          "n_resistant": 182,
+          "macro_ap": 0.995596463317486
+        },
+        "ciprofloxacin": {
+          "n": 335,
+          "n_resistant": 102,
+          "macro_ap": 0.658307740295055
+        },
+        "erythromycin": {
+          "n": 318,
+          "n_resistant": 133,
+          "macro_ap": 0.8283736512960946
+        },
+        "clindamycin": {
+          "n": 311,
+          "n_resistant": 87,
+          "macro_ap": 0.7463989670641079
+        },
+        "gentamicin": {
+          "n": 330,
+          "n_resistant": 57,
+          "macro_ap": 0.6035777617641497
+        },
+        "tetracycline": {
+          "n": 342,
+          "n_resistant": 54,
+          "macro_ap": 0.7919188792995961
+        },
+        "trimethoprim/sulfamethoxazole": {
+          "n": 313,
+          "n_resistant": 24,
+          "macro_ap": 0.6578639838182814
+        }
+      },
+      "macro_ap": 0.7829339456976936,
+      "n_nodes": 3942,
+      "delta_vs_persistent": 0.3792410593328509
+    },
+    "persistent": {
+      "per_drug": {
+        "penicillin": {
+          "n": 316,
+          "n_resistant": 230,
+          "macro_ap": 0.8075939036940765
+        },
+        "methicillin": {
+          "n": 321,
+          "n_resistant": 182,
+          "macro_ap": 0.641637601933631
+        },
+        "ciprofloxacin": {
+          "n": 335,
+          "n_resistant": 102,
+          "macro_ap": 0.3172929546985789
+        },
+        "erythromycin": {
+          "n": 318,
+          "n_resistant": 133,
+          "macro_ap": 0.4689638057499377
+        },
+        "clindamycin": {
+          "n": 311,
+          "n_resistant": 87,
+          "macro_ap": 0.316626306320166
+        },
+        "gentamicin": {
+          "n": 330,
+          "n_resistant": 57,
+          "macro_ap": 0.2592101996044678
+        },
+        "tetracycline": {
+          "n": 342,
+          "n_resistant": 54,
+          "macro_ap": 0.285587263206505
+        },
+        "trimethoprim/sulfamethoxazole": {
+          "n": 313,
+          "n_resistant": 24,
+          "macro_ap": 0.13263105571137895
+        }
+      },
+      "macro_ap": 0.4036928863648427,
+      "n_nodes": 2124,
+      "delta_vs_persistent": 0.0
+    }
+  },
+  "n_isolates": 400,
+  "n_lineage_groups": 111,
+  "fold_sizes": [
+    80,
+    80,
+    80,
+    80,
+    80
+  ],
+  "drugs": [
+    "penicillin",
+    "methicillin",
+    "ciprofloxacin",
+    "erythromycin",
+    "clindamycin",
+    "gentamicin",
+    "tetracycline",
+    "trimethoprim/sulfamethoxazole"
+  ]
+}

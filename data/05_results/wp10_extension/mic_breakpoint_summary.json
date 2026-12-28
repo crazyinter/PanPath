@@ -1,0 +1,82 @@
+{
+  "amoxicillin": {
+    "our_column": "amoxicillin",
+    "s_cut": 8.0,
+    "r_cut": 8.0,
+    "n_total": 544,
+    "n_susceptible": 66,
+    "n_resistant": 478,
+    "n_excluded": 0,
+    "resistance_rate": 0.8787
+  },
+  "amoxicillin_clavulanic_acid": {
+    "our_column": "amoxycillin_clavulanic_acid",
+    "s_cut": 8.0,
+    "r_cut": 8.0,
+    "n_total": 450,
+    "n_susceptible": 59,
+    "n_resistant": 391,
+    "n_excluded": 0,
+    "resistance_rate": 0.8689
+  },
+  "cefepime": {
+    "our_column": "cefepime",
+    "s_cut": 1.0,
+    "r_cut": 4.0,
+    "n_total": 722,
+    "n_susceptible": 473,
+    "n_resistant": 205,
+    "n_excluded": 44,
+    "resistance_rate": 0.3024
+  },
+  "ceftazidime": {
+    "our_column": "ceftazidime",
+    "s_cut": 1.0,
+    "r_cut": 4.0,
+    "n_total": 721,
+    "n_susceptible": 440,
+    "n_resistant": 212,
+    "n_excluded": 69,
+    "resistance_rate": 0.3252
+  },
+  "chloramphenicol": {
+    "our_column": "chloramphenicol",
+    "s_cut": 8.0,
+    "r_cut": 8.0,
+    "n_total": 709,
+    "n_susceptible": 656,
+    "n_resistant": 53,
+    "n_excluded": 0,
+    "resistance_rate": 0.0748
+  },
+  "ciprofloxacin": {
+    "our_column": "ciprofloxacin",
+    "s_cut": 0.25,
+    "r_cut": 0.5,
+    "n_total": 703,
+    "n_susceptible": 430,
+    "n_resistant": 266,
+    "n_excluded": 7,
+    "resistance_rate": 0.3822
+  },
+  "gentamicin": {
+    "our_column": "gentamicin",
+    "s_cut": 2.0,
+    "r_cut": 2.0,
+    "n_total": 532,
+    "n_susceptible": 355,
+    "n_resistant": 177,
+    "n_excluded": 0,
+    "resistance_rate": 0.3327
+  },
+  "meropenem": {
+    "our_column": "meropenem",
+    "s_cut": 2.0,
+    "r_cut": 8.0,
+    "n_total": 711,
+    "n_susceptible": 687,
+    "n_resistant": 14,
+    "n_excluded": 10,
+    "resistance_rate": 0.02
+  }
+}

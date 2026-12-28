@@ -1,0 +1,13 @@
+training evidence loaded
+heads trained
+done ERR12778389: in=4920 g_nodes=1561 ident=0.549
+done ERR12778390: in=3194 g_nodes=1311 ident=0.608
+done ERR12778391: in=943 g_nodes=589 ident=0.545
+done ERR12778392: in=261801 g_nodes=4982 ident=0.621
+
+=== anchor quality ===
+        run  input_reads  graph_mapped_reads  graph_nodes  graph_mean_ident  linear_mapped_reads  linear_nodes  linear_mean_ident
+ERR12778389         4920                3336         1561          0.548611                 2343          1322           0.535539
+ERR12778390         3194                1894         1311          0.607689                 1616          1121           0.658417
+ERR12778391          943                 664          589          0.544820                  567           506           0.538243
+ERR12778392       261801              256064         4982          0.620812               196752          3631           0.596494

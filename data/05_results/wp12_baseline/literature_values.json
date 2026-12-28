@@ -1,0 +1,94 @@
+{
+  "link1_graph_building": {
+    "口径说明": "以下数值来自各方法原始论文，数据集、聚类阈值与指标各不相同，不能与本地 50 株统一实测直接横向比较，仅作定位参考",
+    "items": [
+      {
+        "method": "PGAP2",
+        "venue": "Nature Communications 2025",
+        "metric": "模拟数据集平均 ARI 0.9997；E. coli 八谱系金标准 accuracy 0.9932（Panaroo 0.9917）；千基因组 6 分钟，较 Roary 快约 23 倍、内存约为其 1/3",
+        "dataset": "16 组同源/旁系阈值模拟 + E. coli 金标准",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41213900/"
+      },
+      {
+        "method": "PanTA",
+        "venue": "Genome Biology 2024;25:209",
+        "metric": "较大数据集上较 Panaroo 快 10 倍以上、较 Roary 快约 15 倍；Kp1500 内存 PanTA 5.1GB、Panaroo 11.8GB、Roary 22.4GB",
+        "dataset": "Sp600 / Pa800 / Kp1500",
+        "url": "https://genomebiology.biomedcentral.com/articles/10.1186/s13059-024-03362-z"
+      },
+      {
+        "method": "ggCaller",
+        "venue": "Genome Research 2023;33:1622",
+        "metric": "E. coli 总 COG：ggCaller 17418、Panaroo 17908、PEPPAN 22043、Roary 30176；100% 频率 COG 分别 2561/2678/2677/2136",
+        "dataset": "E. coli 全集合",
+        "url": "https://genome.cshlp.org/content/33/9/1622"
+      }
+    ]
+  },
+  "link2_annotation": {
+    "口径说明": "以下为蛋白功能注释文献数值，基准多为 CAFA/PDB，标签本体（GO/EC）与本地 15 类 CARD/VFDB 标签不同，仅作定位参考",
+    "items": [
+      {
+        "method": "PhiGnet",
+        "venue": "Nature Communications 2024;15:6601",
+        "metric": "EC Fmax 0.88、AUPRC 0.89；GO AUPRC 0.70、Fmax 0.80",
+        "dataset": "EC/GO 独立测试集",
+        "url": "https://www.nature.com/articles/s41467-024-50955-0"
+      },
+      {
+        "method": "GAT-GO",
+        "venue": "Briefings in Bioinformatics 2022;23:bbab502",
+        "metric": "Fmax：MFO 0.633、BPO 0.492、CCO 0.547",
+        "dataset": "CAFA3",
+        "url": "https://academic.oup.com/bib/article/23/1/bbab502"
+      }
+    ]
+  },
+  "link3_clinical": {
+    "口径说明": "以下数值来自不同模拟/真实队列，指标为正确率或检测覆盖，与本地全量 33 抗生素分组 CV 口径不同，仅作定位参考",
+    "items": [
+      {
+        "method": "KmerResistance/ABRicate/ARIBA/SRST2",
+        "venue": "Microbial Genomics 2023;9:mgen001151",
+        "metric": "3079 个模拟 AMR 插入正确数：KmerResistance 3076（99.9%）、ABRicate 3054（99.2%）、ARIBA 2783（90.4%）、SRST2 2108（68.5%）",
+        "dataset": "模拟 + 1818 株真实 E. coli",
+        "url": "https://www.microbiologyresearch.org/content/journal/mgen/10.1099/mgen.0.001151"
+      },
+      {
+        "method": "KMA / CARD-RGI",
+        "venue": "检测限比较 2024",
+        "metric": "约 5X 目标覆盖（40M reads 中约 0.4%）起可靠检测 ARG；SRST2 在高覆盖仍误报非目标基因",
+        "dataset": "agri-food 模拟梯度",
+        "url": "http://www.shturl.cc/9e221f0b480326ac287f5d536b08d227"
+      },
+      {
+        "method": "Argo",
+        "venue": "Nature Communications 2025;16",
+        "metric": "minimap2+read-overlap 误分类率 HQ 0.19%、LQ 0.09%",
+        "dataset": "长读长混合群落",
+        "url": "https://www.nature.com/articles/s41467-025-57088-y"
+      },
+      {
+        "method": "FunGeneTyper",
+        "venue": "Briefings in Bioinformatics 2024;25:bbae319",
+        "metric": "三环境 F1：人肠道 0.695、污水 0.607、土壤 0.545",
+        "dataset": "297 个实验确认 ARG（人肠道/污水/土壤）",
+        "url": "https://academic.oup.com/bib/article/25/4/bbae319/7713721"
+      },
+      {
+        "method": "HMD-ARG",
+        "venue": "Microbiome 2021;9:40",
+        "metric": "同一 FunGeneTyper 基准下 F1：人肠道 0.549、污水 0.459、土壤 0.512",
+        "dataset": "297 个实验确认 ARG",
+        "url": "https://doi.org/10.1186/s40168-020-01002-2"
+      },
+      {
+        "method": "DeepARG",
+        "venue": "Microbiome 2018;6:23",
+        "metric": "同一 FunGeneTyper 基准下 F1：人肠道 0.515、污水 0.259、土壤 0.161",
+        "dataset": "297 个实验确认 ARG",
+        "url": "https://doi.org/10.1186/s40168-018-0401-z"
+      }
+    ]
+  }
+}

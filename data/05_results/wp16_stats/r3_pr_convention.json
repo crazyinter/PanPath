@@ -1,0 +1,272 @@
+{
+  "per_task": {
+    "amoxicillin": {
+      "graph_step": 0.927552,
+      "graph_trap": 0.927341,
+      "graph_absdiff": 0.000211,
+      "linear_step": 0.717025,
+      "linear_trap": 0.716207,
+      "linear_absdiff": 0.000818
+    },
+    "amoxicillin/clavulanic acid": {
+      "graph_step": 0.671175,
+      "graph_trap": 0.670969,
+      "graph_absdiff": 0.000207,
+      "linear_step": 0.434855,
+      "linear_trap": 0.434307,
+      "linear_absdiff": 0.000548
+    },
+    "amoxycillin_clavulanic_acid": {
+      "graph_step": 0.599866,
+      "graph_trap": 0.595172,
+      "graph_absdiff": 0.004693,
+      "linear_step": 0.55359,
+      "linear_trap": 0.550845,
+      "linear_absdiff": 0.002745
+    },
+    "ampicillin": {
+      "graph_step": 0.956706,
+      "graph_trap": 0.9567,
+      "graph_absdiff": 7e-06,
+      "linear_step": 0.780342,
+      "linear_trap": 0.780117,
+      "linear_absdiff": 0.000226
+    },
+    "ampicillin/sulbactam": {
+      "graph_step": 0.874423,
+      "graph_trap": 0.874125,
+      "graph_absdiff": 0.000299,
+      "linear_step": 0.776549,
+      "linear_trap": 0.775763,
+      "linear_absdiff": 0.000786
+    },
+    "aztreonam": {
+      "graph_step": 0.776631,
+      "graph_trap": 0.776138,
+      "graph_absdiff": 0.000492,
+      "linear_step": 0.600269,
+      "linear_trap": 0.598706,
+      "linear_absdiff": 0.001563
+    },
+    "cefazolin": {
+      "graph_step": 0.951345,
+      "graph_trap": 0.951256,
+      "graph_absdiff": 8.8e-05,
+      "linear_step": 0.866812,
+      "linear_trap": 0.865853,
+      "linear_absdiff": 0.000959
+    },
+    "cefepime": {
+      "graph_step": 0.669777,
+      "graph_trap": 0.668733,
+      "graph_absdiff": 0.001044,
+      "linear_step": 0.463726,
+      "linear_trap": 0.461733,
+      "linear_absdiff": 0.001993
+    },
+    "cefotaxime": {
+      "graph_step": 0.878478,
+      "graph_trap": 0.878397,
+      "graph_absdiff": 8e-05,
+      "linear_step": 0.497279,
+      "linear_trap": 0.496735,
+      "linear_absdiff": 0.000544
+    },
+    "cefotaxime/clavulanic acid": {
+      "graph_step": 0.613896,
+      "graph_trap": 0.612368,
+      "graph_absdiff": 0.001529,
+      "linear_step": 0.511119,
+      "linear_trap": 0.507925,
+      "linear_absdiff": 0.003194
+    },
+    "cefoxitin": {
+      "graph_step": 0.785906,
+      "graph_trap": 0.785715,
+      "graph_absdiff": 0.000191,
+      "linear_step": 0.471603,
+      "linear_trap": 0.470517,
+      "linear_absdiff": 0.001086
+    },
+    "ceftazidime": {
+      "graph_step": 0.769125,
+      "graph_trap": 0.768986,
+      "graph_absdiff": 0.00014,
+      "linear_step": 0.386119,
+      "linear_trap": 0.385222,
+      "linear_absdiff": 0.000897
+    },
+    "ceftazidime/clavulanic acid": {
+      "graph_step": 0.466299,
+      "graph_trap": 0.463788,
+      "graph_absdiff": 0.002511,
+      "linear_step": 0.318752,
+      "linear_trap": 0.312838,
+      "linear_absdiff": 0.005914
+    },
+    "ceftriaxone": {
+      "graph_step": 0.918132,
+      "graph_trap": 0.917999,
+      "graph_absdiff": 0.000133,
+      "linear_step": 0.744355,
+      "linear_trap": 0.743587,
+      "linear_absdiff": 0.000768
+    },
+    "cefuroxime": {
+      "graph_step": 0.631932,
+      "graph_trap": 0.631692,
+      "graph_absdiff": 0.000241,
+      "linear_step": 0.319787,
+      "linear_trap": 0.318714,
+      "linear_absdiff": 0.001073
+    },
+    "cephalothin": {
+      "graph_step": 0.964372,
+      "graph_trap": 0.964314,
+      "graph_absdiff": 5.7e-05,
+      "linear_step": 0.893101,
+      "linear_trap": 0.892818,
+      "linear_absdiff": 0.000283
+    },
+    "chloramphenicol": {
+      "graph_step": 0.920347,
+      "graph_trap": 0.920229,
+      "graph_absdiff": 0.000119,
+      "linear_step": 0.694176,
+      "linear_trap": 0.693353,
+      "linear_absdiff": 0.000823
+    },
+    "ciprofloxacin": {
+      "graph_step": 0.863105,
+      "graph_trap": 0.862966,
+      "graph_absdiff": 0.00014,
+      "linear_step": 0.727022,
+      "linear_trap": 0.726622,
+      "linear_absdiff": 0.0004
+    },
+    "doxycycline": {
+      "graph_step": 0.935346,
+      "graph_trap": 0.935214,
+      "graph_absdiff": 0.000132,
+      "linear_step": 0.815405,
+      "linear_trap": 0.814298,
+      "linear_absdiff": 0.001107
+    },
+    "ertapenem": {
+      "graph_step": 0.724188,
+      "graph_trap": 0.723383,
+      "graph_absdiff": 0.000805,
+      "linear_step": 0.37786,
+      "linear_trap": 0.374171,
+      "linear_absdiff": 0.003689
+    },
+    "gentamicin": {
+      "graph_step": 0.840191,
+      "graph_trap": 0.839688,
+      "graph_absdiff": 0.000504,
+      "linear_step": 0.330469,
+      "linear_trap": 0.329585,
+      "linear_absdiff": 0.000883
+    },
+    "imipenem": {
+      "graph_step": 0.709506,
+      "graph_trap": 0.709215,
+      "graph_absdiff": 0.000291,
+      "linear_step": 0.281649,
+      "linear_trap": 0.279543,
+      "linear_absdiff": 0.002106
+    },
+    "kanamycin": {
+      "graph_step": 0.913444,
+      "graph_trap": 0.913243,
+      "graph_absdiff": 0.000202,
+      "linear_step": 0.845752,
+      "linear_trap": 0.845227,
+      "linear_absdiff": 0.000525
+    },
+    "levofloxacin": {
+      "graph_step": 0.910155,
+      "graph_trap": 0.910045,
+      "graph_absdiff": 0.00011,
+      "linear_step": 0.866555,
+      "linear_trap": 0.866177,
+      "linear_absdiff": 0.000378
+    },
+    "meropenem": {
+      "graph_step": 0.231415,
+      "graph_trap": 0.228968,
+      "graph_absdiff": 0.002447,
+      "linear_step": 0.057688,
+      "linear_trap": 0.054674,
+      "linear_absdiff": 0.003014
+    },
+    "nalidixic acid": {
+      "graph_step": 0.895863,
+      "graph_trap": 0.895746,
+      "graph_absdiff": 0.000117,
+      "linear_step": 0.725872,
+      "linear_trap": 0.725421,
+      "linear_absdiff": 0.000451
+    },
+    "piperacillin/tazobactam": {
+      "graph_step": 0.484065,
+      "graph_trap": 0.483666,
+      "graph_absdiff": 0.000398,
+      "linear_step": 0.163075,
+      "linear_trap": 0.162384,
+      "linear_absdiff": 0.000691
+    },
+    "streptomycin": {
+      "graph_step": 0.919028,
+      "graph_trap": 0.918843,
+      "graph_absdiff": 0.000185,
+      "linear_step": 0.796286,
+      "linear_trap": 0.795177,
+      "linear_absdiff": 0.001109
+    },
+    "sulfamethoxazole": {
+      "graph_step": 0.828128,
+      "graph_trap": 0.826201,
+      "graph_absdiff": 0.001926,
+      "linear_step": 0.594834,
+      "linear_trap": 0.590699,
+      "linear_absdiff": 0.004136
+    },
+    "tetracycline": {
+      "graph_step": 0.952455,
+      "graph_trap": 0.952412,
+      "graph_absdiff": 4.3e-05,
+      "linear_step": 0.812325,
+      "linear_trap": 0.811511,
+      "linear_absdiff": 0.000814
+    },
+    "tobramycin": {
+      "graph_step": 0.759566,
+      "graph_trap": 0.758835,
+      "graph_absdiff": 0.000731,
+      "linear_step": 0.392992,
+      "linear_trap": 0.391136,
+      "linear_absdiff": 0.001856
+    },
+    "trimethoprim": {
+      "graph_step": 0.856429,
+      "graph_trap": 0.856166,
+      "graph_absdiff": 0.000263,
+      "linear_step": 0.538332,
+      "linear_trap": 0.5369,
+      "linear_absdiff": 0.001432
+    },
+    "trimethoprim/sulfamethoxazole": {
+      "graph_step": 0.889421,
+      "graph_trap": 0.889341,
+      "graph_absdiff": 8e-05,
+      "linear_step": 0.617862,
+      "linear_trap": 0.617514,
+      "linear_absdiff": 0.000347
+    }
+  },
+  "graph_max_absdiff": 0.004693,
+  "graph_argmax": [],
+  "linear_max_absdiff": 0.005914,
+  "linear_argmax": []
+}

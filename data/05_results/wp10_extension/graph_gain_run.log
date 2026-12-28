@@ -1,0 +1,21 @@
+features: G0 nnz/row~5082 G1~9882 G2~13674
+ampicillin: linear_LR 0.732 | graph_direct_LR 0.930 | graph_hop1_LR 0.927 | graph_hop2_LR 0.924
+ciprofloxacin: linear_LR 0.682 | graph_direct_LR 0.860 | graph_hop1_LR 0.854 | graph_hop2_LR 0.850
+gentamicin: linear_LR 0.299 | graph_direct_LR 0.737 | graph_hop1_LR 0.728 | graph_hop2_LR 0.720
+ceftazidime: linear_LR 0.247 | graph_direct_LR 0.655 | graph_hop1_LR 0.632 | graph_hop2_LR 0.612
+tetracycline: linear_LR 0.865 | graph_direct_LR 0.955 | graph_hop1_LR 0.952 | graph_hop2_LR 0.949
+trimethoprim: linear_LR 0.512 | graph_direct_LR 0.747 | graph_hop1_LR 0.744 | graph_hop2_LR 0.741
+imipenem: linear_LR 0.229 | graph_direct_LR 0.677 | graph_hop1_LR 0.673 | graph_hop2_LR 0.670
+meropenem: linear_LR 0.071 | graph_direct_LR 0.169 | graph_hop1_LR 0.153 | graph_hop2_LR 0.140
+
+ {
+  "mean_auprc": {
+    "linear_LR": 0.4545630200842685,
+    "graph_direct_LR": 0.7162902758481022,
+    "graph_hop1_LR": 0.7077487929279986,
+    "graph_hop2_LR": 0.7006615922634356
+  },
+  "coverage_gain_direct_minus_linear": 0.2617272557638337,
+  "topology_gain_hop1_minus_direct": -0.008541482920103594,
+  "topology_gain_hop2_minus_direct": -0.015628683584666625
+}

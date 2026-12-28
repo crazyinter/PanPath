@@ -1,0 +1,88 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# 数据与大文件（保留目录，不提交原始数据）
+data/01_raw/*
+data/02_interim/*
+data/03_processed/*
+data/04_external/*
+graphs/*
+!**/.gitkeep
+
+# 外部原始数据（保留元数据，不提交基因组/reads/压缩包/中间证据）
+data/06_external/**/genomes/
+data/06_external/**/evidence/
+data/06_external/**/ecoli_fastq/
+data/06_external/**/real_reads/
+data/06_external/**/real_evidence/
+data/06_external/**/__MACOSX/
+data/06_external/**/*.zip
+data/06_external/**/record_page.html
+data/06_external/**/supp.docx
+
+# 第二物种大数据目录（只提交队列清单、表型矩阵与汇总 JSON）
+data/07_kpneumoniae/fasta/
+data/07_kpneumoniae/evidence/
+data/07_kpneumoniae/ppanggolin_out/
+data/07_kpneumoniae/anchor/
+data/07_kpneumoniae/kp_ast_raw.jsonl
+
+# 金葡大数据目录（只提交队列清单、表型矩阵、MLST 等小文件；可由脚本再生的中间产物不入库）
+data/08_saureus/fasta/
+data/08_saureus/evidence/
+data/08_saureus/anchor/
+data/08_saureus/ppanggolin_out/
+data/08_saureus/inductive_folds/
+data/08_saureus/bvbrc/saureus_ast_raw.jsonl
+
+# 本地数据库（第三方，不入库，由脚本/环境获取）
+localDB/
+
+# 通用测序/组装/证据大文件（任何位置均不提交）
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.fna
+*.fasta
+*.fa
+*.npz
+*.mmi
+*.bam
+*.sam
+*.paf
+*.time
+*.aria2
+*.gff
+*.gbk
+
+# 模型权重
+*.pt
+*.ckpt
+*.pth
+
+# WP12 基线工具的中间输出（可由脚本重新生成，只提交根目录汇总 JSON 与清单）
+data/05_results/wp12_baseline/panaroo_input/
+data/05_results/wp12_baseline/panaroo_out/
+data/05_results/wp12_baseline/ppanggolin_out/
+data/05_results/wp12_baseline/roary_out/
+
+# 实验与系统
+results/*
+!results/.gitkeep
+.ipynb_checkpoints/
+.DS_Store
+
+# 临时与备份文件
+*.bak
+*.tmp
+
+# Portable scratch space (PANPATH_WORK); never commit
+.work/

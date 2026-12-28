@@ -1,0 +1,59 @@
+[
+  {
+    "seed": 20261218,
+    "subset": [
+      "ampicillin",
+      "ciprofloxacin",
+      "gentamicin",
+      "ceftazidime",
+      "tetracycline",
+      "trimethoprim",
+      "imipenem",
+      "meropenem"
+    ],
+    "n_genomes": 2000,
+    "graph_AUPRC": 0.7163,
+    "linear_AUPRC": 0.4546,
+    "wins": 8,
+    "delta_min": 0.0896,
+    "delta_mean": 0.2617
+  },
+  {
+    "seed": 7,
+    "subset": [
+      "ampicillin",
+      "ciprofloxacin",
+      "gentamicin",
+      "ceftazidime",
+      "tetracycline",
+      "trimethoprim",
+      "imipenem",
+      "meropenem"
+    ],
+    "n_genomes": 2000,
+    "graph_AUPRC": 0.6992,
+    "linear_AUPRC": 0.4527,
+    "wins": 8,
+    "delta_min": 0.047,
+    "delta_mean": 0.2465
+  },
+  {
+    "seed": 77,
+    "subset": [
+      "ampicillin",
+      "ciprofloxacin",
+      "gentamicin",
+      "ceftazidime",
+      "tetracycline",
+      "trimethoprim",
+      "imipenem",
+      "meropenem"
+    ],
+    "n_genomes": 2000,
+    "graph_AUPRC": 0.7011,
+    "linear_AUPRC": 0.466,
+    "wins": 8,
+    "delta_min": 0.0483,
+    "delta_mean": 0.2352
+  }
+]

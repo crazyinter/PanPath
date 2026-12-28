@@ -1,0 +1,112 @@
+[
+  {
+    "antibiotic": "ciprofloxacin",
+    "n": 255,
+    "n_R": 171,
+    "indep_full_auprc": 0.9514553806055027,
+    "indep_persistent_auprc": 0.8399773736547955,
+    "indep_full_auroc": 0.9130465051517683,
+    "indep_full_balacc": 0.8465956558061821,
+    "transductive_full_auprc": 0.9514553806055027,
+    "transductive_persistent_auprc": 0.8398616405255934
+  },
+  {
+    "antibiotic": "gentamicin",
+    "n": 236,
+    "n_R": 86,
+    "indep_full_auprc": 0.6661916622195545,
+    "indep_persistent_auprc": 0.4242627635782559,
+    "indep_full_auroc": 0.7747286821705426,
+    "indep_full_balacc": 0.6980620155038759,
+    "transductive_full_auprc": 0.6659538694608889,
+    "transductive_persistent_auprc": 0.4238671651959021
+  },
+  {
+    "antibiotic": "meropenem",
+    "n": 242,
+    "n_R": 66,
+    "indep_full_auprc": 0.7543024143249957,
+    "indep_persistent_auprc": 0.4015064907980582,
+    "indep_full_auroc": 0.8620006887052342,
+    "indep_full_balacc": 0.7698863636363636,
+    "transductive_full_auprc": 0.7543024143249957,
+    "transductive_persistent_auprc": 0.40280891316997885
+  },
+  {
+    "antibiotic": "cefepime",
+    "n": 245,
+    "n_R": 139,
+    "indep_full_auprc": 0.8992341826262669,
+    "indep_persistent_auprc": 0.6237157322474312,
+    "indep_full_auroc": 0.8836025519207276,
+    "indep_full_balacc": 0.8103705714673544,
+    "transductive_full_auprc": 0.8995216560322123,
+    "transductive_persistent_auprc": 0.623554950253174
+  },
+  {
+    "antibiotic": "ceftazidime",
+    "n": 124,
+    "n_R": 98,
+    "indep_full_auprc": 0.9791157686374872,
+    "indep_persistent_auprc": 0.8052708956572255,
+    "indep_full_auroc": 0.9215070643642072,
+    "indep_full_balacc": 0.8143642072213501,
+    "transductive_full_auprc": 0.9791157686374872,
+    "transductive_persistent_auprc": 0.8047606915755929
+  },
+  {
+    "antibiotic": "amikacin",
+    "n": 256,
+    "n_R": 52,
+    "indep_full_auprc": 0.7894546975359357,
+    "indep_persistent_auprc": 0.5086360355201401,
+    "indep_full_auroc": 0.9104449472096531,
+    "indep_full_balacc": 0.8237179487179487,
+    "transductive_full_auprc": 0.7894546975359357,
+    "transductive_persistent_auprc": 0.5095112610380241
+  },
+  {
+    "antibiotic": "trimethoprim/sulfamethoxazole",
+    "n": 221,
+    "n_R": 140,
+    "indep_full_auprc": 0.9380386210368549,
+    "indep_persistent_auprc": 0.7051689074113072,
+    "indep_full_auroc": 0.902557319223986,
+    "indep_full_balacc": 0.8129188712522046,
+    "transductive_full_auprc": 0.9380386210368549,
+    "transductive_persistent_auprc": 0.7047474370443012
+  },
+  {
+    "antibiotic": "ertapenem",
+    "n": 199,
+    "n_R": 75,
+    "indep_full_auprc": 0.7665033810936556,
+    "indep_persistent_auprc": 0.5351095649711624,
+    "indep_full_auroc": 0.8089247311827956,
+    "indep_full_balacc": 0.714247311827957,
+    "transductive_full_auprc": 0.7666628634620015,
+    "transductive_persistent_auprc": 0.534580652586231
+  },
+  {
+    "antibiotic": "piperacillin/tazobactam",
+    "n": 227,
+    "n_R": 124,
+    "indep_full_auprc": 0.8737978761192757,
+    "indep_persistent_auprc": 0.6689569924877323,
+    "indep_full_auroc": 0.8266520513623552,
+    "indep_full_balacc": 0.7690259943626683,
+    "transductive_full_auprc": 0.8737978761192757,
+    "transductive_persistent_auprc": 0.6701750115553571
+  },
+  {
+    "antibiotic": "levofloxacin",
+    "n": 205,
+    "n_R": 117,
+    "indep_full_auprc": 0.8882735501683193,
+    "indep_persistent_auprc": 0.867523698963335,
+    "indep_full_auroc": 0.8195415695415695,
+    "indep_full_balacc": 0.7651029526029526,
+    "transductive_full_auprc": 0.8882735501683193,
+    "transductive_persistent_auprc": 0.8677314356965339
+  }
+]

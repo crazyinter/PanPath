@@ -1,0 +1,383 @@
+{
+  "per_task": [
+    {
+      "antibiotic": "amoxicillin",
+      "mechanism": "acquired",
+      "graph_ap": 0.9275519020465844,
+      "linear_ap": 0.7170246355291858,
+      "delta_ap": 0.21052726651739861,
+      "persistent_signal": 2.1304622382930978,
+      "shell_signal": 53.63820388004724,
+      "cloud_signal": 20.37670734499325,
+      "extra_signal": 74.01491122504049
+    },
+    {
+      "antibiotic": "amoxicillin/clavulanic acid",
+      "mechanism": "acquired",
+      "graph_ap": 0.6711751742268182,
+      "linear_ap": 0.43485513160157463,
+      "delta_ap": 0.23632004262524353,
+      "persistent_signal": 1.152952803515606,
+      "shell_signal": 26.10620477844195,
+      "cloud_signal": 20.882536430582302,
+      "extra_signal": 46.988741209024255
+    },
+    {
+      "antibiotic": "amoxycillin_clavulanic_acid",
+      "mechanism": "acquired",
+      "graph_ap": 0.5998655952200336,
+      "linear_ap": 0.5535900877029977,
+      "delta_ap": 0.04627550751703591,
+      "persistent_signal": 1.8874233924777375,
+      "shell_signal": 29.926949187816824,
+      "cloud_signal": 31.08777084967093,
+      "extra_signal": 61.014720037487756
+    },
+    {
+      "antibiotic": "ampicillin",
+      "mechanism": "acquired",
+      "graph_ap": 0.9567064558127489,
+      "linear_ap": 0.7803421362283731,
+      "delta_ap": 0.17636431958437582,
+      "persistent_signal": 1.7191914445754324,
+      "shell_signal": 92.04906238077604,
+      "cloud_signal": 32.02159843347815,
+      "extra_signal": 124.07066081425418
+    },
+    {
+      "antibiotic": "ampicillin/sulbactam",
+      "mechanism": "acquired",
+      "graph_ap": 0.8744232536281749,
+      "linear_ap": 0.7765491391915764,
+      "delta_ap": 0.09787411443659844,
+      "persistent_signal": 2.1047814249964403,
+      "shell_signal": 42.74691113016655,
+      "cloud_signal": 35.25271066183808,
+      "extra_signal": 77.99962179200463
+    },
+    {
+      "antibiotic": "aztreonam",
+      "mechanism": "acquired",
+      "graph_ap": 0.7766306733043308,
+      "linear_ap": 0.6002687613575042,
+      "delta_ap": 0.1763619119468266,
+      "persistent_signal": 2.5873387012305,
+      "shell_signal": 149.4741064518518,
+      "cloud_signal": 54.53199338720606,
+      "extra_signal": 204.00609983905787
+    },
+    {
+      "antibiotic": "cefazolin",
+      "mechanism": "acquired",
+      "graph_ap": 0.9513445072066434,
+      "linear_ap": 0.8668117822138507,
+      "delta_ap": 0.08453272499279274,
+      "persistent_signal": 2.364348284199745,
+      "shell_signal": 40.18904933216056,
+      "cloud_signal": 27.45906179447929,
+      "extra_signal": 67.64811112663985
+    },
+    {
+      "antibiotic": "cefepime",
+      "mechanism": "acquired",
+      "graph_ap": 0.6697772856481419,
+      "linear_ap": 0.4637263554708776,
+      "delta_ap": 0.20605093017726428,
+      "persistent_signal": 10.24197982928461,
+      "shell_signal": 74.67256472471388,
+      "cloud_signal": 39.503246390794985,
+      "extra_signal": 114.17581111550886
+    },
+    {
+      "antibiotic": "cefotaxime",
+      "mechanism": "acquired",
+      "graph_ap": 0.8784778633435447,
+      "linear_ap": 0.4972785957280487,
+      "delta_ap": 0.381199267615496,
+      "persistent_signal": 1.6700129852387513,
+      "shell_signal": 114.71312617795488,
+      "cloud_signal": 43.023452195864564,
+      "extra_signal": 157.73657837381944
+    },
+    {
+      "antibiotic": "cefotaxime/clavulanic acid",
+      "mechanism": "acquired",
+      "graph_ap": 0.6138964643344439,
+      "linear_ap": 0.5111191808262097,
+      "delta_ap": 0.10277728350823423,
+      "persistent_signal": 1.3573657403193167,
+      "shell_signal": 18.094453344451228,
+      "cloud_signal": 23.217301491235112,
+      "extra_signal": 41.311754835686344
+    },
+    {
+      "antibiotic": "cefoxitin",
+      "mechanism": "acquired",
+      "graph_ap": 0.7859061181282987,
+      "linear_ap": 0.4716029906817427,
+      "delta_ap": 0.314303127446556,
+      "persistent_signal": 1.5636096987478794,
+      "shell_signal": 45.93339821285681,
+      "cloud_signal": 44.92616072426998,
+      "extra_signal": 90.85955893712679
+    },
+    {
+      "antibiotic": "ceftazidime",
+      "mechanism": "acquired",
+      "graph_ap": 0.7691254561164825,
+      "linear_ap": 0.38611878717271275,
+      "delta_ap": 0.3830066689437698,
+      "persistent_signal": 0.9336881785087077,
+      "shell_signal": 65.65162188869402,
+      "cloud_signal": 27.038312046082744,
+      "extra_signal": 92.68993393477678
+    },
+    {
+      "antibiotic": "ceftazidime/clavulanic acid",
+      "mechanism": "acquired",
+      "graph_ap": 0.4662990752843876,
+      "linear_ap": 0.3187518797195811,
+      "delta_ap": 0.1475471955648065,
+      "persistent_signal": 1.8007081133360905,
+      "shell_signal": 26.46506322649507,
+      "cloud_signal": 25.56753039504624,
+      "extra_signal": 52.03259362154131
+    },
+    {
+      "antibiotic": "ceftriaxone",
+      "mechanism": "acquired",
+      "graph_ap": 0.9181321596437875,
+      "linear_ap": 0.7443546433435908,
+      "delta_ap": 0.17377751630019667,
+      "persistent_signal": 20.94406254296321,
+      "shell_signal": 226.28624890356966,
+      "cloud_signal": 85.46118195416291,
+      "extra_signal": 311.7474308577326
+    },
+    {
+      "antibiotic": "cefuroxime",
+      "mechanism": "acquired",
+      "graph_ap": 0.6319321025124779,
+      "linear_ap": 0.3197873416395902,
+      "delta_ap": 0.31214476087288767,
+      "persistent_signal": 4.926420444165135,
+      "shell_signal": 69.94323247742318,
+      "cloud_signal": 23.011052430902545,
+      "extra_signal": 92.95428490832572
+    },
+    {
+      "antibiotic": "cephalothin",
+      "mechanism": "acquired",
+      "graph_ap": 0.9643715410446638,
+      "linear_ap": 0.8931013343526415,
+      "delta_ap": 0.07127020669202233,
+      "persistent_signal": 4.470300853192443,
+      "shell_signal": 69.71865783538246,
+      "cloud_signal": 51.26005236308272,
+      "extra_signal": 120.97871019846518
+    },
+    {
+      "antibiotic": "chloramphenicol",
+      "mechanism": "acquired",
+      "graph_ap": 0.9203474480949604,
+      "linear_ap": 0.6941755356753336,
+      "delta_ap": 0.22617191241962675,
+      "persistent_signal": 33.676200810103495,
+      "shell_signal": 119.7051495434744,
+      "cloud_signal": 69.15011030011442,
+      "extra_signal": 188.85525984358884
+    },
+    {
+      "antibiotic": "ciprofloxacin",
+      "mechanism": "point_mutation",
+      "graph_ap": 0.8631051498826547,
+      "linear_ap": 0.7270218278799535,
+      "delta_ap": 0.13608332200270123,
+      "persistent_signal": 2.672441409707499,
+      "shell_signal": 149.67790080680143,
+      "cloud_signal": 46.07288560907089,
+      "extra_signal": 195.7507864158723
+    },
+    {
+      "antibiotic": "doxycycline",
+      "mechanism": "acquired",
+      "graph_ap": 0.9353457751037939,
+      "linear_ap": 0.8154052095893648,
+      "delta_ap": 0.11994056551442911,
+      "persistent_signal": 2.619194709882864,
+      "shell_signal": 58.736346604255715,
+      "cloud_signal": 31.599897169301478,
+      "extra_signal": 90.33624377355719
+    },
+    {
+      "antibiotic": "ertapenem",
+      "mechanism": "acquired",
+      "graph_ap": 0.7241878172890328,
+      "linear_ap": 0.377860320328568,
+      "delta_ap": 0.34632749696046483,
+      "persistent_signal": 3.2868421255340703,
+      "shell_signal": 50.040650196402396,
+      "cloud_signal": 49.4613071590567,
+      "extra_signal": 99.5019573554591
+    },
+    {
+      "antibiotic": "gentamicin",
+      "mechanism": "acquired",
+      "graph_ap": 0.8401912741066745,
+      "linear_ap": 0.33046863816509076,
+      "delta_ap": 0.5097226359415837,
+      "persistent_signal": 0.9777962099595102,
+      "shell_signal": 71.65021404368662,
+      "cloud_signal": 30.646674936510394,
+      "extra_signal": 102.29688898019701
+    },
+    {
+      "antibiotic": "imipenem",
+      "mechanism": "acquired",
+      "graph_ap": 0.7095062168718187,
+      "linear_ap": 0.28164915713322075,
+      "delta_ap": 0.42785705973859794,
+      "persistent_signal": 2.299324720076858,
+      "shell_signal": 48.24578724334774,
+      "cloud_signal": 28.738201135717922,
+      "extra_signal": 76.98398837906566
+    },
+    {
+      "antibiotic": "kanamycin",
+      "mechanism": "acquired",
+      "graph_ap": 0.9134444619056609,
+      "linear_ap": 0.8457520866670781,
+      "delta_ap": 0.06769237523858274,
+      "persistent_signal": 1.6712723656953663,
+      "shell_signal": 33.94847690203061,
+      "cloud_signal": 26.88958903144158,
+      "extra_signal": 60.838065933472194
+    },
+    {
+      "antibiotic": "levofloxacin",
+      "mechanism": "point_mutation",
+      "graph_ap": 0.9101549380622204,
+      "linear_ap": 0.8665552786511074,
+      "delta_ap": 0.04359965941111299,
+      "persistent_signal": 6.177002640132166,
+      "shell_signal": 52.30990169282762,
+      "cloud_signal": 31.810276161385058,
+      "extra_signal": 84.12017785421268
+    },
+    {
+      "antibiotic": "meropenem",
+      "mechanism": "acquired",
+      "graph_ap": 0.23141531170618715,
+      "linear_ap": 0.05768797162506798,
+      "delta_ap": 0.17372734008111917,
+      "persistent_signal": 0.5023450662902664,
+      "shell_signal": 10.217269359278134,
+      "cloud_signal": 11.501735719598177,
+      "extra_signal": 21.71900507887631
+    },
+    {
+      "antibiotic": "nalidixic acid",
+      "mechanism": "point_mutation",
+      "graph_ap": 0.8958631722181452,
+      "linear_ap": 0.7258719042125499,
+      "delta_ap": 0.16999126800559528,
+      "persistent_signal": 3.9416931582051147,
+      "shell_signal": 244.0573828257086,
+      "cloud_signal": 79.98334119627566,
+      "extra_signal": 324.04072402198426
+    },
+    {
+      "antibiotic": "piperacillin/tazobactam",
+      "mechanism": "acquired",
+      "graph_ap": 0.48406467495959593,
+      "linear_ap": 0.16307478020676783,
+      "delta_ap": 0.32098989475282813,
+      "persistent_signal": 0.848922810601006,
+      "shell_signal": 15.927128315515668,
+      "cloud_signal": 24.471094903212197,
+      "extra_signal": 40.398223218727864
+    },
+    {
+      "antibiotic": "streptomycin",
+      "mechanism": "acquired",
+      "graph_ap": 0.9190280216600609,
+      "linear_ap": 0.7962858427361619,
+      "delta_ap": 0.12274217892389905,
+      "persistent_signal": 9.311714708446953,
+      "shell_signal": 62.1529286529957,
+      "cloud_signal": 41.152457842269186,
+      "extra_signal": 103.30538649526488
+    },
+    {
+      "antibiotic": "sulfamethoxazole",
+      "mechanism": "acquired",
+      "graph_ap": 0.8281277597184148,
+      "linear_ap": 0.594834443646498,
+      "delta_ap": 0.23329331607191683,
+      "persistent_signal": 10.431817974815424,
+      "shell_signal": 90.70637908441508,
+      "cloud_signal": 79.05937978412551,
+      "extra_signal": 169.7657588685406
+    },
+    {
+      "antibiotic": "tetracycline",
+      "mechanism": "acquired",
+      "graph_ap": 0.9524553338891579,
+      "linear_ap": 0.8123247884846667,
+      "delta_ap": 0.1401305454044912,
+      "persistent_signal": 8.834980110925232,
+      "shell_signal": 86.79912213147307,
+      "cloud_signal": 54.93293936587824,
+      "extra_signal": 141.7320614973513
+    },
+    {
+      "antibiotic": "tobramycin",
+      "mechanism": "acquired",
+      "graph_ap": 0.7595661229158815,
+      "linear_ap": 0.39299157835817483,
+      "delta_ap": 0.3665745445577067,
+      "persistent_signal": 7.4613218672634,
+      "shell_signal": 59.901858009457825,
+      "cloud_signal": 30.13540830330019,
+      "extra_signal": 90.03726631275802
+    },
+    {
+      "antibiotic": "trimethoprim",
+      "mechanism": "acquired",
+      "graph_ap": 0.856428602643252,
+      "linear_ap": 0.5383317238602067,
+      "delta_ap": 0.3180968787830454,
+      "persistent_signal": 5.855728551914865,
+      "shell_signal": 61.10745417961898,
+      "cloud_signal": 36.891157601814974,
+      "extra_signal": 97.99861178143397
+    },
+    {
+      "antibiotic": "trimethoprim/sulfamethoxazole",
+      "mechanism": "acquired",
+      "graph_ap": 0.8894214718879602,
+      "linear_ap": 0.6178617333440248,
+      "delta_ap": 0.27155973854393534,
+      "persistent_signal": 5.5000487650398036,
+      "shell_signal": 135.2169540554314,
+      "cloud_signal": 38.99317910872914,
+      "extra_signal": 174.21013316416054
+    }
+  ],
+  "baseline_compensation": {
+    "slope": -0.3529788711350633,
+    "intercept": 0.41854713508812813,
+    "r2": 0.42804522322428773
+  },
+  "mechanism_group": {
+    "mutation_mean": 0.11655808313980316,
+    "acquired_mean": 0.2255053109224577,
+    "difference": 0.10894722778265455,
+    "permutation_p": 0.133
+  },
+  "partition_signal_share": {
+    "persistent": 0.042404408124681346,
+    "shell": 0.6302985934471592,
+    "cloud": 0.32729699842815946
+  }
+}
